@@ -33,6 +33,15 @@ export interface TrainingDeckRecord {
   updatedAt: number;
 }
 
+export interface ScrambleStreamCursor {
+  /** Currently viewed scramble index (0-based; 0 = scramble #1). */
+  cursorIndex: number;
+  /** Highest scramble index reached so far (frontier). Solving any scramble advances to frontierIndex + 1. */
+  frontierIndex: number;
+  /** Recent scramble strings keyed by 0-based index for 0ms instant reload & synchronous `<` / `>` navigation. */
+  cachedScrambles?: Record<number, string>;
+}
+
 export interface SessionRecord {
   id: string;
   name: string;
@@ -44,6 +53,10 @@ export interface SessionRecord {
   /** CFOP Playground scramble preset (defaults to 'wca'). */
   scramblePreset?: CfopScramblePreset;
   customScrambles?: string[];
+  /** Fixed deterministic RNG seed for this session's Playground scramble stream. */
+  scrambleSeed?: number;
+  /** Persistent cursor + frontier state per scramble stream key (e.g. 'wca', 'pll', 'custom'). */
+  scrambleCursors?: Partial<Record<string, ScrambleStreamCursor>>;
 }
 
 export interface SolveRecord {

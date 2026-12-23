@@ -1,6 +1,8 @@
 import type { StateCreator } from 'zustand';
 import {
+  createScrambleRng,
   createScrambleTracker,
+  deriveSessionScrambleSeed,
   generateCfopScramble,
   isSolved,
   reconcileScrambleTrackerWithFacelets,
@@ -31,6 +33,7 @@ import type {
   AppSettings,
   CubeMode,
   HabitFindingRecord,
+  ScrambleStreamCursor,
   SessionRecord,
   SessionScrambleType,
   SolveDetailRecord,
@@ -149,6 +152,8 @@ export interface PlaygroundSlice {
   scramble: string;
   scrambleHistory: string[];
   scrambleHistoryIdx: number;
+  scrambleFrontierIdx: number;
+  scrambleStreamCache: Record<number, string>;
   scrambleTracker: ScrambleTrackerState;
   scrambleProgressIdx: number;
   scrambleCompleted: boolean;
@@ -341,23 +346,189 @@ export function getActiveSession(
   return state.sessions.find((s) => s.id === state.activeSessionId);
 }
 
-export async function generateScrambleForSession(
-  session: SessionRecord | undefined,
-  solveCount: number,
-  crossColorMode: AppSettings['crossColorMode'] = 'white',
-): Promise<string> {
+const MAX_PERSISTED_CACHED_SCRAMBLES = 64;
+const seededScrambleMemoryCache = new Map<string, string>();
+
+export function getSessionScrambleStreamKey(session?: SessionRecord): string {
+  if (session?.scrambleType === 'hand') return 'hand';
+  if (session?.scrambleType === 'custom') return 'custom';
+  return session?.scramblePreset ?? 'wca';
+}
+
+export function getSessionScrambleSeed(session?: SessionRecord): number {
+  if (typeof session?.scrambleSeed === 'number' && Number.isFinite(session.scrambleSeed)) {
+    return session.scrambleSeed >>> 0;
+  }
+  return deriveSessionScrambleSeed(session?.id);
+}
+
+export function readSessionScrambleCursor(session?: SessionRecord): {
+  streamKey: string;
+  seed: number;
+  cursorIndex: number;
+  frontierIndex: number;
+  cachedScrambles: Record<number, string>;
+} {
+  const streamKey = getSessionScrambleStreamKey(session);
+  const seed = getSessionScrambleSeed(session);
+  const saved = session?.scrambleCursors?.[streamKey];
+  const rawCursor = Math.max(0, Math.floor(saved?.cursorIndex ?? 0));
+  const rawFrontier = Math.max(rawCursor, Math.floor(saved?.frontierIndex ?? rawCursor));
+  const cachedScrambles: Record<number, string> = {};
+  if (saved?.cachedScrambles) {
+    for (const [k, v] of Object.entries(saved.cachedScrambles)) {
+      const idx = Number(k);
+      if (Number.isInteger(idx) && idx >= 0 && typeof v === 'string' && v.length > 0) {
+        cachedScrambles[idx] = v;
+      }
+    }
+  }
+  return {
+    streamKey,
+    seed,
+    cursorIndex: rawCursor,
+    frontierIndex: rawFrontier,
+    cachedScrambles,
+  };
+}
+
+export function pruneScrambleCacheWindow(
+  cache: Readonly<Record<number, string>>,
+  cursorIndex: number,
+  frontierIndex: number,
+): Record<number, string> {
+  const entries = Object.entries(cache)
+    .map(([k, v]) => [Number(k), v] as const)
+    .filter(([idx, v]) => Number.isInteger(idx) && idx >= 0 && typeof v === 'string' && v.length > 0);
+  if (entries.length <= MAX_PERSISTED_CACHED_SCRAMBLES) {
+    return Object.fromEntries(entries);
+  }
+  // Prioritize keeping entries nearest to cursorIndex and frontierIndex
+  entries.sort((a, b) => {
+    const distA = Math.min(Math.abs(a[0] - cursorIndex), Math.abs(a[0] - frontierIndex));
+    const distB = Math.min(Math.abs(b[0] - cursorIndex), Math.abs(b[0] - frontierIndex));
+    return distA !== distB ? distA - distB : b[0] - a[0];
+  });
+  return Object.fromEntries(entries.slice(0, MAX_PERSISTED_CACHED_SCRAMBLES));
+}
+
+export function buildScrambleHistorySnapshot(
+  cache: Readonly<Record<number, string>>,
+  frontierIndex: number,
+): string[] {
+  const out: string[] = [];
+  for (let i = 0; i <= frontierIndex; i++) {
+    const sc = cache[i];
+    if (sc) out.push(sc);
+  }
+  return out;
+}
+
+/**
+ * Deterministically resolves the scramble for `(session, streamKey, index)`.
+ * Uses in-session cache first (0ms), then module-level deterministic cache,
+ * then generates from the session's fixed Mulberry32 seed for `(seed, streamKey, index)`.
+ */
+export async function resolveSeededScrambleAt(params: {
+  session: SessionRecord | undefined;
+  index: number;
+  crossColorMode: AppSettings['crossColorMode'];
+  cachedScrambles?: Readonly<Record<number, string>>;
+  bypassSessionCache?: boolean;
+}): Promise<string> {
+  const {
+    session,
+    index,
+    crossColorMode,
+    cachedScrambles,
+    bypassSessionCache = false,
+  } = params;
+  const safeIndex = Math.max(0, Math.floor(index));
+
   if (session?.scrambleType === 'hand') {
     return '';
   }
+
+  if (!bypassSessionCache && cachedScrambles?.[safeIndex]) {
+    return cachedScrambles[safeIndex]!;
+  }
+
   if (
     session?.scrambleType === 'custom' &&
     session.customScrambles &&
     session.customScrambles.length > 0
   ) {
-    return session.customScrambles[solveCount % session.customScrambles.length]!;
+    return session.customScrambles[safeIndex % session.customScrambles.length]!;
   }
-  return generateCfopScramble({
-    preset: session?.scramblePreset ?? 'wca',
+
+  const preset: CfopScramblePreset = session?.scramblePreset ?? 'wca';
+  const seed = getSessionScrambleSeed(session);
+  const scopeKey = `${preset}:${crossColorMode}`;
+  const memKey = `${seed}:${scopeKey}:${safeIndex}`;
+  const memHit = seededScrambleMemoryCache.get(memKey);
+  if (memHit) return memHit;
+
+  const rng = createScrambleRng(seed, scopeKey, safeIndex);
+  const generated = await generateCfopScramble({
+    preset,
+    crossColorMode,
+    rng,
+  });
+  if (generated) {
+    if (seededScrambleMemoryCache.size > 512) {
+      seededScrambleMemoryCache.clear();
+    }
+    seededScrambleMemoryCache.set(memKey, generated);
+  }
+  return generated;
+}
+
+export async function persistSessionScrambleCursor(
+  db: TrainerDb,
+  session: SessionRecord | undefined,
+  cursorIndex: number,
+  frontierIndex: number,
+  cachedScrambles: Readonly<Record<number, string>>,
+): Promise<SessionRecord | undefined> {
+  if (!session || !db.isOpen()) return session;
+  const streamKey = getSessionScrambleStreamKey(session);
+  const seed = getSessionScrambleSeed(session);
+  const safeCursor = Math.max(0, Math.floor(cursorIndex));
+  const safeFrontier = Math.max(safeCursor, Math.floor(frontierIndex));
+  const prunedCache = pruneScrambleCacheWindow(cachedScrambles, safeCursor, safeFrontier);
+
+  const nextCursor: ScrambleStreamCursor = {
+    cursorIndex: safeCursor,
+    frontierIndex: safeFrontier,
+    cachedScrambles: prunedCache,
+  };
+  const updated: SessionRecord = {
+    ...session,
+    scrambleSeed: seed,
+    scrambleCursors: {
+      ...(session.scrambleCursors ?? {}),
+      [streamKey]: nextCursor,
+    },
+  };
+  try {
+    await db.sessions.put(updated);
+  } catch (err) {
+    if (err instanceof Error && err.name === 'DatabaseClosedError') {
+      return updated;
+    }
+    throw err;
+  }
+  return updated;
+}
+
+export async function generateScrambleForSession(
+  session: SessionRecord | undefined,
+  solveCount: number,
+  crossColorMode: AppSettings['crossColorMode'] = 'white',
+): Promise<string> {
+  return resolveSeededScrambleAt({
+    session,
+    index: solveCount,
     crossColorMode,
   });
 }

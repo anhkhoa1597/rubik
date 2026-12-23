@@ -1,5 +1,9 @@
 import { formatAlg, parseAlg, simplifyAlg } from './alg';
-import { generateFallbackScramble, generateScramble333 } from './scramble';
+import {
+  ensureCubingSearchConfigured,
+  generateFallbackScramble,
+  generateScramble333,
+} from './scramble';
 import { type FaceChar } from './state';
 
 export type CfopScramblePreset =
@@ -260,6 +264,7 @@ function isSolvedModuloU(edgePieces: readonly number[], cornerPieces: readonly n
 
 const U_EDGES = [0, 1, 2, 3] as const;
 const U_CORNERS = [0, 1, 2, 3] as const;
+const ALL_EDGES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as const;
 const ALL_CORNERS = [0, 1, 2, 3, 4, 5, 6, 7] as const;
 const NON_CROSS_EDGES = [0, 1, 2, 3, 8, 9, 10, 11] as const;
 const LAST_SLOT_EDGES = [0, 1, 2, 3, 8] as const;
@@ -305,7 +310,7 @@ interface BuiltPatternSpec {
 }
 
 function buildPatternSpecForPreset(
-  preset: Exclude<CfopScramblePreset, 'wca'>,
+  preset: CfopScramblePreset,
   rng: () => number,
 ): BuiltPatternSpec {
   const identityEdges = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
@@ -330,6 +335,27 @@ function buildPatternSpecForPreset(
   };
 
   switch (preset) {
+    case 'wca': {
+      for (let attempt = 0; attempt < 20; attempt++) {
+        const { edgePieces, cornerPieces } = makePermPair(ALL_EDGES, ALL_CORNERS);
+        const edgeOri = randomOrientations(ALL_EDGES, 12, 2, rng);
+        const cornerOri = randomOrientations(ALL_CORNERS, 8, 3, rng);
+        if (
+          !isIdenticalArray(edgePieces, identityEdges) ||
+          !isIdenticalArray(cornerPieces, identityCorners) ||
+          edgeOri.some((v) => v !== 0) ||
+          cornerOri.some((v) => v !== 0)
+        ) {
+          return { edgePieces, edgeOri, cornerPieces, cornerOri };
+        }
+      }
+      return {
+        edgePieces: [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10],
+        edgeOri: [1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0],
+        cornerPieces: [1, 0, 3, 2, 5, 4, 7, 6],
+        cornerOri: [1, 2, 1, 2, 0, 0, 0, 0],
+      };
+    }
     case 'cross_solved': {
       const { edgePieces, cornerPieces } = makePermPair(NON_CROSS_EDGES, ALL_CORNERS);
       const edgeOri = randomOrientations(NON_CROSS_EDGES, 12, 2, rng);
@@ -634,43 +660,51 @@ export async function generateCfopScramble(options: CfopScrambleOptions): Promis
     preset,
     crossColorMode = 'white',
     preferRandomState = true,
-    rng = Math.random,
+    rng,
   } = options;
 
-  if (preset === 'wca') {
-    return generateScramble333({ preferRandomState, rng });
+  const activeRng = rng ?? Math.random;
+
+  // When no custom/seeded RNG is provided for WCA, use cubing/scramble directly.
+  // When a deterministic seeded `rng` IS provided, solve a seeded valid random 3x3x3
+  // KPattern via Kociemba so WCA scrambles are both random-state AND 100% reproducible!
+  if (preset === 'wca' && !rng) {
+    return generateScramble333({ preferRandomState, rng: activeRng });
   }
 
-  const crossFace = pickCrossFace(crossColorMode, rng);
+  const crossFace = preset === 'wca' ? 'D' : pickCrossFace(crossColorMode, activeRng);
 
-  try {
-    const [kpuzzle, { KPattern }, { experimentalSolve3x3x3IgnoringCenters }] = await Promise.all([
-      get333Kpuzzle(),
-      import('cubing/kpuzzle'),
-      import('cubing/search'),
-    ]);
+  if (preferRandomState) {
+    try {
+      await ensureCubingSearchConfigured();
+      const [kpuzzle, { KPattern }, { experimentalSolve3x3x3IgnoringCenters }] = await Promise.all([
+        get333Kpuzzle(),
+        import('cubing/kpuzzle'),
+        import('cubing/search'),
+      ]);
 
-    const def = kpuzzle.defaultPattern();
-    const spec = buildPatternSpecForPreset(preset, rng);
+      const def = kpuzzle.defaultPattern();
+      const spec = buildPatternSpecForPreset(preset, activeRng);
 
-    let pattern = new KPattern(kpuzzle, {
-      EDGES: { pieces: spec.edgePieces, orientation: spec.edgeOri },
-      CORNERS: { pieces: spec.cornerPieces, orientation: spec.cornerOri },
-      CENTERS: def.patternData.CENTERS!,
-    });
+      let pattern = new KPattern(kpuzzle, {
+        EDGES: { pieces: spec.edgePieces, orientation: spec.edgeOri },
+        CORNERS: { pieces: spec.cornerPieces, orientation: spec.cornerOri },
+        CENTERS: def.patternData.CENTERS!,
+      });
 
-    if (spec.postAlg) {
-      pattern = pattern.applyAlg(spec.postAlg);
+      if (spec.postAlg) {
+        pattern = pattern.applyAlg(spec.postAlg);
+      }
+
+      const solution = await experimentalSolve3x3x3IgnoringCenters(pattern);
+      const canonicalScramble = solution.invert().toString().trim();
+      if (canonicalScramble.length > 0) {
+        return remapAlgFromDCross(canonicalScramble, crossFace);
+      }
+    } catch {
+      // Graceful fallback if solver fails to initialize
     }
-
-    const solution = await experimentalSolve3x3x3IgnoringCenters(pattern);
-    const canonicalScramble = solution.invert().toString().trim();
-    if (canonicalScramble.length > 0) {
-      return remapAlgFromDCross(canonicalScramble, crossFace);
-    }
-  } catch {
-    // Graceful fallback if solver fails to initialize
   }
 
-  return generateFallbackScramble(18, rng);
+  return generateFallbackScramble(preset === 'wca' ? 20 : 18, activeRng);
 }

@@ -1,6 +1,5 @@
 import {
   createScrambleTracker,
-  generateCfopScramble,
   getLiveGyro,
   isSolved,
 } from '../../modules/cube-engine';
@@ -25,22 +24,28 @@ import {
 } from '../../features/playground/audio';
 import {
   buildPlaygroundReconcilePatch,
-  generateScrambleForSession,
+  buildScrambleHistorySnapshot,
   getActiveSession,
+  persistSessionScrambleCursor,
   pushActiveSolveGyroFrame,
+  readSessionScrambleCursor,
   resetActiveSolveGyroFrames,
   resetSolveClockAnchor,
+  resolveSeededScrambleAt,
   snapshotActiveSolveGyroFrames,
   type AppSliceCreator,
   type PlaygroundSlice,
 } from './shared';
 
 let isStoppingSolve = false;
+let scrambleNavReqSeq = 0;
 
 export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get) => ({
   scramble: '',
   scrambleHistory: [],
   scrambleHistoryIdx: 0,
+  scrambleFrontierIdx: 0,
+  scrambleStreamCache: {},
   scrambleTracker: createScrambleTracker(''),
   scrambleProgressIdx: 0,
   scrambleCompleted: false,
@@ -98,60 +103,54 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
   },
 
   nextScramble: async () => {
+    const reqId = ++scrambleNavReqSeq;
     const state = get();
     const activeSess = getActiveSession(state);
+    const nextIdx = state.scrambleHistoryIdx + 1;
+    const nextFrontier = Math.max(state.scrambleFrontierIdx, nextIdx);
 
-    if (state.scrambleHistoryIdx < state.scrambleHistory.length - 1) {
-      const nextIdx = state.scrambleHistoryIdx + 1;
-      const nextStr = state.scrambleHistory[nextIdx]!;
-      state.gestureDetector.reset();
-      const reconciled = buildPlaygroundReconcilePatch({
-        scramble: nextStr,
-        baseTracker: createScrambleTracker(nextStr),
-        facelets: state.facelets,
-        activeSess,
-        settings: state.settings,
-        connectionStatus: state.connectionStatus,
-        timerPhase: 'idle',
-        manualHoldReady: false,
-      });
-      set({
-        scramble: nextStr,
-        scrambleHistoryIdx: nextIdx,
-        scrambleTracker: reconciled.scrambleTracker,
-        scrambleProgressIdx: reconciled.scrambleProgressIdx,
-        scrambleCompleted: reconciled.scrambleCompleted,
-        timerPhase: reconciled.timerPhase,
-        manualHoldReady: false,
-        activeSolveMoves: [],
-      });
-      return;
-    }
+    const nextStr = await resolveSeededScrambleAt({
+      session: activeSess,
+      index: nextIdx,
+      crossColorMode: state.settings.crossColorMode,
+      cachedScrambles: state.scrambleStreamCache,
+    });
+    if (reqId !== scrambleNavReqSeq) return;
 
-    const scramble = await generateScrambleForSession(
-      activeSess,
-      state.solves.length + 1,
-      state.settings.crossColorMode,
-    );
     const live = get();
+    const liveSess = getActiveSession(live);
     live.gestureDetector.reset();
-    const nextHist = scramble
-      ? [...live.scrambleHistory.slice(-29), scramble]
-      : live.scrambleHistory;
+    const nextCache: Record<number, string> = nextStr
+      ? { ...live.scrambleStreamCache, [nextIdx]: nextStr }
+      : { ...live.scrambleStreamCache };
+    const persistedSess = await persistSessionScrambleCursor(
+      live.db,
+      liveSess,
+      nextIdx,
+      nextFrontier,
+      nextCache,
+    );
+    const finalLive = get();
+    const nextSessions = persistedSess
+      ? finalLive.sessions.map((s) => (s.id === persistedSess.id ? persistedSess : s))
+      : finalLive.sessions;
     const reconciled = buildPlaygroundReconcilePatch({
-      scramble,
-      baseTracker: createScrambleTracker(scramble),
-      facelets: live.facelets,
-      activeSess: getActiveSession(live),
-      settings: live.settings,
-      connectionStatus: live.connectionStatus,
+      scramble: nextStr,
+      baseTracker: createScrambleTracker(nextStr),
+      facelets: finalLive.facelets,
+      activeSess: persistedSess ?? liveSess,
+      settings: finalLive.settings,
+      connectionStatus: finalLive.connectionStatus,
       timerPhase: 'idle',
       manualHoldReady: false,
     });
     set({
-      scramble,
-      scrambleHistory: nextHist,
-      scrambleHistoryIdx: Math.max(0, nextHist.length - 1),
+      sessions: nextSessions,
+      scramble: nextStr,
+      scrambleHistory: buildScrambleHistorySnapshot(nextCache, nextFrontier),
+      scrambleHistoryIdx: nextIdx,
+      scrambleFrontierIdx: nextFrontier,
+      scrambleStreamCache: nextCache,
       scrambleTracker: reconciled.scrambleTracker,
       scrambleProgressIdx: reconciled.scrambleProgressIdx,
       scrambleCompleted: reconciled.scrambleCompleted,
@@ -164,40 +163,114 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
 
   prevScramble: () => {
     const state = get();
-    if (state.scrambleHistoryIdx <= 0 || state.scrambleHistory.length === 0) return;
+    if (state.scrambleHistoryIdx <= 0) return;
+    const reqId = ++scrambleNavReqSeq;
     const prevIdx = state.scrambleHistoryIdx - 1;
-    const prevStr = state.scrambleHistory[prevIdx]!;
-    state.gestureDetector.reset();
-    const reconciled = buildPlaygroundReconcilePatch({
-      scramble: prevStr,
-      baseTracker: createScrambleTracker(prevStr),
-      facelets: state.facelets,
-      activeSess: getActiveSession(state),
-      settings: state.settings,
-      connectionStatus: state.connectionStatus,
-      timerPhase: 'idle',
-      manualHoldReady: false,
-    });
-    set({
-      scramble: prevStr,
-      scrambleHistoryIdx: prevIdx,
-      scrambleTracker: reconciled.scrambleTracker,
-      scrambleProgressIdx: reconciled.scrambleProgressIdx,
-      scrambleCompleted: reconciled.scrambleCompleted,
-      timerPhase: reconciled.timerPhase,
-      manualHoldReady: false,
-      activeSolveMoves: [],
+    const activeSess = getActiveSession(state);
+    const cachedPrev = state.scrambleStreamCache[prevIdx];
+
+    if (cachedPrev !== undefined || activeSess?.scrambleType === 'hand') {
+      const prevStr = activeSess?.scrambleType === 'hand' ? '' : cachedPrev!;
+      state.gestureDetector.reset();
+      const reconciled = buildPlaygroundReconcilePatch({
+        scramble: prevStr,
+        baseTracker: createScrambleTracker(prevStr),
+        facelets: state.facelets,
+        activeSess,
+        settings: state.settings,
+        connectionStatus: state.connectionStatus,
+        timerPhase: 'idle',
+        manualHoldReady: false,
+      });
+      set({
+        scramble: prevStr,
+        scrambleHistoryIdx: prevIdx,
+        scrambleTracker: reconciled.scrambleTracker,
+        scrambleProgressIdx: reconciled.scrambleProgressIdx,
+        scrambleCompleted: reconciled.scrambleCompleted,
+        timerPhase: reconciled.timerPhase,
+        manualHoldReady: false,
+        activeSolveMoves: [],
+      });
+      void persistSessionScrambleCursor(
+        state.db,
+        activeSess,
+        prevIdx,
+        state.scrambleFrontierIdx,
+        state.scrambleStreamCache,
+      ).then((persistedSess) => {
+        if (!persistedSess) return;
+        set((curr) => ({
+          sessions: curr.sessions.map((s) => (s.id === persistedSess.id ? persistedSess : s)),
+        }));
+      });
+      return;
+    }
+
+    // Stepped further back than the persisted 64-entry cache after reload:
+    // regenerate deterministically from the session's fixed seed at `prevIdx`!
+    set({ scrambleHistoryIdx: prevIdx });
+    void resolveSeededScrambleAt({
+      session: activeSess,
+      index: prevIdx,
+      crossColorMode: state.settings.crossColorMode,
+    }).then(async (prevStr) => {
+      if (reqId !== scrambleNavReqSeq) return;
+      const live = get();
+      const liveSess = getActiveSession(live);
+      live.gestureDetector.reset();
+      const nextCache: Record<number, string> = prevStr
+        ? { ...live.scrambleStreamCache, [prevIdx]: prevStr }
+        : { ...live.scrambleStreamCache };
+      const persistedSess = await persistSessionScrambleCursor(
+        live.db,
+        liveSess,
+        prevIdx,
+        live.scrambleFrontierIdx,
+        nextCache,
+      );
+      const finalLive = get();
+      const nextSessions = persistedSess
+        ? finalLive.sessions.map((s) => (s.id === persistedSess.id ? persistedSess : s))
+        : finalLive.sessions;
+      const reconciled = buildPlaygroundReconcilePatch({
+        scramble: prevStr,
+        baseTracker: createScrambleTracker(prevStr),
+        facelets: finalLive.facelets,
+        activeSess: persistedSess ?? liveSess,
+        settings: finalLive.settings,
+        connectionStatus: finalLive.connectionStatus,
+        timerPhase: 'idle',
+        manualHoldReady: false,
+      });
+      set({
+        sessions: nextSessions,
+        scramble: prevStr,
+        scrambleHistory: buildScrambleHistorySnapshot(nextCache, finalLive.scrambleFrontierIdx),
+        scrambleHistoryIdx: prevIdx,
+        scrambleStreamCache: nextCache,
+        scrambleTracker: reconciled.scrambleTracker,
+        scrambleProgressIdx: reconciled.scrambleProgressIdx,
+        scrambleCompleted: reconciled.scrambleCompleted,
+        timerPhase: reconciled.timerPhase,
+        manualHoldReady: false,
+        activeSolveMoves: [],
+      });
     });
   },
 
   setScramble: (scramble) => {
     const state = get();
-    const nextHist = [...state.scrambleHistory.slice(-29), scramble];
+    const activeSess = getActiveSession(state);
+    const targetIdx = state.scrambleHistoryIdx;
+    const nextCache: Record<number, string> = scramble
+      ? { ...state.scrambleStreamCache, [targetIdx]: scramble }
+      : { ...state.scrambleStreamCache };
     const reconciled = buildPlaygroundReconcilePatch({
       scramble,
       baseTracker: createScrambleTracker(scramble),
       facelets: state.facelets,
-      activeSess: getActiveSession(state),
+      activeSess,
       settings: state.settings,
       connectionStatus: state.connectionStatus,
       timerPhase: 'idle',
@@ -205,17 +278,31 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
     });
     set({
       scramble,
-      scrambleHistory: nextHist,
-      scrambleHistoryIdx: nextHist.length - 1,
+      scrambleHistory: buildScrambleHistorySnapshot(nextCache, state.scrambleFrontierIdx),
+      scrambleHistoryIdx: targetIdx,
+      scrambleStreamCache: nextCache,
       scrambleTracker: reconciled.scrambleTracker,
       scrambleProgressIdx: reconciled.scrambleProgressIdx,
       scrambleCompleted: reconciled.scrambleCompleted,
       timerPhase: reconciled.timerPhase,
       manualHoldReady: false,
     });
+    void persistSessionScrambleCursor(
+      state.db,
+      activeSess,
+      targetIdx,
+      state.scrambleFrontierIdx,
+      nextCache,
+    ).then((persistedSess) => {
+      if (!persistedSess) return;
+      set((curr) => ({
+        sessions: curr.sessions.map((s) => (s.id === persistedSess.id ? persistedSess : s)),
+      }));
+    });
   },
 
   setSessionScramblePreset: async (preset) => {
+    const reqId = ++scrambleNavReqSeq;
     const state = get();
     const activeSess = getActiveSession(state);
     if (!activeSess) return;
@@ -225,33 +312,46 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
       scrambleType: 'random',
       scramblePreset: preset,
     };
-    await state.db.sessions.put(updatedSess);
-    const sessions = await state.db.sessions.orderBy('createdAt').toArray();
-    set({ sessions });
-
-    const nextScrambleStr = await generateCfopScramble({
-      preset,
+    const { cursorIndex, frontierIndex, cachedScrambles } = readSessionScrambleCursor(updatedSess);
+    const nextScrambleStr = await resolveSeededScrambleAt({
+      session: updatedSess,
+      index: cursorIndex,
       crossColorMode: state.settings.crossColorMode,
+      cachedScrambles,
     });
+    if (reqId !== scrambleNavReqSeq) return;
+
+    const nextCache: Record<number, string> = nextScrambleStr
+      ? { ...cachedScrambles, [cursorIndex]: nextScrambleStr }
+      : { ...cachedScrambles };
+    const persistedSess =
+      (await persistSessionScrambleCursor(
+        state.db,
+        updatedSess,
+        cursorIndex,
+        frontierIndex,
+        nextCache,
+      )) ?? updatedSess;
+    const sessions = await state.db.sessions.orderBy('createdAt').toArray();
     const live = get();
     live.gestureDetector.reset();
-    const nextHist = nextScrambleStr
-      ? [...live.scrambleHistory.slice(-29), nextScrambleStr]
-      : live.scrambleHistory;
     const reconciled = buildPlaygroundReconcilePatch({
       scramble: nextScrambleStr,
       baseTracker: createScrambleTracker(nextScrambleStr),
       facelets: live.facelets,
-      activeSess: updatedSess,
+      activeSess: persistedSess,
       settings: live.settings,
       connectionStatus: live.connectionStatus,
       timerPhase: 'idle',
       manualHoldReady: false,
     });
     set({
+      sessions,
       scramble: nextScrambleStr,
-      scrambleHistory: nextHist,
-      scrambleHistoryIdx: Math.max(0, nextHist.length - 1),
+      scrambleHistory: buildScrambleHistorySnapshot(nextCache, frontierIndex),
+      scrambleHistoryIdx: cursorIndex,
+      scrambleFrontierIdx: frontierIndex,
+      scrambleStreamCache: nextCache,
       scrambleTracker: reconciled.scrambleTracker,
       scrambleProgressIdx: reconciled.scrambleProgressIdx,
       scrambleCompleted: reconciled.scrambleCompleted,
@@ -456,19 +556,35 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
         playSolvedChime(true);
       }
 
+      // Always advance to the next scramble AFTER the highest reached frontier (`frontier + 1`),
+      // even if the user had navigated left (`<`) to re-solve an older scramble!
+      const nextFrontierIdx = state.scrambleFrontierIdx + 1;
+
       const [solves, nextScrambleStr] = await Promise.all([
         isIncognito
           ? Promise.resolve([record, ...state.solves])
           : listSolvesBySession(state.db, state.activeSessionId),
-        generateScrambleForSession(
-          activeSess,
-          state.solves.length + 1,
-          state.settings.crossColorMode,
-        ),
+        resolveSeededScrambleAt({
+          session: activeSess,
+          index: nextFrontierIdx,
+          crossColorMode: state.settings.crossColorMode,
+          bypassSessionCache: true,
+        }),
       ]);
-      const nextHist = nextScrambleStr
-        ? [...state.scrambleHistory.slice(-29), nextScrambleStr]
-        : state.scrambleHistory;
+      const nextCache: Record<number, string> = nextScrambleStr
+        ? { ...state.scrambleStreamCache, [nextFrontierIdx]: nextScrambleStr }
+        : { ...state.scrambleStreamCache };
+      const persistedSess = await persistSessionScrambleCursor(
+        state.db,
+        activeSess,
+        nextFrontierIdx,
+        nextFrontierIdx,
+        nextCache,
+      );
+      const liveAfterSave = get();
+      const nextSessions = persistedSess
+        ? liveAfterSave.sessions.map((s) => (s.id === persistedSess.id ? persistedSess : s))
+        : liveAfterSave.sessions;
       state.gestureDetector.reset();
 
       const postSolveSuggestions =
@@ -485,6 +601,7 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
           : state.incognitoDetails;
 
       set({
+        sessions: nextSessions,
         timerPhase: 'finished',
         manualHoldReady: false,
         timerStartHostMs: null,
@@ -497,8 +614,10 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
         lastSolveCompletedAtMs: recordAsSmartCube ? Date.now() : null,
         lastSolveId: solveId,
         scramble: nextScrambleStr,
-        scrambleHistory: nextHist,
-        scrambleHistoryIdx: Math.max(0, nextHist.length - 1),
+        scrambleHistory: buildScrambleHistorySnapshot(nextCache, nextFrontierIdx),
+        scrambleHistoryIdx: nextFrontierIdx,
+        scrambleFrontierIdx: nextFrontierIdx,
+        scrambleStreamCache: nextCache,
         scrambleTracker: createScrambleTracker(nextScrambleStr),
         scrambleProgressIdx: 0,
         scrambleCompleted: activeSess?.scrambleType === 'hand',
@@ -525,7 +644,8 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
     const activeSess = getActiveSession(state);
     const isIncognito = Boolean(activeSess?.incognito);
 
-    if (state.timerPhase === 'solving' && state.settings.u8AbortMode === 'dnf') {
+    const savedAsDnf = state.timerPhase === 'solving' && state.settings.u8AbortMode === 'dnf';
+    if (savedAsDnf) {
       const solveId = `solve-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       const abortedElapsedMs =
         state.timerStartHostMs !== null
@@ -553,16 +673,37 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
       }
     }
 
-    const nextScrambleStr = await generateScrambleForSession(
-      activeSess,
-      state.solves.length,
-      state.settings.crossColorMode,
-    );
-    const nextHist = nextScrambleStr
-      ? [...state.scrambleHistory.slice(-29), nextScrambleStr]
-      : state.scrambleHistory;
+    // Only advance the scramble frontier if a DNF solve was actually recorded;
+    // cancelled solves keep the exact current scramble so the user can retry it!
+    const nextCursorIdx = savedAsDnf ? state.scrambleFrontierIdx + 1 : state.scrambleHistoryIdx;
+    const nextFrontierIdx = savedAsDnf ? nextCursorIdx : state.scrambleFrontierIdx;
+    const nextScrambleStr = savedAsDnf
+      ? await resolveSeededScrambleAt({
+          session: activeSess,
+          index: nextCursorIdx,
+          crossColorMode: state.settings.crossColorMode,
+          bypassSessionCache: true,
+        })
+      : state.scramble;
+    const nextCache: Record<number, string> = nextScrambleStr
+      ? { ...state.scrambleStreamCache, [nextCursorIdx]: nextScrambleStr }
+      : { ...state.scrambleStreamCache };
+    const persistedSess = savedAsDnf
+      ? await persistSessionScrambleCursor(
+          state.db,
+          activeSess,
+          nextCursorIdx,
+          nextFrontierIdx,
+          nextCache,
+        )
+      : undefined;
+    const liveAfterAbort = get();
+    const nextSessions = persistedSess
+      ? liveAfterAbort.sessions.map((s) => (s.id === persistedSess.id ? persistedSess : s))
+      : liveAfterAbort.sessions;
 
     set({
+      sessions: nextSessions,
       timerPhase: 'idle',
       manualHoldReady: false,
       timerStartHostMs: null,
@@ -572,8 +713,10 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
       inspectionPenalty: 'none',
       activeSolveMoves: [],
       scramble: nextScrambleStr,
-      scrambleHistory: nextHist,
-      scrambleHistoryIdx: Math.max(0, nextHist.length - 1),
+      scrambleHistory: buildScrambleHistorySnapshot(nextCache, nextFrontierIdx),
+      scrambleHistoryIdx: nextCursorIdx,
+      scrambleFrontierIdx: nextFrontierIdx,
+      scrambleStreamCache: nextCache,
       scrambleTracker: createScrambleTracker(nextScrambleStr),
       scrambleProgressIdx: 0,
       scrambleCompleted: activeSess?.scrambleType === 'hand',

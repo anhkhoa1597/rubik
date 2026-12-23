@@ -1,4 +1,7 @@
-import { createScrambleTracker } from '../../modules/cube-engine';
+import {
+  createScrambleTracker,
+  deriveSessionScrambleSeed,
+} from '../../modules/cube-engine';
 import { buildCaseLookupIndex, loadCoreSubsets } from '../../modules/alg-catalog';
 import { GestureDetector } from '../../modules/gesture-engine';
 import { buildSmartSrsReport, syncSolveHistoryToSrs } from '../../modules/srs-training';
@@ -17,8 +20,11 @@ import {
 } from '../../modules/storage-backup';
 import {
   buildPlaygroundReconcilePatch,
-  generateScrambleForSession,
+  buildScrambleHistorySnapshot,
   getActiveSession,
+  persistSessionScrambleCursor,
+  readSessionScrambleCursor,
+  resolveSeededScrambleAt,
   type AppSliceCreator,
   type SessionSlice,
 } from './shared';
@@ -50,11 +56,20 @@ export const createSessionSlice: AppSliceCreator<SessionSlice> = (set, get) => (
       : session.id;
     const activeSess = sessions.find((s) => s.id === activeSessionId) ?? session;
     const solves = activeSess.incognito ? [] : await listSolvesBySession(db, activeSessionId);
-    const scramble = await generateScrambleForSession(
-      activeSess,
-      solves.length,
-      settings.crossColorMode,
-    );
+    const { cursorIndex, frontierIndex, cachedScrambles } = readSessionScrambleCursor(activeSess);
+    const scramble = await resolveSeededScrambleAt({
+      session: activeSess,
+      index: cursorIndex,
+      crossColorMode: settings.crossColorMode,
+      cachedScrambles,
+    });
+    const nextCache: Record<number, string> = scramble
+      ? { ...cachedScrambles, [cursorIndex]: scramble }
+      : { ...cachedScrambles };
+    const persistedSess =
+      (await persistSessionScrambleCursor(db, activeSess, cursorIndex, frontierIndex, nextCache)) ??
+      activeSess;
+    const nextSessions = sessions.map((s) => (s.id === persistedSess.id ? persistedSess : s));
     const tracker = createScrambleTracker(scramble);
     const lookupIndex = buildCaseLookupIndex(coreCases);
     const detector = new GestureDetector(settings.gestureConfig);
@@ -63,15 +78,17 @@ export const createSessionSlice: AppSliceCreator<SessionSlice> = (set, get) => (
       db,
       initialized: true,
       settings,
-      sessions,
+      sessions: nextSessions,
       activeSessionId,
       solves,
       scramble,
-      scrambleHistory: scramble ? [scramble] : [],
-      scrambleHistoryIdx: 0,
+      scrambleHistory: buildScrambleHistorySnapshot(nextCache, frontierIndex),
+      scrambleHistoryIdx: cursorIndex,
+      scrambleFrontierIdx: frontierIndex,
+      scrambleStreamCache: nextCache,
       scrambleTracker: tracker,
       scrambleProgressIdx: 0,
-      scrambleCompleted: activeSess.scrambleType === 'hand',
+      scrambleCompleted: persistedSess.scrambleType === 'hand',
       coreCases,
       lookupIndex,
       gestureDetector: detector,
@@ -86,24 +103,42 @@ export const createSessionSlice: AppSliceCreator<SessionSlice> = (set, get) => (
     const db = state.db;
     const targetSess = state.sessions.find((s) => s.id === sessionId);
     const solves = targetSess?.incognito ? [] : await listSolvesBySession(db, sessionId);
-    const scramble = await generateScrambleForSession(
-      targetSess,
-      solves.length,
-      state.settings.crossColorMode,
-    );
+    const { cursorIndex, frontierIndex, cachedScrambles } = readSessionScrambleCursor(targetSess);
+    const scramble = await resolveSeededScrambleAt({
+      session: targetSess,
+      index: cursorIndex,
+      crossColorMode: state.settings.crossColorMode,
+      cachedScrambles,
+    });
+    const nextCache: Record<number, string> = scramble
+      ? { ...cachedScrambles, [cursorIndex]: scramble }
+      : { ...cachedScrambles };
+    const persistedSess = targetSess
+      ? ((await persistSessionScrambleCursor(
+          db,
+          targetSess,
+          cursorIndex,
+          frontierIndex,
+          nextCache,
+        )) ?? targetSess)
+      : undefined;
     await state.saveSettingsPatch({ activeSessionId: sessionId });
     const live = get();
+    const nextSessions = persistedSess
+      ? live.sessions.map((s) => (s.id === persistedSess.id ? persistedSess : s))
+      : live.sessions;
     const reconciled = buildPlaygroundReconcilePatch({
       scramble,
       baseTracker: createScrambleTracker(scramble),
       facelets: live.facelets,
-      activeSess: targetSess,
+      activeSess: persistedSess ?? targetSess,
       settings: live.settings,
       connectionStatus: live.connectionStatus,
       timerPhase: 'idle',
       manualHoldReady: false,
     });
     set({
+      sessions: nextSessions,
       activeSessionId: sessionId,
       solves,
       incognitoDetails: {},
@@ -112,8 +147,10 @@ export const createSessionSlice: AppSliceCreator<SessionSlice> = (set, get) => (
       selectedSolveDetail: null,
       postSolveSuggestions: [],
       scramble,
-      scrambleHistory: scramble ? [scramble] : [],
-      scrambleHistoryIdx: 0,
+      scrambleHistory: buildScrambleHistorySnapshot(nextCache, frontierIndex),
+      scrambleHistoryIdx: cursorIndex,
+      scrambleFrontierIdx: frontierIndex,
+      scrambleStreamCache: nextCache,
       scrambleTracker: reconciled.scrambleTracker,
       scrambleProgressIdx: reconciled.scrambleProgressIdx,
       scrambleCompleted: reconciled.scrambleCompleted,
@@ -126,8 +163,9 @@ export const createSessionSlice: AppSliceCreator<SessionSlice> = (set, get) => (
     const trimmed = name.trim();
     if (!trimmed) return;
     const db = get().db;
+    const newId = `sess-${Date.now()}`;
     const created: SessionRecord = {
-      id: `sess-${Date.now()}`,
+      id: newId,
       name: trimmed.slice(0, 20),
       createdAt: Date.now(),
       inspectionEnabled: options?.inspectionEnabled ?? get().settings.inspectionEnabled,
@@ -135,6 +173,7 @@ export const createSessionSlice: AppSliceCreator<SessionSlice> = (set, get) => (
       scrambleType: options?.scrambleType ?? 'random',
       scramblePreset: options?.scramblePreset ?? 'wca',
       customScrambles: options?.customScrambles,
+      scrambleSeed: deriveSessionScrambleSeed(newId),
     };
     await db.sessions.put(created);
     const sessions = await db.sessions.orderBy('createdAt').toArray();

@@ -55,11 +55,20 @@ export {
 } from './transforms';
 
 export {
+  ensureCubingSearchConfigured,
   generateFallbackScramble,
   generateScramble333,
   validateScramble333,
   type ScrambleOptions,
 } from './scramble';
+
+export {
+  DEFAULT_PLAYGROUND_SCRAMBLE_SEED,
+  createMulberry32,
+  createScrambleRng,
+  deriveSessionScrambleSeed,
+  hashSeedString,
+} from './seededRng';
 
 export {
   CFOP_SCRAMBLE_GROUPS,

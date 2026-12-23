@@ -14,6 +14,7 @@ export {
   type PhaseBreakdownRecord,
   type PhaseQualityTag,
   type ReviewLogRecord,
+  type ScrambleStreamCursor,
   type SerializedFsrsCard,
   type SessionRecord,
   type SessionScrambleType,

@@ -11,6 +11,7 @@ export interface ScrambleHeaderBarProps {
   isScrambleReadyNoInspect: boolean;
   solveNumber: number;
   scrambleHistoryIdx: number;
+  scrambleFrontierIdx: number;
   scramblePresetRef: RefObject<HTMLDivElement | null>;
   scramblePresetOpen: boolean;
   setScramblePresetOpen: (updater: boolean | ((prev: boolean) => boolean)) => void;
@@ -27,6 +28,7 @@ export function ScrambleHeaderBar({
   isScrambleReadyNoInspect,
   solveNumber,
   scrambleHistoryIdx,
+  scrambleFrontierIdx,
   scramblePresetRef,
   scramblePresetOpen,
   setScramblePresetOpen,
@@ -60,8 +62,24 @@ export function ScrambleHeaderBar({
         <ChevronLeft className="h-4 w-4" />
       </button>
 
-      <span className="font-mono-tabular text-sm text-[var(--color-disabled)]">
-        #{solveNumber}
+      <span
+        data-testid="scramble-index-label"
+        title={
+          scrambleHistoryIdx < scrambleFrontierIdx
+            ? `Đang xem lại scramble #${scrambleHistoryIdx + 1} · Sau khi giải xong sẽ chuyển sang scramble #${scrambleFrontierIdx + 2}`
+            : `Scramble #${scrambleHistoryIdx + 1}`
+        }
+        className="font-mono-tabular text-sm text-[var(--color-disabled)] inline-flex items-center gap-1.5"
+      >
+        <span>#{solveNumber}</span>
+        {scrambleHistoryIdx < scrambleFrontierIdx && (
+          <span
+            data-testid="scramble-revisiting-badge"
+            className="rounded-full bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/35 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--color-accent)] leading-none"
+          >
+            ↺ #{scrambleHistoryIdx + 1}
+          </span>
+        )}
       </span>
 
       {/* Interactive CFOP Scramble Preset Selector (WCA default, csTimer-style CFOP list) */}

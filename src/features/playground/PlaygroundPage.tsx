@@ -73,6 +73,7 @@ export function PlaygroundPage() {
     incognitoDetails,
     scramble,
     scrambleHistoryIdx,
+    scrambleFrontierIdx,
     scrambleTracker,
     scrambleCompleted,
     timerPhase,
@@ -130,6 +131,7 @@ export function PlaygroundPage() {
       incognitoDetails: s.incognitoDetails,
       scramble: s.scramble,
       scrambleHistoryIdx: s.scrambleHistoryIdx,
+      scrambleFrontierIdx: s.scrambleFrontierIdx,
       scrambleTracker: s.scrambleTracker,
       scrambleCompleted: s.scrambleCompleted,
       timerPhase: s.timerPhase,
@@ -1091,6 +1093,7 @@ export function PlaygroundPage() {
               isScrambleReadyNoInspect={isScrambleReadyNoInspect}
               solveNumber={solves.length + 1}
               scrambleHistoryIdx={scrambleHistoryIdx}
+              scrambleFrontierIdx={scrambleFrontierIdx}
               scramblePresetRef={scramblePresetRef}
               scramblePresetOpen={scramblePresetOpen}
               setScramblePresetOpen={setScramblePresetOpen}
