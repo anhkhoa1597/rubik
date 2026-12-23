@@ -41,23 +41,38 @@ export default defineConfig(({ mode }) => {
       exclude: ['cubing'],
     },
     build: {
+      // Avoid injecting DOM `document.getElementsByTagName` preload helpers into cubing.js Web Workers
+      modulePreload: false,
       rollupOptions: {
         output: {
           manualChunks(id) {
             if (!id.includes('node_modules')) return undefined;
-            if (id.includes('/react/') || id.includes('/react-dom/') || id.includes('/scheduler/')) {
+            if (
+              id.includes('/node_modules/react/') ||
+              id.includes('/node_modules/react-dom/') ||
+              id.includes('/node_modules/scheduler/')
+            ) {
               return 'vendor-react';
             }
-            if (id.includes('/dexie/')) {
+            if (id.includes('/node_modules/dexie/')) {
               return 'vendor-dexie';
             }
-            if (id.includes('/gan-web-bluetooth/') || id.includes('/rxjs/') || id.includes('/aes-js/')) {
+            if (
+              id.includes('/node_modules/gan-web-bluetooth/') ||
+              id.includes('/node_modules/rxjs/') ||
+              id.includes('/node_modules/aes-js/') ||
+              id.includes('/node_modules/tslib/')
+            ) {
               return 'vendor-ble';
             }
-            if (id.includes('/lucide-react/')) {
+            if (id.includes('/node_modules/lucide-react/')) {
               return 'vendor-icons';
             }
-            if (id.includes('/ts-fsrs/') || id.includes('/zustand/') || id.includes('/@tanstack/')) {
+            if (
+              id.includes('/node_modules/ts-fsrs/') ||
+              id.includes('/node_modules/zustand/') ||
+              id.includes('/node_modules/@tanstack/')
+            ) {
               return 'vendor-state';
             }
             return undefined;

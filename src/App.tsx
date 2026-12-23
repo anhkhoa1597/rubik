@@ -53,52 +53,32 @@ function RouteLoadingFallback() {
   );
 }
 
+const BRAND_COS30 = Math.cos(Math.PI / 6);
+const BRAND_CX = 18;
+const BRAND_CY = 18;
+const BRAND_R = 14.5;
+
+const BRAND_V_CENTER: readonly [number, number] = [BRAND_CX, BRAND_CY];
+const BRAND_V_TOP: readonly [number, number] = [BRAND_CX, BRAND_CY - BRAND_R];
+const BRAND_V_TR: readonly [number, number] = [BRAND_CX + BRAND_R * BRAND_COS30, BRAND_CY - BRAND_R * 0.5];
+const BRAND_V_TL: readonly [number, number] = [BRAND_CX - BRAND_R * BRAND_COS30, BRAND_CY - BRAND_R * 0.5];
+const BRAND_V_BR: readonly [number, number] = [BRAND_CX + BRAND_R * BRAND_COS30, BRAND_CY + BRAND_R * 0.5];
+const BRAND_V_BL: readonly [number, number] = [BRAND_CX - BRAND_R * BRAND_COS30, BRAND_CY + BRAND_R * 0.5];
+const BRAND_V_BOT: readonly [number, number] = [BRAND_CX, BRAND_CY + BRAND_R];
+
 const BRAND_CUBE_FACES: readonly {
-  pts: readonly [[number, number], [number, number], [number, number], [number, number]];
-  colors: readonly string[];
+  pts: readonly [
+    readonly [number, number],
+    readonly [number, number],
+    readonly [number, number],
+    readonly [number, number],
+  ];
+  fill: string;
 }[] = [
-  // Top (U) face — vivid White/Yellow/Orange/Blue Rubik's brand pattern
-  {
-    pts: [
-      [18, 3.5],
-      [30.5, 10.6],
-      [18, 17.8],
-      [5.5, 10.6],
-    ],
-    colors: [
-      '#ECE8E2', '#FFE62A', '#FF801F',
-      '#3D7CE0', '#ECE8E2', '#FFE62A',
-      '#1ABE57', '#ECE8E2', '#FF801F',
-    ],
-  },
-  // Front-Left (F) face — Blue & Green
-  {
-    pts: [
-      [5.5, 10.6],
-      [18, 17.8],
-      [18, 32.5],
-      [5.5, 25.3],
-    ],
-    colors: [
-      '#3D7CE0', '#1ABE57', '#3D7CE0',
-      '#1ABE57', '#3D7CE0', '#ECE8E2',
-      '#3D7CE0', '#3D7CE0', '#1ABE57',
-    ],
-  },
-  // Front-Right (R) face — Orange & Red
-  {
-    pts: [
-      [18, 17.8],
-      [30.5, 10.6],
-      [30.5, 25.3],
-      [18, 32.5],
-    ],
-    colors: [
-      '#FF801F', '#FFE62A', '#EB4242',
-      '#FA8C38', '#FF801F', '#FF801F',
-      '#FF801F', '#EB4242', '#FA8C38',
-    ],
-  },
+  // Exact WCA standard UFR solved orientation: White Top, Green Front-Left, Red Front-Right
+  { pts: [BRAND_V_TOP, BRAND_V_TR, BRAND_V_CENTER, BRAND_V_TL], fill: 'url(#brandWhite)' },
+  { pts: [BRAND_V_TL, BRAND_V_CENTER, BRAND_V_BOT, BRAND_V_BL], fill: 'url(#brandGreen)' },
+  { pts: [BRAND_V_CENTER, BRAND_V_TR, BRAND_V_BR, BRAND_V_BOT], fill: 'url(#brandRed)' },
 ];
 
 function brandBilerp(
@@ -116,37 +96,75 @@ function brandBilerp(
   return [tx + (bx - tx) * v, ty + (by - ty) * v];
 }
 
+function brandRoundedPath(pts: readonly (readonly [number, number])[], ratio = 0.24): string {
+  const n = pts.length;
+  const cmds: string[] = [];
+  for (let i = 0; i < n; i++) {
+    const prev = pts[(i - 1 + n) % n]!;
+    const curr = pts[i]!;
+    const next = pts[(i + 1) % n]!;
+    const inX = curr[0] + (prev[0] - curr[0]) * ratio;
+    const inY = curr[1] + (prev[1] - curr[1]) * ratio;
+    const outX = curr[0] + (next[0] - curr[0]) * ratio;
+    const outY = curr[1] + (next[1] - curr[1]) * ratio;
+    cmds.push(i === 0 ? `M ${inX.toFixed(2)} ${inY.toFixed(2)}` : `L ${inX.toFixed(2)} ${inY.toFixed(2)}`);
+    cmds.push(`Q ${curr[0].toFixed(2)} ${curr[1].toFixed(2)} ${outX.toFixed(2)} ${outY.toFixed(2)}`);
+  }
+  cmds.push('Z');
+  return cmds.join(' ');
+}
+
+const BRAND_BODY_PATH = brandRoundedPath(
+  [BRAND_V_TOP, BRAND_V_TR, BRAND_V_BR, BRAND_V_BOT, BRAND_V_BL, BRAND_V_TL].map(([x, y]) => [
+    BRAND_CX + (x - BRAND_CX) * 1.05,
+    BRAND_CY + (y - BRAND_CY) * 1.05,
+  ]),
+  0.1,
+);
+
+const BRAND_TILE_PATHS = BRAND_CUBE_FACES.flatMap((face, fIdx) => {
+  const [p00, p10, p11, p01] = face.pts;
+  const gap = 0.072;
+  const out: { key: string; d: string; fill: string }[] = [];
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const u0 = (c + gap) / 3;
+      const u1 = (c + 1 - gap) / 3;
+      const v0 = (r + gap) / 3;
+      const v1 = (r + 1 - gap) / 3;
+      const quad = [
+        brandBilerp(p00, p10, p11, p01, u0, v0),
+        brandBilerp(p00, p10, p11, p01, u1, v0),
+        brandBilerp(p00, p10, p11, p01, u1, v1),
+        brandBilerp(p00, p10, p11, p01, u0, v1),
+      ];
+      out.push({ key: `${fIdx}-${r}-${c}`, d: brandRoundedPath(quad, 0.24), fill: face.fill });
+    }
+  }
+  return out;
+});
+
 function BrandCubeLogo() {
   return (
     <svg width="34" height="34" viewBox="0 0 36 36" className="shrink-0" aria-hidden="true">
-      <polygon
-        points="18,3.2 30.8,10.5 30.8,25.5 18,32.8 5.2,25.5 5.2,10.5"
-        fill="#0D1014"
-        stroke="#0D1014"
-        strokeWidth="1.2"
-        strokeLinejoin="round"
-      />
-      {BRAND_CUBE_FACES.map((face, fIdx) =>
-        face.colors.map((fill, i) => {
-          const r = Math.floor(i / 3);
-          const c = i % 3;
-          const pad = 0.055;
-          const u0 = c / 3 + pad;
-          const u1 = (c + 1) / 3 - pad;
-          const v0 = r / 3 + pad;
-          const v1 = (r + 1) / 3 - pad;
-          const [p00, p10, p11, p01] = face.pts;
-          const pts = [
-            brandBilerp(p00, p10, p11, p01, u0, v0),
-            brandBilerp(p00, p10, p11, p01, u1, v0),
-            brandBilerp(p00, p10, p11, p01, u1, v1),
-            brandBilerp(p00, p10, p11, p01, u0, v1),
-          ]
-            .map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`)
-            .join(' ');
-          return <polygon key={`${fIdx}-${i}`} points={pts} fill={fill} />;
-        }),
-      )}
+      <defs>
+        <linearGradient id="brandWhite" x1="20%" y1="0%" x2="80%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#E4EAF2" />
+        </linearGradient>
+        <linearGradient id="brandGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#2CE074" />
+          <stop offset="100%" stopColor="#15B554" />
+        </linearGradient>
+        <linearGradient id="brandRed" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FA4D4D" />
+          <stop offset="100%" stopColor="#D62828" />
+        </linearGradient>
+      </defs>
+      <path d={BRAND_BODY_PATH} fill="#0C0E12" stroke="rgba(255,255,255,0.08)" strokeWidth="0.4" />
+      {BRAND_TILE_PATHS.map((t) => (
+        <path key={t.key} d={t.d} fill={t.fill} />
+      ))}
     </svg>
   );
 }

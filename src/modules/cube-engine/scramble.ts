@@ -74,6 +74,8 @@ export interface ScrambleOptions {
   rng?: () => number;
 }
 
+let cubingSearchConfigured = false;
+
 /**
  * Generates an official WCA random-state 3x3x3 scramble via cubing.js Web Worker
  * when running in a browser environment, falling back cleanly to a valid 20-move
@@ -83,6 +85,15 @@ export async function generateScramble333(options: ScrambleOptions = {}): Promis
   const { preferRandomState = true, rng = Math.random } = options;
   if (preferRandomState && typeof Worker !== 'undefined') {
     try {
+      if (!cubingSearchConfigured) {
+        cubingSearchConfigured = true;
+        const { setSearchDebug } = await import('cubing/search');
+        // Prioritize the hashed Vite/esbuild worker entry URL instead of probing unhashed `./search-worker-entry.js`
+        setSearchDebug({
+          prioritizeEsbuildWorkaroundForWorkerInstantiation: true,
+          showWorkerInstantiationWarnings: false,
+        });
+      }
       const { randomScrambleForEvent } = await import('cubing/scramble');
       const alg = await randomScrambleForEvent('333');
       const str = alg.toString().trim();
