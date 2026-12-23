@@ -410,6 +410,8 @@ export function SolveAnalysisDrawer({
       const collapsed = collapsePhysicalMoves(p.moves, {
         timestampsMs: ts.length === p.moves.length ? ts : undefined,
         collapseSlices: true,
+        gyroFrames: detail?.gyroFrames,
+        solveStartTimestampMs: moves[0]?.timestampMs,
       });
       const mStr = formatAlgString(
         (collapsed.length > 0 ? collapsed.map((c) => c.move) : p.moves).join(' '),
@@ -429,7 +431,7 @@ export function SolveAnalysisDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end md:items-center justify-center md:p-6 bg-black/75 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-end md:items-center justify-center md:p-6 bg-black/75 backdrop-blur-xs sheet-backdrop-enter"
       role="dialog"
       aria-modal="true"
       aria-labelledby="solve-detail-title"
@@ -439,7 +441,7 @@ export function SolveAnalysisDrawer({
     >
       <div
         data-testid="solve-detail-modal"
-        className="w-full md:max-w-[940px] max-h-[92dvh] md:max-h-[88vh] overflow-y-auto rounded-t-[28px] md:rounded-[28px] border-t md:border border-[var(--color-border)] bg-[#16181B] p-5 md:p-7 shadow-2xl"
+        className="sheet-slide-up-enter w-full md:max-w-[940px] max-h-[92dvh] md:max-h-[88vh] overflow-y-auto rounded-t-[28px] md:rounded-[28px] border-t md:border border-[var(--color-border)] bg-[#16181B] p-5 md:p-7 shadow-2xl"
         style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
       >
         <div className="flex flex-col gap-5 md:gap-6">
@@ -479,7 +481,7 @@ export function SolveAnalysisDrawer({
               <p className="text-[11px] text-[var(--color-muted-foreground)]">Time</p>
               <div className="mt-1 flex flex-col items-start gap-1">
                 <p className="font-mono-tabular text-base md:text-xl font-medium">
-                  {solve.penalty === 'dnf' ? 'DNF' : formatTimeMs(effTime)}
+                  {solve.penalty === 'dnf' ? 'DNF' : formatTimeMs(solve.timeMs)}
                 </p>
                 {solve.penalty === '+2' && <Plus2Badge size="sm" />}
               </div>
@@ -696,6 +698,7 @@ export function SolveAnalysisDrawer({
                   ollEntry={ollEntry}
                   pllEntry={pllEntry}
                   moves={moves}
+                  gyroFrames={detail?.gyroFrames}
                   playIdx={playIdx}
                   findingByPhase={findingByPhase}
                   lookupIndex={lookupIndex}

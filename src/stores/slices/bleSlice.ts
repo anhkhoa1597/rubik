@@ -6,6 +6,7 @@ import {
   isSolved,
   mapMoveZ2,
   publishLiveGyro,
+  recordLiveMove,
   type FaceChar,
 } from '../../modules/cube-engine';
 import {
@@ -19,6 +20,7 @@ import {
   ACTION_LABELS,
   GestureDetector,
   type GestureAction,
+  type GestureId4,
   type GestureTrigger,
 } from '../../modules/gesture-engine';
 import {
@@ -30,9 +32,13 @@ import {
 import { playGestureTick, playReadyBeep } from '../../features/playground/audio';
 import {
   buildPlaygroundReconcilePatch,
+  consumeStoppingSolveOverturn,
   getActiveSession,
   getCurrentGestureContext,
+  isStoppingSolveActive,
+  isTrainingResult4xActive,
   pushActiveSolveGyroFrame,
+  recordOverturnDuringStop,
   resetActiveSolveGyroFrames,
   resetSolveClockAnchor,
   resolvePreciseMoveTimestampMs,
@@ -383,6 +389,7 @@ export const createBleSlice: AppSliceCreator<BleSlice> = (set, get) => ({
         case 'MOVE': {
           const curr = get();
           const nextFacelets = applyMove(curr.facelets, ev.move);
+          recordLiveMove(curr.facelets, ev.move, nextFacelets);
           set({ facelets: nextFacelets, lastCubeMove: ev.move });
 
           if (curr.testerModalOpen) {
@@ -399,6 +406,19 @@ export const createBleSlice: AppSliceCreator<BleSlice> = (set, get) => ({
           const gestureCtx = getCurrentGestureContext(curr.route, curr.timerPhase);
           const gestureFace: FaceChar =
             curr.route === 'training' ? (mapMoveZ2(ev.face)[0] as FaceChar) : ev.face;
+          const hasActiveSuggestion =
+            curr.route === 'playground' &&
+            curr.timerPhase !== 'solving' &&
+            curr.postSolveSuggestions.length > 0;
+          const hasTrainingResult =
+            curr.route === 'training' && isTrainingResult4xActive();
+          const forceEmit4x: GestureId4[] | undefined = curr.syncModalOpen
+            ? ['U4', 'D4', 'L4']
+            : hasActiveSuggestion
+              ? ['R4', 'L4']
+              : hasTrainingResult
+                ? ['F4', 'R4']
+                : undefined;
           const trigger = curr.gestureDetector.pushMove(
             {
               face: gestureFace,
@@ -406,20 +426,17 @@ export const createBleSlice: AppSliceCreator<BleSlice> = (set, get) => ({
               timestampMs: ev.hostTimestampMs,
             },
             gestureCtx,
+            forceEmit4x ? { forceEmit4x } : undefined,
           );
 
           if (trigger) {
             if (curr.syncModalOpen) {
-              if (trigger.gesture === 'R4') {
+              if (trigger.gesture === 'U4') {
                 curr.confirmSyncCorrect();
                 return;
               }
-              if (trigger.gesture === 'D8') {
+              if (trigger.gesture === 'D4') {
                 void curr.markCubeSolvedAndCloseSync();
-                return;
-              }
-              if (trigger.gesture === 'U8') {
-                curr.resetGyro();
                 return;
               }
               if (trigger.gesture === 'L4') {
@@ -434,7 +451,7 @@ export const createBleSlice: AppSliceCreator<BleSlice> = (set, get) => ({
               curr.route === 'playground' &&
               activeSess?.scrambleType === 'hand' &&
               curr.settings.handScrambleF4Finish &&
-              trigger.gesture === 'F4' &&
+              trigger.gesture === 'F8' &&
               (curr.timerPhase === 'idle' || curr.timerPhase === 'finished')
             ) {
               curr.finishHandScramble();
@@ -468,11 +485,24 @@ export const createBleSlice: AppSliceCreator<BleSlice> = (set, get) => ({
               }
             };
 
-            if (
-              curr.route === 'playground' &&
-              curr.timerPhase !== 'solving' &&
-              curr.postSolveSuggestions.length > 0
-            ) {
+            if (hasTrainingResult) {
+              if (trigger.gesture === 'F4') {
+                playGestureTick(curr.settings.soundEnabled);
+                for (const fn of curr.externalGestureListeners) {
+                  fn({ ...trigger, action: 'TRAINING_REPEAT_CASE' });
+                }
+                return;
+              }
+              if (trigger.gesture === 'R4') {
+                playGestureTick(curr.settings.soundEnabled);
+                for (const fn of curr.externalGestureListeners) {
+                  fn({ ...trigger, action: 'TRAINING_NEXT_CASE' });
+                }
+                return;
+              }
+            }
+
+            if (hasActiveSuggestion) {
               if (trigger.gesture === 'L4') {
                 playGestureTick(curr.settings.soundEnabled);
                 settlePlaygroundGestureTracker();
@@ -518,6 +548,13 @@ export const createBleSlice: AppSliceCreator<BleSlice> = (set, get) => ({
             return;
           }
 
+          if (isStoppingSolveActive()) {
+            if (curr.settings.autoPenalizeOverturns) {
+              recordOverturnDuringStop(Date.now());
+            }
+            return;
+          }
+
           if (
             curr.timerPhase === 'finished' &&
             curr.settings.autoPenalizeOverturns &&
@@ -526,10 +563,15 @@ export const createBleSlice: AppSliceCreator<BleSlice> = (set, get) => ({
             Date.now() - curr.lastSolveCompletedAtMs <= 500
           ) {
             const recentSolve = curr.solves.find((s) => s.id === curr.lastSolveId);
-            if (recentSolve && recentSolve.penalty === 'none') {
-              void curr.toggleSolvePenalty(recentSolve.id, '+2');
-              curr.showToast('Xoay lố (<500ms) → Tự động cộng +2', 'warning');
-              set({ lastSolveCompletedAtMs: null });
+            if (recentSolve) {
+              if (recentSolve.penalty === 'none') {
+                set({
+                  solves: curr.solves.map((s) =>
+                    s.id === recentSolve.id ? { ...s, penalty: '+2' } : s,
+                  ),
+                });
+                void curr.toggleSolvePenalty(recentSolve.id, '+2');
+              }
               return;
             }
           }
@@ -666,6 +708,7 @@ export const createBleSlice: AppSliceCreator<BleSlice> = (set, get) => ({
     publishLiveGyro(null);
     resetSolveClockAnchor();
     resetActiveSolveGyroFrames();
+    consumeStoppingSolveOverturn();
     set({
       client: null,
       isMockCube: false,

@@ -3,7 +3,7 @@ import {
   type EditableGestureContext,
   type GestureAction,
   type GestureConfig,
-  type GestureId4,
+  type GestureId8,
   type PartialGestureConfig,
 } from './types';
 
@@ -11,7 +11,7 @@ export const ACTION_LABELS: Record<GestureAction, string> = {
   NONE: 'Không gán',
   RESET_GYRO: 'Reset Gyro',
   RESET_CUBE: 'Reset Cube',
-  NAV_BACK: 'Quay lại / Đóng (Cố định L4)',
+  NAV_BACK: 'Quay lại / Đóng (Cố định L8)',
   NAV_PLAYGROUND: 'Sang Playground',
   NAV_TRAINING: 'Sang Training',
   NAV_ALGORITHMS: 'Sang Công thức',
@@ -79,42 +79,42 @@ export const SHORT_ACTION_LABELS: Record<GestureAction, string> = {
 
 export const DEFAULT_GESTURE_CONFIG: GestureConfig = {
   enabled: true,
-  windowMs: 1800,
+  windowMs: 3000,
   abortWindowMs: 3000,
   cooldownMs: 500,
-  showHud: true,
+  showHud: false,
   maps: {
     'playground-idle': {
-      U4: 'NONE',
-      D4: 'NONE',
-      R4: 'PLAYGROUND_NEXT_SCRAMBLE',
-      L4: 'NAV_BACK',
-      F4: 'PLAYGROUND_OPEN_ANALYSIS',
-      B4: 'PLAYGROUND_TOGGLE_INSPECTION',
+      U8: 'NONE',
+      D8: 'NONE',
+      R8: 'PLAYGROUND_NEXT_SCRAMBLE',
+      L8: 'NAV_BACK',
+      F8: 'PLAYGROUND_OPEN_ANALYSIS',
+      B8: 'PLAYGROUND_TOGGLE_INSPECTION',
     },
     'training-learn': {
-      U4: 'NONE',
-      D4: 'NONE',
-      R4: 'TRAINING_NEXT_CASE',
-      L4: 'NAV_BACK',
-      F4: 'TRAINING_TOGGLE_HINT',
-      B4: 'TRAINING_REPEAT_CASE',
+      U8: 'NONE',
+      D8: 'NONE',
+      R8: 'TRAINING_NEXT_CASE',
+      L8: 'NAV_BACK',
+      F8: 'TRAINING_TOGGLE_HINT',
+      B8: 'TRAINING_REPEAT_CASE',
     },
     'training-drill': {
-      U4: 'NONE',
-      D4: 'NONE',
-      R4: 'TRAINING_NEXT_CASE',
-      L4: 'NAV_BACK',
-      F4: 'TRAINING_TOGGLE_HINT',
-      B4: 'TRAINING_REPEAT_CASE',
+      U8: 'NONE',
+      D8: 'NONE',
+      R8: 'TRAINING_NEXT_CASE',
+      L8: 'NAV_BACK',
+      F8: 'TRAINING_TOGGLE_HINT',
+      B8: 'TRAINING_REPEAT_CASE',
     },
     algorithms: {
-      U4: 'NONE',
-      D4: 'NONE',
-      R4: 'ALGS_NEXT_CASE',
-      L4: 'NAV_BACK',
-      F4: 'ALGS_TOGGLE_PLAY',
-      B4: 'ALGS_CYCLE_DIR_NEXT',
+      U8: 'NONE',
+      D8: 'NONE',
+      R8: 'ALGS_NEXT_CASE',
+      L8: 'NAV_BACK',
+      F8: 'ALGS_TOGGLE_PLAY',
+      B8: 'ALGS_CYCLE_DIR_NEXT',
     },
   },
 };
@@ -129,23 +129,23 @@ const EDITABLE_CONTEXTS: readonly EditableGestureContext[] = [
 /**
  * Legacy 12-gesture defaults whose actions moved onto CW slots when CCW ('4) gestures were removed.
  * When migrating a saved pre-update map (identifiable by presence of legacy CCW keys like U'4/R'4),
- * untouched legacy defaults automatically upgrade to the new 6-CW defaults while preserving custom remaps.
+ * untouched legacy defaults automatically upgrade to the current defaults while preserving custom remaps.
  */
-const LEGACY_12_CW_DEFAULTS: Record<EditableGestureContext, Partial<Record<GestureId4, GestureAction>>> = {
+const LEGACY_12_CW_DEFAULTS: Record<EditableGestureContext, Partial<Record<GestureId8, GestureAction>>> = {
   'playground-idle': {
-    R4: 'PLAYGROUND_TOGGLE_PLUS2',
+    R8: 'PLAYGROUND_TOGGLE_PLUS2',
   },
   'training-learn': {
-    L4: 'TRAINING_SWITCH_MODE',
-    B4: 'TRAINING_SRS_EASY',
+    L8: 'TRAINING_SWITCH_MODE',
+    B8: 'TRAINING_SRS_EASY',
   },
   'training-drill': {
-    L4: 'TRAINING_SWITCH_MODE',
-    B4: 'TRAINING_SRS_EASY',
+    L8: 'TRAINING_SWITCH_MODE',
+    B8: 'TRAINING_SRS_EASY',
   },
   algorithms: {
-    L4: 'NAV_TRAINING',
-    B4: 'NONE',
+    L8: 'NAV_TRAINING',
+    B8: 'NONE',
   },
 };
 
@@ -155,9 +155,23 @@ export function mergeGestureConfig(partial?: PartialGestureConfig): GestureConfi
   if (!partial) {
     return structuredClone(DEFAULT_GESTURE_CONFIG);
   }
+
+  // Detect legacy 4-turn persisted configs (keys like R4/L4 instead of R8/L8) so we can
+  // automatically widen old 4-turn windowMs (e.g. 1800ms) to a comfortable 8-turn window (3000ms).
+  const hasLegacy4xMaps = Boolean(
+    partial.maps &&
+      EDITABLE_CONTEXTS.some((ctx) => {
+        const override = partial.maps?.[ctx] as Record<string, unknown> | undefined;
+        return Boolean(override && !('R8' in override) && ('R4' in override || 'L4' in override || 'F4' in override || 'B4' in override));
+      }),
+  );
+
   const merged: GestureConfig = {
     enabled: partial.enabled ?? DEFAULT_GESTURE_CONFIG.enabled,
-    windowMs: partial.windowMs ?? DEFAULT_GESTURE_CONFIG.windowMs,
+    windowMs:
+      hasLegacy4xMaps && partial.windowMs !== undefined && partial.windowMs < 2500
+        ? DEFAULT_GESTURE_CONFIG.windowMs
+        : (partial.windowMs ?? DEFAULT_GESTURE_CONFIG.windowMs),
     abortWindowMs: partial.abortWindowMs ?? DEFAULT_GESTURE_CONFIG.abortWindowMs,
     cooldownMs: partial.cooldownMs ?? DEFAULT_GESTURE_CONFIG.cooldownMs,
     showHud: partial.showHud ?? DEFAULT_GESTURE_CONFIG.showHud,
@@ -170,10 +184,11 @@ export function mergeGestureConfig(partial?: PartialGestureConfig): GestureConfi
       if (override) {
         const isLegacy12Map = LEGACY_CCW_KEYS.some((k) => k in override);
         for (const g of ALL_6_GESTURES) {
-          const val = override[g];
+          const legacy4Key = `${g[0]}4`;
+          const val = override[g] ?? override[legacy4Key];
           if (!val || !(val in ACTION_LABELS)) continue;
-          // Reset Gyro (U8) and Reset Cube (D8) moved to 8x turns; clear legacy 4x bindings automatically
-          if (val === 'RESET_GYRO' || val === 'RESET_CUBE') {
+          // U8 (Reset Gyro) and D8 (Reset Cube) are fixed globally
+          if (g === 'U8' || g === 'D8' || val === 'RESET_GYRO' || val === 'RESET_CUBE') {
             continue;
           }
           if (isLegacy12Map && LEGACY_12_CW_DEFAULTS[ctx][g] === val) {
@@ -182,8 +197,8 @@ export function mergeGestureConfig(partial?: PartialGestureConfig): GestureConfi
           merged.maps[ctx][g] = val;
         }
       }
-      // L4 is permanently fixed as Back / Close across every screen
-      merged.maps[ctx].L4 = 'NAV_BACK';
+      // L8 is permanently fixed as Back / Close across every screen
+      merged.maps[ctx].L8 = 'NAV_BACK';
     }
   }
   return merged;

@@ -25,6 +25,7 @@ import {
   type CrossColorMode,
   type HabitFindingRecord,
   type PhaseQualityTag,
+  type TimedGyroFrame,
   type TimedMove,
 } from '../storage-backup';
 import { evaluateHabitVerdict } from './habitBreaker';
@@ -232,6 +233,7 @@ function computePhaseMetrics(
   moves: readonly TimedMove[],
   startIdx: number,
   endIdx: number,
+  gyroFrames?: readonly TimedGyroFrame[],
 ): {
   recognitionMs: number;
   executionMs: number;
@@ -247,6 +249,8 @@ function computePhaseMetrics(
   const collapsedSpans = collapsePhysicalMoves(moveStrings, {
     timestampsMs: timestamps,
     collapseSlices: true,
+    gyroFrames,
+    solveStartTimestampMs: moves[0]?.timestampMs,
   });
   const collapsed = formatAlg(simplifyAlg(collapsedSpans.map((s) => s.token)));
   const stm = countStm(collapsed);
@@ -390,7 +394,7 @@ function evaluateFrame(
     const isXCross = crossEndIdx > 0 && genuineXCrossCount > 0;
 
     if (crossEndIdx > 0) {
-      const m = computePhaseMetrics(mappedMoves, 0, crossEndIdx);
+      const m = computePhaseMetrics(mappedMoves, 0, crossEndIdx, input.gyroFrames);
       phases.push({
         phase: 'Cross',
         startMoveIdx: 0,
@@ -431,7 +435,7 @@ function evaluateFrame(
           currentLock,
           primarySlot,
         );
-        const m = computePhaseMetrics(mappedMoves, cursor, currentLock);
+        const m = computePhaseMetrics(mappedMoves, cursor, currentLock, input.gyroFrames);
         const phaseName = `F2L-${pairNum}` as 'F2L-1' | 'F2L-2' | 'F2L-3' | 'F2L-4';
         const merged = lockedHere.length > 1;
         phases.push({
@@ -481,7 +485,7 @@ function evaluateFrame(
             : null;
 
         if (zbllMatch) {
-          const m = computePhaseMetrics(mappedMoves, cursor, n);
+          const m = computePhaseMetrics(mappedMoves, cursor, n, input.gyroFrames);
           phases.push({
             phase: 'ZBLL',
             startMoveIdx: cursor,
@@ -499,7 +503,7 @@ function evaluateFrame(
           const ollMatch =
             input.lookupIndex.lookupOll(getOllMask(states[ollPostAufIdx]!)) ??
             input.lookupIndex.lookupOll(getOllMask(states[cursor]!));
-          const m = computePhaseMetrics(mappedMoves, cursor, ollEndIdx);
+          const m = computePhaseMetrics(mappedMoves, cursor, ollEndIdx, input.gyroFrames);
           phases.push({
             phase: 'OLL',
             startMoveIdx: cursor,
@@ -541,7 +545,12 @@ function evaluateFrame(
 
   const totalSpans = collapsePhysicalMoves(
     mappedMoves.map((m) => m.move),
-    { timestampsMs: mappedMoves.map((m) => m.timestampMs), collapseSlices: true },
+    {
+      timestampsMs: mappedMoves.map((m) => m.timestampMs),
+      collapseSlices: true,
+      gyroFrames: input.gyroFrames,
+      solveStartTimestampMs: mappedMoves[0]?.timestampMs,
+    },
   );
   const totalStm = countStm(formatAlg(simplifyAlg(totalSpans.map((s) => s.token))));
   const totalDurationMs =

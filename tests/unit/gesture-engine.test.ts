@@ -5,7 +5,7 @@ import {
   DEFAULT_GESTURE_CONFIG,
   GestureDetector,
   mergeGestureConfig,
-  type GestureId4,
+  type GestureId8,
 } from '../../src/modules/gesture-engine';
 
 function feedMoves(
@@ -21,36 +21,47 @@ function feedMoves(
   return fired;
 }
 
-describe('gesture-engine: 4x gestures (R4/L4/F4/B4) & 8x reset gestures (U8 Reset Gyro, D8 Reset Cube)', () => {
-  it('recognizes mapped 4x gestures (CW & CCW) and triggers RESET_GYRO on U8 and RESET_CUBE on D8 (never on 4x)', () => {
+describe('gesture-engine: 8x gestures (R8/L8/F8/B8/U8/D8) & SyncCubeModal 4x exception', () => {
+  it('recognizes all 6 gestures on 8 turns (CW & CCW) and ignores 4 turns unless forceEmit4x is passed', () => {
     expect(ALL_6_GESTURES).toHaveLength(6);
 
     const detector = new GestureDetector();
-    const mapped4Faces: readonly FaceChar[] = ['R', 'L', 'F', 'B'];
+    const mappedSideFaces: readonly FaceChar[] = ['R', 'L', 'F', 'B'];
     let t = 1000;
 
-    for (const face of mapped4Faces) {
-      const expectedGesture: GestureId4 = `${face}4`;
-      const firedCw = feedMoves(
+    for (const face of mappedSideFaces) {
+      const expectedGesture: GestureId8 = `${face}8`;
+
+      // 4 turns must NOT fire outside SyncCubeModal
+      const fourTurns = feedMoves(
         detector,
         [0, 1, 2, 3].map((k) => ({ face, direction: 1 as const, ts: t + k * 120 })),
+        'training-drill',
+      );
+      expect(fourTurns).toHaveLength(0);
+      t += 4000;
+
+      // 8 CW turns trigger the mapped 8x gesture
+      const firedCw = feedMoves(
+        detector,
+        Array.from({ length: 8 }, (_, k) => ({ face, direction: 1 as const, ts: t + k * 120 })),
         'training-drill',
       );
       expect(firedCw).toHaveLength(1);
       expect(firedCw[0]?.gesture).toBe(expectedGesture);
       expect(firedCw[0]?.action).toBe(DEFAULT_GESTURE_CONFIG.maps['training-drill'][expectedGesture]);
-      t += 2000;
+      t += 4000;
 
-      // Counter-clockwise 4x turns trigger the EXACT same face gesture
+      // Counter-clockwise 8x turns trigger the EXACT same face gesture
       const firedCcw = feedMoves(
         detector,
-        [0, 1, 2, 3].map((k) => ({ face, direction: -1 as const, ts: t + k * 120 })),
+        Array.from({ length: 8 }, (_, k) => ({ face, direction: -1 as const, ts: t + k * 120 })),
         'training-drill',
       );
       expect(firedCcw).toHaveLength(1);
       expect(firedCcw[0]?.gesture).toBe(expectedGesture);
       expect(firedCcw[0]?.action).toBe(DEFAULT_GESTURE_CONFIG.maps['training-drill'][expectedGesture]);
-      t += 2000;
+      t += 4000;
     }
 
     // U4 / D4 (4 turns) do NOT fire Reset Gyro / Reset Cube
@@ -60,6 +71,18 @@ describe('gesture-engine: 4x gestures (R4/L4/F4/B4) & 8x reset gestures (U8 Rese
       'playground-idle',
     );
     expect(fourU).toHaveLength(0);
+    t += 4000;
+
+    // SyncCubeModal exception: forceEmit4x allows U4 / D4 / L4 on 4 turns
+    let syncRes = null;
+    for (let k = 0; k < 4; k++) {
+      syncRes = detector.pushMove(
+        { face: 'U', direction: 1, timestampMs: t + k * 120 },
+        'playground-idle',
+        { forceEmit4x: ['U4', 'D4', 'L4'] },
+      );
+    }
+    expect(syncRes?.gesture).toBe('U4');
     t += 4000;
 
     // U8 (8× U CW and 8× U' CCW) triggers RESET_GYRO outside solving
@@ -123,14 +146,14 @@ describe('gesture-engine: 4x gestures (R4/L4/F4/B4) & 8x reset gestures (U8 Rese
 
     const merged = mergeGestureConfig(legacyRaw);
     expect(Object.keys(merged.maps['playground-idle']).sort()).toEqual([...ALL_6_GESTURES].sort());
-    expect(merged.maps['playground-idle'].R4).toBe('PLAYGROUND_NEXT_SCRAMBLE');
-    expect(merged.maps['playground-idle'].F4).toBe('NAV_ALGORITHMS');
-    // L4 is permanently fixed as NAV_BACK across all contexts; legacy U4 RESET_GYRO is cleared to NONE
-    expect(merged.maps['playground-idle'].U4).toBe('NONE');
-    expect(merged.maps['playground-idle'].D4).toBe('NONE');
-    expect(merged.maps['playground-idle'].L4).toBe('NAV_BACK');
-    expect(merged.maps['training-drill'].L4).toBe('NAV_BACK');
-    expect(merged.maps['training-drill'].B4).toBe('TRAINING_SRS_AGAIN');
+    expect(merged.maps['playground-idle'].R8).toBe('PLAYGROUND_NEXT_SCRAMBLE');
+    expect(merged.maps['playground-idle'].F8).toBe('NAV_ALGORITHMS');
+    // L8 is permanently fixed as NAV_BACK across all contexts; legacy U4 RESET_GYRO is cleared to NONE
+    expect(merged.maps['playground-idle'].U8).toBe('NONE');
+    expect(merged.maps['playground-idle'].D8).toBe('NONE');
+    expect(merged.maps['playground-idle'].L8).toBe('NAV_BACK');
+    expect(merged.maps['training-drill'].L8).toBe('NAV_BACK');
+    expect(merged.maps['training-drill'].B8).toBe('TRAINING_SRS_AGAIN');
   });
 
   it('rejects interleaved moves, opposite-direction mixes, and expired time windows', () => {
@@ -163,15 +186,10 @@ describe('gesture-engine: 4x gestures (R4/L4/F4/B4) & 8x reset gestures (U8 Rese
     );
     expect(mixedDir).toHaveLength(0);
 
-    // 4 turns spread over > windowMs (1000ms) does not fire
+    // 8 turns spread over > windowMs (1000ms) does not fire
     const slow = feedMoves(
       detector,
-      [
-        { face: 'D', direction: 1, ts: 5000 },
-        { face: 'D', direction: 1, ts: 5400 },
-        { face: 'D', direction: 1, ts: 5800 },
-        { face: 'D', direction: 1, ts: 6200 }, // delta from 1st is 1200ms > 1000ms
-      ],
+      Array.from({ length: 8 }, (_, k) => ({ face: 'R' as const, direction: 1 as const, ts: 5000 + k * 200 })),
       'playground-idle',
     );
     expect(slow).toHaveLength(0);
@@ -182,22 +200,16 @@ describe('gesture-engine: 4x gestures (R4/L4/F4/B4) & 8x reset gestures (U8 Rese
       cooldownMs: 500,
       maps: {
         'training-drill': {
-          R4: 'TRAINING_TOGGLE_STAR',
+          R8: 'TRAINING_TOGGLE_STAR',
         },
       },
     });
     const detector = new GestureDetector(config);
 
-    // 5 rapid R turns within cooldown fire only once and map to remapped action
+    // 9 rapid R turns within cooldown fire only once and map to remapped action
     const fired = feedMoves(
       detector,
-      [
-        { face: 'R', direction: 1, ts: 1000 },
-        { face: 'R', direction: 1, ts: 1100 },
-        { face: 'R', direction: 1, ts: 1200 },
-        { face: 'R', direction: 1, ts: 1300 },
-        { face: 'R', direction: 1, ts: 1400 },
-      ],
+      Array.from({ length: 9 }, (_, k) => ({ face: 'R' as const, direction: 1 as const, ts: 1000 + k * 100 })),
       'training-drill',
     );
     expect(fired).toHaveLength(1);

@@ -6,9 +6,11 @@ import {
   SOLVED_FACELETS,
   applyAlg,
   applyMove,
+  findLiveMovePath,
   getLayerTurnSpec,
   getLiveGyro,
   inferSingleMove,
+  recordLiveMove,
   subscribeLiveGyro,
 } from '../../src/modules/cube-engine';
 import { MockGanCubeClient } from '../../src/modules/gan-ble';
@@ -113,6 +115,25 @@ describe('Cube3D: 26-cubie layer rotation animation & straight Front-Green / Up-
     fireEvent.animationEnd(pivot);
     expect(screen.queryByTestId('cube-turning-pivot')).toBeNull();
     expect(container.querySelectorAll('[data-sticker-index]')).toHaveLength(54);
+
+    // Subsequent paused turn AFTER animationEnd MUST still animate (monotonic turnId, never collides at id=1!)
+    const afterRU = applyMove(afterR, 'U');
+    rerender(<Cube3D facelets={afterRU} lastMove="U" size={200} topFace="U" straightFront />);
+    const pivot2 = screen.getByTestId('cube-turning-pivot');
+    expect(root.getAttribute('data-turning-move')).toBe('U');
+    fireEvent.animationEnd(pivot2);
+    expect(screen.queryByTestId('cube-turning-pivot')).toBeNull();
+
+    // Multi-move React batch (2 BLE moves arriving before 1 React commit) recovers full live move path!
+    const afterRURp = applyMove(afterRU, "R'");
+    const afterRURpUp = applyMove(afterRURp, "U'");
+    recordLiveMove(afterRU, "R'", afterRURp);
+    recordLiveMove(afterRURp, "U'", afterRURpUp);
+    expect(findLiveMovePath(afterRU, afterRURpUp)?.map((m) => m.move)).toEqual(["R'", "U'"]);
+
+    rerender(<Cube3D facelets={afterRURpUp} lastMove="U'" size={200} topFace="U" straightFront />);
+    expect(screen.getByTestId('cube-turning-pivot')).toBeTruthy();
+    expect(root.getAttribute('data-turning-move')).toBe("U'");
   });
 
   it('resetGyro sets topFace to U (Up White / Front Green), quaternion to identity, and gyroStraightFront to true', async () => {

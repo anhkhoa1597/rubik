@@ -21,9 +21,12 @@ import {
 import {
   buildPlaygroundReconcilePatch,
   buildScrambleHistorySnapshot,
+  consumeStoppingSolveOverturn,
   getActiveSession,
   persistSessionScrambleCursor,
   readSessionScrambleCursor,
+  resetActiveSolveGyroFrames,
+  resetSolveClockAnchor,
   resolveSeededScrambleAt,
   type AppSliceCreator,
   type SessionSlice,
@@ -74,6 +77,10 @@ export const createSessionSlice: AppSliceCreator<SessionSlice> = (set, get) => (
     const lookupIndex = buildCaseLookupIndex(coreCases);
     const detector = new GestureDetector(settings.gestureConfig);
 
+    resetSolveClockAnchor();
+    resetActiveSolveGyroFrames();
+    consumeStoppingSolveOverturn();
+
     set({
       db,
       initialized: true,
@@ -81,6 +88,19 @@ export const createSessionSlice: AppSliceCreator<SessionSlice> = (set, get) => (
       sessions: nextSessions,
       activeSessionId,
       solves,
+      timerPhase: 'idle',
+      manualHoldReady: false,
+      timerStartHostMs: null,
+      elapsedMs: 0,
+      inspectionElapsedSec: 0,
+      inspectionRemainingSec: 15,
+      inspectionPenalty: 'none',
+      activeSolveIsSmartCube: false,
+      activeSolveMoves: [],
+      lastSolveId: null,
+      lastSolveDetail: null,
+      lastSolveCompletedAtMs: null,
+      postSolveSuggestions: [],
       scramble,
       scrambleHistory: buildScrambleHistorySnapshot(nextCache, frontierIndex),
       scrambleHistoryIdx: cursorIndex,

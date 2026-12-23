@@ -26,6 +26,7 @@ export {
   stripAuf,
   type CollapsedMoveSpan,
   type MoveToken,
+  type SliceGyroFrame,
 } from './alg';
 
 export {
@@ -83,7 +84,14 @@ export {
 } from './cfopScrambles';
 
 export { Cube3D, type Cube3DProps, type Quaternion } from './Cube3D';
-export { getLiveGyro, publishLiveGyro, subscribeLiveGyro } from './liveGyroBus';
+export {
+  findLiveMovePath,
+  getLiveGyro,
+  publishLiveGyro,
+  recordLiveMove,
+  subscribeLiveGyro,
+  type LiveMoveTransition,
+} from './liveGyroBus';
 export {
   getLayerTurnSpec,
   inferSingleMove,

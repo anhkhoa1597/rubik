@@ -16,6 +16,7 @@ import type { CaseLookupIndex } from '../../modules/alg-catalog';
 import type {
   HabitFindingRecord,
   PhaseBreakdownRecord,
+  TimedGyroFrame,
   TimedMove,
 } from '../../modules/storage-backup';
 import {
@@ -36,6 +37,7 @@ export interface ReconstructionPanelProps {
   ollEntry: StepColumnEntry | null;
   pllEntry: StepColumnEntry | null;
   moves: readonly TimedMove[];
+  gyroFrames?: readonly TimedGyroFrame[];
   playIdx: number;
   findingByPhase: ReadonlyMap<string, HabitFindingRecord>;
   lookupIndex: CaseLookupIndex | null;
@@ -58,6 +60,7 @@ export function ReconstructionPanel({
   ollEntry,
   pllEntry,
   moves,
+  gyroFrames,
   playIdx,
   findingByPhase,
   lookupIndex,
@@ -161,6 +164,8 @@ export function ReconstructionPanel({
     const collapsed = collapsePhysicalMoves(p.moves, {
       timestampsMs: phaseTimestamps.length === p.moves.length ? phaseTimestamps : undefined,
       collapseSlices: true,
+      gyroFrames,
+      solveStartTimestampMs: moves[0]?.timestampMs,
     });
     const displaySpans =
       collapsed.length > 0

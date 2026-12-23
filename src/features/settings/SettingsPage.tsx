@@ -225,8 +225,8 @@ export function SettingsPage({ initialSection }: SettingsPageProps = {}) {
                 onChange={(v) => void saveSettingsPatch({ handScrambleDoneButton: v })}
               />
               <PrefCheckboxRow
-                title="Bật xoay F4 để kết thúc xáo tay"
-                description="Xoay mặt F 4 lần liên tiếp để chuyển thẳng sang sẵn sàng giải."
+                title="Bật xoay F8 để kết thúc xáo tay"
+                description="Xoay mặt F 8 lần liên tiếp để chuyển thẳng sang sẵn sàng giải."
                 checked={settings.handScrambleF4Finish}
                 onChange={(v) => void saveSettingsPatch({ handScrambleF4Finish: v })}
               />
@@ -443,7 +443,7 @@ export function SettingsPage({ initialSection }: SettingsPageProps = {}) {
     {
       id: 'gestures',
       title: 'Điều khiển 6 cử chỉ & U8',
-      subtitle: 'Gán chức năng xoay 4× (L4 cố định Quay lại / Đóng) cho từng màn hình & tùy chọn U8',
+      subtitle: 'Gán chức năng xoay 8× (L8 cố định Quay lại / Đóng) cho từng màn hình & tùy chọn U8',
       icon: Gamepad2,
     },
     {

@@ -25,7 +25,10 @@ import {
 import {
   buildPlaygroundReconcilePatch,
   buildScrambleHistorySnapshot,
+  consumeStoppingSolveOverturn,
   getActiveSession,
+  hasOverturnDuringStop,
+  markStoppingSolveStarted,
   persistSessionScrambleCursor,
   pushActiveSolveGyroFrame,
   readSessionScrambleCursor,
@@ -69,6 +72,7 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
     const activeSess = getActiveSession(curr);
     resetSolveClockAnchor();
     resetActiveSolveGyroFrames();
+    consumeStoppingSolveOverturn();
     curr.gestureDetector.reset();
     const freshTracker = createScrambleTracker(curr.scramble);
     const reconciled = buildPlaygroundReconcilePatch({
@@ -411,6 +415,10 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
     const state = get();
     if (state.timerPhase !== 'solving' || isStoppingSolve) return;
     isStoppingSolve = true;
+    const solveFinishedAtMs = Date.now();
+    if (isSmartCube) {
+      markStoppingSolveStarted(solveFinishedAtMs);
+    }
 
     try {
       const moves = state.activeSolveMoves;
@@ -489,6 +497,7 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
           moves,
           crossColorMode: state.settings.crossColorMode,
           lookupIndex: state.lookupIndex,
+          gyroFrames: recordedGyroFrames,
           savedTargets,
           stmThreshold: state.settings.habitStmThreshold,
           timePctThreshold: state.settings.habitTimePctThreshold,
@@ -530,12 +539,21 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
         }
       }
 
+      const overturnedBeforeSave = hasOverturnDuringStop();
+      const initialPenalty =
+        state.inspectionPenalty === 'none' &&
+        recordAsSmartCube &&
+        state.settings.autoPenalizeOverturns &&
+        overturnedBeforeSave
+          ? '+2'
+          : state.inspectionPenalty;
+
       const record: SolveRecord = {
         id: solveId,
         sessionId: state.activeSessionId,
         timestamp: Date.now(),
         timeMs: durationMs,
-        penalty: state.inspectionPenalty,
+        penalty: initialPenalty,
         scramble: state.scramble,
         isSmartCube: recordAsSmartCube,
         stm,
@@ -600,6 +618,16 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
           ? { ...state.incognitoDetails, [solveId]: detail }
           : state.incognitoDetails;
 
+      const overturnedLate = consumeStoppingSolveOverturn();
+      const applyLateOverturnPlus2 =
+        overturnedLate &&
+        initialPenalty === 'none' &&
+        recordAsSmartCube &&
+        state.settings.autoPenalizeOverturns;
+      const finalSolves = applyLateOverturnPlus2
+        ? solves.map((s) => (s.id === solveId ? { ...s, penalty: '+2' as const } : s))
+        : solves;
+
       set({
         sessions: nextSessions,
         timerPhase: 'finished',
@@ -607,11 +635,11 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
         timerStartHostMs: null,
         elapsedMs: durationMs,
         inspectionPenalty: 'none',
-        solves,
+        solves: finalSolves,
         incognitoDetails: nextIncognitoDetails,
         lastSolveDetail: detail ?? null,
         postSolveSuggestions,
-        lastSolveCompletedAtMs: recordAsSmartCube ? Date.now() : null,
+        lastSolveCompletedAtMs: recordAsSmartCube ? solveFinishedAtMs : null,
         lastSolveId: solveId,
         scramble: nextScrambleStr,
         scrambleHistory: buildScrambleHistorySnapshot(nextCache, nextFrontierIdx),
@@ -624,10 +652,15 @@ export const createPlaygroundSlice: AppSliceCreator<PlaygroundSlice> = (set, get
         activeSolveMoves: [],
       });
 
+      if (applyLateOverturnPlus2 && !isIncognito) {
+        await get().toggleSolvePenalty(solveId, '+2');
+      }
+
       if (!isIncognito) {
         await get().refreshSrsCounters();
       }
     } finally {
+      consumeStoppingSolveOverturn();
       isStoppingSolve = false;
     }
   },

@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Lock, RotateCcw } from 'lucide-react';
 import {
   ACTION_LABELS,
-  ALL_6_GESTURES,
   DEFAULT_GESTURE_CONFIG,
+  SIDE_4_GESTURES,
   type EditableGestureContext,
   type GestureAction,
-  type GestureId4,
+  type GestureId8,
 } from '../../modules/gesture-engine';
 import { type U8AbortMode } from '../../modules/storage-backup';
 import { useAppStore } from '../../stores/useAppStore';
@@ -93,7 +93,7 @@ export function GestureRemapper() {
     });
   };
 
-  const handleRemap = async (gesture: GestureId4, action: GestureAction) => {
+  const handleRemap = async (gesture: GestureId8, action: GestureAction) => {
     await saveSettingsPatch({
       gestureConfig: {
         ...gc,
@@ -119,9 +119,9 @@ export function GestureRemapper() {
     <section className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-semibold">Điều khiển rảnh tay (4× &amp; 8× thuận/ngược)</h2>
+          <h2 className="text-sm font-semibold">Điều khiển rảnh tay (xoay 8× thuận/ngược)</h2>
           <p className="text-xs text-[var(--color-muted-foreground)]">
-            Xoay cùng 1 mặt liên tiếp (thuận hoặc ngược chiều đều tính). Cố định: <code className="font-mono-tabular text-[var(--color-accent)]">L4</code> Quay lại / Đóng · <code className="font-mono-tabular text-[var(--color-accent)]">U8</code> Reset Gyro (khi rảnh) hoặc Ngắt lượt (khi đang giải) · <code className="font-mono-tabular text-[var(--color-accent)]">D8</code> Reset Cube về đã giải.
+            Tất cả thao tác cần xoay cùng 1 mặt 8 lần liên tiếp (thuận hoặc ngược chiều; riêng hộp thoại đồng bộ khi kết nối dùng U4/D4 và thẻ gợi ý dùng R4/L4). Cố định: <code className="font-mono-tabular text-[var(--color-accent)]">L8</code> Quay lại / Đóng · <code className="font-mono-tabular text-[var(--color-accent)]">U8</code> Reset Gyro (khi rảnh) hoặc Ngắt lượt (khi đang giải) · <code className="font-mono-tabular text-[var(--color-accent)]">D8</code> Reset Cube về đã giải.
           </p>
         </div>
         <button
@@ -136,11 +136,11 @@ export function GestureRemapper() {
 
       {/* Global Gesture Toggles + U8 Behavior */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] p-3 flex items-center justify-between gap-2">
+        <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] p-3 flex items-center justify-between gap-2 sm:col-span-2">
           <div>
             <p className="text-xs font-medium">Bật điều khiển bằng cube</p>
             <p className="text-[11px] text-[var(--color-muted-foreground)]">
-              Nhận diện 6 mặt xoay 4× (thuận/ngược) &amp; U8
+              Nhận diện 6 mặt xoay 8× (thuận/ngược)
             </p>
           </div>
           <button
@@ -165,47 +165,18 @@ export function GestureRemapper() {
           </button>
         </div>
 
-        <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] p-3 flex items-center justify-between gap-2">
-          <div>
-            <p className="text-xs font-medium">Hiện thanh gợi ý cử chỉ (HUD)</p>
-            <p className="text-[11px] text-[var(--color-muted-foreground)]">
-              Liếc nhanh chức năng từng mặt
-            </p>
-          </div>
-          <button
-            type="button"
-            role="switch"
-            aria-label="Hiện hoặc ẩn thanh gợi ý cử chỉ"
-            aria-checked={gc.showHud}
-            onClick={() => void updateGestureConfig({ showHud: !gc.showHud })}
-            className="min-h-11 min-w-12 inline-flex items-center justify-center shrink-0 cursor-pointer rounded-lg"
-          >
-            <span
-              className={`relative h-7 w-12 rounded-full transition-colors flex items-center ${
-                gc.showHud ? 'bg-[var(--color-accent)]' : 'bg-[var(--color-muted)]'
-              }`}
-            >
-              <span
-                className={`block h-5 w-5 rounded-full bg-white transition-transform ${
-                  gc.showHud ? 'translate-x-6' : 'translate-x-1'
-                }`}
-              />
-            </span>
-          </button>
-        </div>
-
         <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] p-3 space-y-1.5">
           <div className="flex justify-between text-xs">
             <label htmlFor="gesture-window-slider" className="font-medium">
-              Cửa sổ xoay 4 lần
+              Cửa sổ xoay 8 lần
             </label>
             <span className="font-mono-tabular text-[var(--color-accent)]">{gc.windowMs} ms</span>
           </div>
           <input
             id="gesture-window-slider"
             type="range"
-            min={1000}
-            max={3000}
+            min={1500}
+            max={5000}
             step={100}
             value={gc.windowMs}
             onChange={(e) => void updateGestureConfig({ windowMs: Number(e.target.value) })}
@@ -275,9 +246,9 @@ export function GestureRemapper() {
         </div>
       </div>
 
-      {/* 6 Face Gesture Mapping Rows (L4 locked as universal Back / Close) */}
+      {/* Side Face 8x Gesture Mapping Rows (L8 locked as universal Back / Close) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        {ALL_6_GESTURES.map((g) => (
+        {SIDE_4_GESTURES.map((g) => (
           <div
             key={g}
             className="flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-3 py-2"
@@ -285,9 +256,9 @@ export function GestureRemapper() {
             <span className="font-mono-tabular text-xs font-bold text-[var(--color-accent)] min-w-9">
               {g}
             </span>
-            {g === 'L4' ? (
+            {g === 'L8' ? (
               <div
-                aria-label={`L4 cố định ở ${ctx}: Quay lại / Đóng`}
+                aria-label={`L8 cố định ở ${ctx}: Quay lại / Đóng`}
                 className="flex-1 min-h-11 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)]/60 px-2.5 inline-flex items-center justify-between gap-2 text-xs text-[var(--color-muted-foreground)]"
               >
                 <span className="truncate font-medium text-[var(--color-foreground-secondary)]">

@@ -249,9 +249,14 @@ export function App() {
   const isImmersive =
     route === 'playground' && (timerPhase === 'solving' || timerPhase === 'inspection');
   const hideMobileTopBar = route === 'playground';
+  const isPlayground = route === 'playground';
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[var(--color-background)] text-[var(--color-foreground)]">
+    <div
+      className={`${
+        isPlayground ? 'h-dvh overflow-hidden' : 'min-h-dvh'
+      } flex flex-col bg-[var(--color-background)] text-[var(--color-foreground)]`}
+    >
       {/* Top Bar (Desktop seamless Acubemy header; Mobile hidden on Playground because Playground has its floating pill bar) */}
       <header
         className={`sticky top-0 z-30 border-b border-[var(--color-border)] sm:border-b-0 bg-[var(--color-background)]/92 backdrop-blur-sm transition-opacity duration-200 ${
@@ -312,7 +317,17 @@ export function App() {
       </header>
 
       {/* Main Content (Route-level ErrorBoundary + Lazy Code-Splitting) */}
-      <main className={`flex-1 flex flex-col ${isImmersive ? 'pb-4' : 'pb-20 sm:pb-4'}`}>
+      <main
+        className={`flex-1 flex flex-col ${
+          isPlayground
+            ? `min-h-0 overflow-hidden ${
+                isImmersive ? 'pb-0' : 'pb-[calc(66px+env(safe-area-inset-bottom))] sm:pb-0'
+              }`
+            : isImmersive
+              ? 'pb-4'
+              : 'pb-20 sm:pb-4'
+        }`}
+      >
         <ErrorBoundary
           key={route}
           title="Màn hình này gặp sự cố tạm thời"

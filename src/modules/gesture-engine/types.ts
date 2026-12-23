@@ -2,7 +2,7 @@ import { type FaceChar } from '../cube-engine';
 
 export type GestureId4 = 'U4' | 'D4' | 'R4' | 'L4' | 'F4' | 'B4';
 
-export type GestureId8 = 'U8' | 'D8';
+export type GestureId8 = 'U8' | 'D8' | 'R8' | 'L8' | 'F8' | 'B8';
 
 export type GestureId = GestureId4 | GestureId8;
 
@@ -51,7 +51,7 @@ export type GestureAction =
   | 'ALGS_TOGGLE_PLAY'
   | 'ALGS_TOGGLE_STAR';
 
-export type ContextGestureMap = Record<GestureId4, GestureAction>;
+export type ContextGestureMap = Record<GestureId8, GestureAction>;
 
 export type EditableGestureContext = Exclude<GestureContext, 'playground-solving'>;
 
@@ -86,11 +86,18 @@ export interface GestureTrigger {
   timestampMs: number;
 }
 
-export const ALL_6_GESTURES: readonly GestureId4[] = [
-  'U4',
-  'D4',
-  'R4',
-  'L4',
-  'F4',
-  'B4',
+export const ALL_6_GESTURES: readonly GestureId8[] = [
+  'U8',
+  'D8',
+  'R8',
+  'L8',
+  'F8',
+  'B8',
+];
+
+export const SIDE_4_GESTURES: readonly GestureId8[] = [
+  'R8',
+  'L8',
+  'F8',
+  'B8',
 ];

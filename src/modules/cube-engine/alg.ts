@@ -234,22 +234,107 @@ function rotatePhysToVirtMap(
   return next;
 }
 
+export interface SliceGyroFrame {
+  tMs: number;
+  q: readonly [number, number, number, number];
+}
+
+function quatAngleDeg(
+  a: readonly [number, number, number, number],
+  b: readonly [number, number, number, number],
+): number {
+  const lenA = Math.hypot(a[0], a[1], a[2], a[3]);
+  const lenB = Math.hypot(b[0], b[1], b[2], b[3]);
+  if (lenA < 1e-8 || lenB < 1e-8) return 0;
+  const dot = Math.abs(
+    (a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]) / (lenA * lenB),
+  );
+  return (2 * Math.acos(Math.min(1, dot)) * 180) / Math.PI;
+}
+
+/**
+ * Checks whether recorded GAN i4 IMU gyro frames show a genuine physical core rotation
+ * during an opposite-face move run (`L/R` -> M, `U/D` -> E, `F/B` -> S).
+ * - Real M/E/S turns spin the GAN i4 core ~90° (or ~180° for M2/E2/S2).
+ * - Two independent outer-face turns (e.g. Cross `L` + `R'` 80ms apart) leave the core steady (~0-18°).
+ * Returns `null` when gyro data does not cover this move window (falls back to tight timing).
+ */
+function checkGyroSliceCoreRotation(
+  gyroFrames: readonly SliceGyroFrame[] | undefined,
+  tStartRelMs: number,
+  tEndRelMs: number,
+  isDouble: boolean,
+): boolean | null {
+  if (!gyroFrames || gyroFrames.length < 2) return null;
+
+  const firstFrameT = gyroFrames[0]!.tMs;
+  const lastFrameT = gyroFrames[gyroFrames.length - 1]!.tMs;
+  if (lastFrameT < tStartRelMs - 150 || firstFrameT > tEndRelMs + 250) {
+    return null;
+  }
+
+  const beforeTarget = Math.max(0, tStartRelMs - 80);
+  let beforeIdx = 0;
+  for (let idx = 0; idx < gyroFrames.length; idx++) {
+    if (gyroFrames[idx]!.tMs <= beforeTarget) {
+      beforeIdx = idx;
+    } else {
+      break;
+    }
+  }
+  const qBefore = gyroFrames[beforeIdx]!.q;
+
+  const afterWindowEnd = tEndRelMs + 150;
+  let maxAngleDeg = 0;
+  let sampledAfter = false;
+  let includedFirstAfterEnd = false;
+
+  for (let idx = beforeIdx + 1; idx < gyroFrames.length; idx++) {
+    const f = gyroFrames[idx]!;
+    if (f.tMs < tStartRelMs) continue;
+    if (f.tMs <= afterWindowEnd) {
+      sampledAfter = true;
+      const deg = quatAngleDeg(qBefore, f.q);
+      if (deg > maxAngleDeg) maxAngleDeg = deg;
+      if (f.tMs >= tEndRelMs) includedFirstAfterEnd = true;
+    } else {
+      if (!includedFirstAfterEnd) {
+        sampledAfter = true;
+        const deg = quatAngleDeg(qBefore, f.q);
+        if (deg > maxAngleDeg) maxAngleDeg = deg;
+      }
+      break;
+    }
+  }
+
+  if (!sampledAfter) return null;
+  return maxAngleDeg >= (isDouble ? 52 : 40);
+}
+
 /**
  * Collapses raw physical quarter-turn streams from a smart cube (GAN i4) into clean
  * speedcuber WCA notation with exact replay index spans:
  * - Merges consecutive same-face turns (`R R` -> `R2`, `U' U' U'` -> `U`, `U U U'` -> `U`).
- * - Recognizes rapid / interleaved opposite-face slice moves (`L' R R L'` -> `M2`,
- *   `L' R` -> `M`, `L R'` -> `M'`, `D' U` -> `E`, `F' B` -> `S`) and transforms
- *   subsequent moves through the slice's center shift so e.g. GAN i4 H-perm
- *   (`L' R R L' D L' R R L' U U ...`) cleanly reconstructs to `M2 U M2 U2 M2 U M2 U2`!
+ * - Recognizes true opposite-face slice moves (`M/M'/M2`, `E/E'/E2`, `S/S'/S2`) verified by
+ *   recorded core gyro rotation when available, or ultra-tight simultaneous hardware timing
+ *   (`<= 45ms`) when gyro is unavailable — preventing rapid two-hand Cross moves (e.g. 80ms apart)
+ *   from ever being misclassified as `M'` / `E` / `S`!
  */
 export function collapsePhysicalMoves(
   rawMoves: readonly string[],
-  options?: { timestampsMs?: readonly number[]; sliceMaxGapMs?: number; collapseSlices?: boolean },
+  options?: {
+    timestampsMs?: readonly number[];
+    sliceMaxGapMs?: number;
+    collapseSlices?: boolean;
+    gyroFrames?: readonly SliceGyroFrame[];
+    solveStartTimestampMs?: number;
+  },
 ): CollapsedMoveSpan[] {
   const collapseSlices = options?.collapseSlices ?? true;
-  const sliceMaxGapMs = options?.sliceMaxGapMs ?? 240;
+  const sliceMaxGapMs = options?.sliceMaxGapMs ?? 45;
   const timestamps = options?.timestampsMs;
+  const gyroFrames = options?.gyroFrames;
+  const solveStartTs = options?.solveStartTimestampMs ?? timestamps?.[0] ?? 0;
 
   const parsed: (MoveToken | null)[] = rawMoves.map((m) => parseSingleMoveToken(m));
   let physToVirt: Record<FaceChar, FaceChar> = {
@@ -331,26 +416,56 @@ export function collapsePhysicalMoves(
     }
 
     // Check if the opposite-face run qualifies as a true slice move (M/E/S)
-    let timingOk = true;
-    if (timestamps && sawA && sawB && switches === 1) {
-      // Non-interleaved pair (e.g. R2 then L2): require tight timing to classify as a slice
-      for (let k = i + 1; k < j; k++) {
-        const dt = (timestamps[k] ?? 0) - (timestamps[k - 1] ?? 0);
-        if (dt > sliceMaxGapMs) {
-          timingOk = false;
-          break;
-        }
-      }
-    }
-
-    const canCollapseSlice =
-      collapseSlices &&
+    const isSliceShape =
       sawA &&
       sawB &&
-      (switches >= 2 || timingOk) &&
       ((netA === 3 && netB === 1) ||
         (netA === 1 && netB === 3) ||
         (netA === 2 && netB === 2));
+
+    let sliceVerified = false;
+    if (collapseSlices && isSliceShape) {
+      const isDoubleSlice = netA === 2 && netB === 2;
+      const maxGap = timestamps
+        ? (() => {
+            let m = 0;
+            for (let k = i + 1; k < j; k++) {
+              const dt = Math.max(0, (timestamps[k] ?? 0) - (timestamps[k - 1] ?? 0));
+              if (dt > m) m = dt;
+            }
+            return m;
+          })()
+        : 0;
+
+      const gyroConfirmed =
+        timestamps && gyroFrames && gyroFrames.length >= 2
+          ? checkGyroSliceCoreRotation(
+              gyroFrames,
+              Math.max(0, (timestamps[i] ?? solveStartTs) - solveStartTs),
+              Math.max(0, (timestamps[j - 1] ?? solveStartTs) - solveStartTs),
+              isDoubleSlice,
+            )
+          : null;
+
+      if (gyroConfirmed === false) {
+        // Recorded gyro explicitly proves the core did NOT spin -> two independent outer turns!
+        sliceVerified = false;
+      } else if (gyroConfirmed === true) {
+        // Core rotated ~90°/180° -> confirm slice as long as moves belong to the same gesture burst
+        sliceVerified = !timestamps || maxGap <= Math.max(sliceMaxGapMs, 180);
+      } else if (!timestamps) {
+        // Pure move-string reconstruction without timestamps (e.g. alg tests / H-perm strings)
+        sliceVerified = true;
+      } else if (switches >= 2) {
+        // Interleaved opposite-face burst (e.g. L' R R L' for M2) without gyro: require tight burst
+        sliceVerified = maxGap <= Math.max(sliceMaxGapMs * 3, 140);
+      } else {
+        // Non-interleaved pair (e.g. L R' or R2 L2) without gyro: require simultaneous hardware ticks (<= 45ms)
+        sliceVerified = maxGap <= sliceMaxGapMs;
+      }
+    }
+
+    const canCollapseSlice = sliceVerified;
 
     if (canCollapseSlice) {
       const sliceBase: 'M' | 'E' | 'S' = axis === 0 ? 'M' : axis === 1 ? 'E' : 'S';

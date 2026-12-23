@@ -34,14 +34,14 @@ import {
 import {
   ALL_6_GESTURES,
   type GestureAction,
-  type GestureId4,
+  type GestureId8,
 } from '../../modules/gesture-engine';
 import { MockGanCubeClient } from '../../modules/gan-ble';
 import { RATING_LABELS, type TrainingMode } from '../../modules/srs-training';
-import { GestureHud } from '../../components/GestureHud';
 import { ScrambleTokenSequence } from '../../components/ScrambleTokenSequence';
 import { CaseSvgPreview } from '../algorithms/CaseSvgPreview';
 import { useAppStore } from '../../stores/useAppStore';
+import { setTrainingResult4xActive } from '../../stores/slices/shared';
 import { type DrillRepEntry, useTrainingStore } from './useTrainingStore';
 
 function formatSec(ms: number): string {
@@ -179,6 +179,15 @@ export function ActiveDrillView() {
   );
   const drillSummary = useMemo(() => computeDrillSummary(currentCaseReps), [currentCaseReps]);
 
+  const isResultScreen = queueMode !== 'drill' && repState?.phase === 'result';
+
+  useEffect(() => {
+    setTrainingResult4xActive(isResultScreen);
+    return () => {
+      setTrainingResult4xActive(false);
+    };
+  }, [isResultScreen]);
+
   if (!item || !repState) return null;
 
   const isDrillQueue = queueMode === 'drill';
@@ -196,7 +205,7 @@ export function ActiveDrillView() {
   const dirLabel = item.directionalCase.mode === 'angle' ? `${item.direction}°` : item.direction;
   const isBlind = repState.stage === 'review';
   const trainingGestureMap = settings.gestureConfig.maps[isBlind ? 'training-drill' : 'training-learn'];
-  const findGesture = (action: GestureAction): GestureId4 | null =>
+  const findGesture = (action: GestureAction): GestureId8 | null =>
     ALL_6_GESTURES.find((g) => trainingGestureMap[g] === action) ?? null;
 
   const hintGesture = findGesture('TRAINING_TOGGLE_HINT');
@@ -844,11 +853,6 @@ export function ActiveDrillView() {
               </div>
             )}
           </aside>
-
-          {/* Full-width centered Gesture HUD on clean single line */}
-          <div className="lg:col-span-2 flex justify-center">
-            <GestureHud context={isBlind ? 'training-drill' : 'training-learn'} />
-          </div>
         </div>
       ) : (
         /* ====================================================================
@@ -1105,7 +1109,7 @@ export function ActiveDrillView() {
                   className="min-h-11 rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] text-xs font-medium inline-flex items-center justify-center gap-1 cursor-pointer"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
-                  <span>{repeatGesture ? `${repeatGesture} · Lặp` : 'Lặp'}</span>
+                  <span>F4 · Lặp</span>
                 </button>
                 <button
                   type="button"
@@ -1113,7 +1117,7 @@ export function ActiveDrillView() {
                   className="min-h-11 rounded-xl bg-[var(--color-accent)] text-[var(--color-on-accent)] text-xs font-semibold inline-flex items-center justify-center gap-1 cursor-pointer"
                 >
                   <SkipForward className="h-3.5 w-3.5" />
-                  <span>{nextGesture ? `${nextGesture} · Tiếp` : 'Tiếp'}</span>
+                  <span>R4 · Tiếp</span>
                 </button>
               </div>
             </div>
@@ -1154,8 +1158,6 @@ export function ActiveDrillView() {
               )}
             </div>
           )}
-
-          <GestureHud context={isBlind ? 'training-drill' : 'training-learn'} />
 
           {(isMockUrl || isMockCube) && (
             <div className="w-full max-w-xl rounded-xl border border-dashed border-[var(--color-ble)]/50 bg-[var(--color-ble)]/5 p-2 flex flex-wrap items-center justify-center gap-2 text-xs">

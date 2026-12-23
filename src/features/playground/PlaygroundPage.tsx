@@ -31,7 +31,6 @@ import { buildTrainingDeck } from '../../modules/srs-training';
 import { MockGanCubeClient } from '../../modules/gan-ble';
 import { toggleStarDirection, type SolveDetailRecord, type SolvePenalty } from '../../modules/storage-backup';
 import { CubeConnectionPill } from '../../components/CubeConnectionPill';
-import { GestureHud } from '../../components/GestureHud';
 import { Plus2Badge } from '../../components/Plus2Badge';
 import { ScrambleTokenSequence } from '../../components/ScrambleTokenSequence';
 import { useAppStore } from '../../stores/useAppStore';
@@ -181,13 +180,13 @@ export function PlaygroundPage() {
   const [confirmClearSession, setConfirmClearSession] = useState(false);
   const [scramblePresetOpen, setScramblePresetOpen] = useState(false);
   const [switchingPreset, setSwitchingPreset] = useState(false);
-  const [mobileExpanded, setMobileExpanded] = useState(false);
   const [selectedAvgModal, setSelectedAvgModal] = useState<{
     key: StatKey;
     kind: StatKind;
   } | null>(null);
   const [hydratedLatestDetail, setHydratedLatestDetail] = useState<SolveDetailRecord | null>(null);
   const [holdingFromInspection, setHoldingFromInspection] = useState(false);
+  const [holdingForInspection, setHoldingForInspection] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : false,
   );
@@ -205,6 +204,7 @@ export function PlaygroundPage() {
   const holdTimerRef = useRef<number | null>(null);
   const isHoldingRef = useRef(false);
   const holdReadyRef = useRef(false);
+  const holdTargetRef = useRef<'solve' | 'inspection'>('solve');
   const preHoldPhaseRef = useRef<'idle' | 'ready' | 'inspection' | 'finished'>('idle');
   const inspectionStartMsRef = useRef<number | null>(null);
   const inspectionWarnedRef = useRef<{ eight: boolean; twelve: boolean }>({
@@ -331,16 +331,15 @@ export function PlaygroundPage() {
 
     const liveSess = live.sessions.find((s) => s.id === live.activeSessionId);
     const useInspection = liveSess?.inspectionEnabled ?? live.settings.inspectionEnabled;
-    if (useInspection && livePhase !== 'inspection' && livePhase !== 'ready') {
-      setInspectionProgress(0, 'none');
-      setTimerPhase('inspection');
-      return;
-    }
+    const willEnterInspection =
+      useInspection && livePhase !== 'inspection' && livePhase !== 'ready';
 
     preHoldPhaseRef.current =
       livePhase === 'ready' || livePhase === 'inspection' || livePhase === 'finished'
         ? livePhase
         : 'idle';
+    holdTargetRef.current = willEnterInspection ? 'inspection' : 'solve';
+    setHoldingForInspection(willEnterInspection);
     if (livePhase === 'inspection') {
       setHoldingFromInspection(true);
     }
@@ -354,7 +353,7 @@ export function PlaygroundPage() {
       setTimerPhase('ready');
       playReadyBeep(useAppStore.getState().settings.soundEnabled);
     }, live.settings.timerHoldMs);
-  }, [stopTimerNow, setInspectionProgress, setManualHoldReady, setTimerPhase]);
+  }, [stopTimerNow, setManualHoldReady, setTimerPhase]);
 
   const releaseHold = useCallback(() => {
     if (holdTimerRef.current !== null) {
@@ -364,17 +363,37 @@ export function PlaygroundPage() {
     if (!isHoldingRef.current) return;
     isHoldingRef.current = false;
 
+    const target = holdTargetRef.current;
+    holdTargetRef.current = 'solve';
+
     if (holdReadyRef.current) {
       holdReadyRef.current = false;
       setHoldingFromInspection(false);
+      setHoldingForInspection(false);
       setManualHoldReady(false);
-      startTimerNow(false);
+      if (target === 'inspection') {
+        setInspectionProgress(0, 'none');
+        setTimerPhase('inspection');
+      } else {
+        startTimerNow(false);
+      }
     } else {
       setHoldingFromInspection(false);
+      setHoldingForInspection(false);
       setManualHoldReady(false);
       setTimerPhase(preHoldPhaseRef.current);
     }
-  }, [startTimerNow, setManualHoldReady, setTimerPhase]);
+  }, [startTimerNow, setInspectionProgress, setManualHoldReady, setTimerPhase]);
+
+  const handleStagePointerDown = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('button, a, input, select, [data-no-timer-hold="true"]')) return;
+      beginHold();
+    },
+    [beginHold],
+  );
 
   // Keyboard Spacebar & ArrowRight/ArrowLeft scramble shortcuts
   useEffect(() => {
@@ -444,17 +463,24 @@ export function PlaygroundPage() {
     !isRegularMode &&
     !isScrambleReadyNoInspect &&
     (scrambleTracker.tokenProgress.some((p) => p > 0) || scrambleTracker.wrongMoves.length > 0);
-  // Keep previous smart solve's time, telemetry & CFOP bar calmly visible while scrambling
-  // (Acubemy Image 1) and keep time + telemetry clean under "You can start!" (Acubemy Image 3)
+  // Keep previous smart solve's CFOP breakdown ready for smooth slide-in / slide-out
+  // (only visibly expanded right after finishing a smart solve, before scrambling starts)
   const showPostSolveSplit =
     !isRegularMode &&
     (timerPhase === 'finished' || timerPhase === 'idle' || isScrambleReadyNoInspect) &&
     latestSolve !== null &&
     latestSolve.isSmartCube;
-  const useMobileCubeOverlay =
-    Boolean(showPostSolveSplit && latestSolve && connectionStatus === 'connected') &&
-    !isScrambleReadyNoInspect &&
-    !isActivelyScrambling;
+  const showFinishedHero =
+    !isRegularMode &&
+    connectionStatus === 'connected' &&
+    timerPhase === 'finished' &&
+    latestSolve !== null &&
+    !isActivelyScrambling &&
+    !isScrambleReadyNoInspect;
+  const hideDisconnectedCubeOnHold =
+    connectionStatus !== 'connected' &&
+    (timerPhase === 'holding' || (timerPhase === 'ready' && manualHoldReady));
+  const showCubeInImmersive = !isRegularMode && connectionStatus === 'connected';
 
   // Hydrate full SolveDetailRecord (Recognition/Execution + F2L Slot 1..4) for latest smart solve
   // even after page reload so the Playground interactive CFOP phase bar tooltip is always rich!
@@ -569,15 +595,11 @@ export function PlaygroundPage() {
     [coreCases, db, clearSuggestions, startDirectDeck, setRoute, showToast],
   );
 
-  // Register fixed [L4] back handler for Playground-local modals & menus
+  // Register fixed [L8] back handler for Playground-local modals & menus
   useEffect(() => {
     return registerBackHandler(() => {
       if (selectedAvgModal !== null) {
         setSelectedAvgModal(null);
-        return true;
-      }
-      if (mobileExpanded) {
-        setMobileExpanded(false);
         return true;
       }
       if (sessionMenuOpen || desktopSessionOpen || scramblePresetOpen) {
@@ -591,7 +613,6 @@ export function PlaygroundPage() {
   }, [
     registerBackHandler,
     selectedAvgModal,
-    mobileExpanded,
     sessionMenuOpen,
     desktopSessionOpen,
     scramblePresetOpen,
@@ -736,7 +757,7 @@ export function PlaygroundPage() {
       <InspectionOverlay
         timerPhase={timerPhase}
         manualHoldReady={manualHoldReady}
-        isRegularMode={isRegularMode}
+        showCube={showCubeInImmersive}
         displayFacelets={displayFacelets}
         lastCubeMove={lastCubeMove}
         isDesktop={isDesktop}
@@ -756,7 +777,7 @@ export function PlaygroundPage() {
   if (isSolving) {
     return (
       <SolvingOverlay
-        isRegularMode={isRegularMode}
+        showCube={showCubeInImmersive}
         displayFacelets={displayFacelets}
         lastCubeMove={lastCubeMove}
         topFace={settings.topFace}
@@ -777,14 +798,17 @@ export function PlaygroundPage() {
     fontSize: `${Math.round(scrambleBasePx * (settings.scrambleTextScale / 100))}px`,
   };
 
+  const smartCubeSize = isDesktop ? 276 : 224;
+  const timeGlideOffsetPx = Math.round(smartCubeSize / 2) + 6;
+
   // Compact 5-row NOW / BEST stats for Mobile split footer (single, ao5, ao12, ao50, ao100)
   const mobileFooterStats = stats.slice(0, 5);
 
   return (
-    <div className="w-full max-w-[1640px] mx-auto px-3 sm:px-7 xl:px-10 pt-2.5 pb-3 sm:py-3 flex-1 flex flex-col">
+    <div className="w-full max-w-[1640px] mx-auto px-3 sm:px-7 xl:px-10 pt-2 pb-1 sm:py-3 flex-1 min-h-0 flex flex-col overflow-hidden">
       {/* MOBILE FLOATING TOP PILL HEADER (Acubemy Style: Default Session v | ● 63% v) */}
-      <div className="sm:hidden mb-2.5">
-        <div className="rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-2 py-1 flex items-center justify-between gap-1.5 shadow-[var(--shadow-panel)]">
+      <div className="sm:hidden mb-1.5 shrink-0">
+        <div className="rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-2 py-0.5 flex items-center justify-between gap-1.5 shadow-[var(--shadow-panel)]">
           {/* Session Dropdown */}
           <div ref={sessionMenuRef} className="relative flex-1 min-w-0">
             <button
@@ -794,7 +818,7 @@ export function PlaygroundPage() {
                 setConfirmClearSession(false);
               }}
               aria-expanded={sessionMenuOpen}
-              className={`min-h-11 max-w-full px-2.5 rounded-full inline-flex items-center gap-1.5 text-sm font-medium cursor-pointer transition-colors ${
+              className={`min-h-10 max-w-full px-2.5 rounded-full inline-flex items-center gap-1.5 text-sm font-medium cursor-pointer transition-colors ${
                 isIncognitoSession
                   ? 'text-[var(--color-purple-text)] hover:bg-[var(--color-purple-soft)]'
                   : 'hover:bg-[var(--color-surface-elevated)]/60'
@@ -921,7 +945,7 @@ export function PlaygroundPage() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[225px_1fr_225px] xl:grid-cols-[245px_1fr_245px] gap-4 lg:gap-6 xl:gap-10 flex-1 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-[225px_1fr_225px] xl:grid-cols-[245px_1fr_245px] gap-2 lg:gap-6 xl:gap-10 flex-1 min-h-0 items-stretch overflow-hidden">
         {/* LEFT SIDEBAR (Desktop): Symmetric compact Acubemy Session Pill & Borderless TPS/TIME List */}
         <aside className="hidden lg:flex flex-col gap-3 pt-1">
           <div ref={desktopSessionRef} className="relative flex items-center gap-1.5">
@@ -1085,10 +1109,10 @@ export function PlaygroundPage() {
           />
         </aside>
 
-        {/* CENTER WORKSPACE (Mobile-first compact above-the-fold fit, optically centered full-height stage on Desktop) */}
-        <section className="flex flex-col items-center w-full flex-1 lg:justify-center lg:min-h-[calc(100dvh-108px)] lg:pb-10 gap-1.5 sm:gap-4">
+        {/* CENTER WORKSPACE (Strict 100dvh no-scroll fit on Mobile & Desktop) */}
+        <section className="flex flex-col items-center justify-between lg:justify-center w-full flex-1 min-h-0 lg:pb-6 gap-1 sm:gap-3 overflow-hidden">
           {/* Scramble Header: < #606 [3x3x3] > */}
-          <div className="w-full flex flex-col items-center gap-1 sm:gap-2">
+          <div className="w-full shrink-0 flex flex-col items-center gap-0.5 sm:gap-2">
             <ScrambleHeaderBar
               isScrambleReadyNoInspect={isScrambleReadyNoInspect}
               solveNumber={solves.length + 1}
@@ -1116,7 +1140,7 @@ export function PlaygroundPage() {
             <div
               data-testid="scramble-display"
               className={`w-full max-w-[650px] flex flex-col items-center justify-center px-1 sm:px-2 ${
-                isScrambleReadyNoInspect ? 'min-h-[44px] sm:min-h-[54px]' : 'min-h-[64px] sm:min-h-[96px]'
+                isScrambleReadyNoInspect ? 'min-h-[38px] sm:min-h-[54px]' : 'min-h-[52px] sm:min-h-[88px]'
               }`}
             >
               {!isRegularMode && scrambleTracker.recoveryMoves.length > 0 ? (
@@ -1144,7 +1168,7 @@ export function PlaygroundPage() {
                 <div className="flex flex-col items-center gap-2">
                   <p className="text-xs text-[var(--color-muted-foreground)]">
                     Chế độ Xáo tay tự do (Hand Scramble)
-                    {!isRegularMode && settings.handScrambleF4Finish ? ' · Xoay F4 khi xong' : ''}
+                    {!isRegularMode && settings.handScrambleF4Finish ? ' · Xoay F8 khi xong' : ''}
                   </p>
                   {!isRegularMode && settings.handScrambleDoneButton && (
                     <button
@@ -1168,257 +1192,326 @@ export function PlaygroundPage() {
             </div>
           </div>
 
-          {/* Visual Area: Regular Mode shows 2D Flat Scramble Net; Smart Mode shows 3D Cube + Connect / Post-Solve Overlay */}
+          {/* Visual Area: Regular Mode shows 2D Flat Scramble Net + Timer; Smart Mode shows Centered Big 3D Cube + Acubemy Post-Solve Overlay with Smooth Slide-Down Transitions */}
           {isRegularMode ? (
-            settings.showScramblePreview && !isHandScramble && scramble ? (
-              <div
-                data-testid="regular-scramble-preview"
-                className="py-1 flex flex-col items-center gap-1.5"
-              >
-                <FlatScrambleNet scramble={scramble} />
-                <span className="font-mono-tabular text-[11px] text-[var(--color-muted-foreground)]">
+            <div
+              data-testid="timer-touch-zone"
+              onPointerDown={handleStagePointerDown}
+              onPointerUp={() => releaseHold()}
+              onPointerCancel={() => releaseHold()}
+              aria-label="Vùng bấm giờ — nhấn giữ để sẵn sàng, thả để bắt đầu, chạm để dừng"
+              className="flex-1 w-full min-h-0 flex flex-col items-center justify-center gap-4 select-none touch-none cursor-pointer"
+            >
+              {settings.showScramblePreview && !isHandScramble && scramble ? (
+                <div
+                  data-testid="regular-scramble-preview"
+                  className="py-1 flex flex-col items-center gap-1.5"
+                >
+                  <FlatScrambleNet scramble={scramble} />
+                  <span className="font-mono-tabular text-[11px] text-[var(--color-muted-foreground)]">
+                    Chế độ Rubik thường · giữ{' '}
+                    <span className="text-[var(--color-accent)]">[Space / Chạm]</span> để bấm giờ
+                  </span>
+                </div>
+              ) : (
+                <p className="py-1 font-mono-tabular text-xs text-[var(--color-muted-foreground)]">
                   Chế độ Rubik thường · giữ{' '}
                   <span className="text-[var(--color-accent)]">[Space / Chạm]</span> để bấm giờ
-                </span>
-              </div>
-            ) : (
-              <p className="py-1 font-mono-tabular text-xs text-[var(--color-muted-foreground)]">
-                Chế độ Rubik thường · giữ{' '}
-                <span className="text-[var(--color-accent)]">[Space / Chạm]</span> để bấm giờ
-              </p>
-            )
-          ) : (
-            <div className="w-full flex flex-col items-center justify-center">
-              <div className="relative flex flex-col items-center justify-center">
-                <Cube3D
-                  facelets={displayFacelets}
-                  lastMove={lastCubeMove}
-                  size={isDesktop ? (isScrambleReadyNoInspect ? 250 : 235) : postSolveCfop ? 156 : 196}
-                  topFace={settings.topFace}
-                  straightFront={gyroStraightFront}
-                  followLiveGyro={followLiveGyro}
-                  dimmed={connectionStatus !== 'connected' && !isImmersive}
-                  className={useMobileCubeOverlay ? 'opacity-20 sm:opacity-100' : ''}
-                  hoverFloat={settings.hoverAnimation && timerPhase === 'idle' && !isActivelyScrambling}
-                />
-                {connectionStatus === 'connected' && (
-                  <div
-                    aria-hidden="true"
-                    className="w-28 sm:w-32 h-3.5 rounded-full bg-black/50 blur-md -mt-2 pointer-events-none"
-                  />
-                )}
+                </p>
+              )}
 
-                {/* Disconnected Centered Connect CTA over Cube (clean on both Desktop & Mobile!) */}
-                {connectionStatus !== 'connected' && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => void connectSmartCube(false)}
-                      className="min-h-[46px] px-6 sm:px-7 inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/95 hover:bg-[var(--color-blue-soft-hover)] text-sm sm:text-[15px] font-medium text-[var(--color-ble)] shadow-lg cursor-pointer transition-colors"
-                    >
-                      <Bluetooth className="h-4 w-4" />
-                      <span>Connect</span>
-                    </button>
-                    <span className="font-mono-tabular text-xs text-[var(--color-muted-foreground)] whitespace-nowrap">
-                      <span className="hidden sm:inline">
-                        or hold <span className="font-semibold text-[var(--color-accent)]">[SPACE]</span> to start timer
-                      </span>
-                      <span className="sm:hidden">
-                        hoặc giữ <span className="font-semibold text-[var(--color-accent)]">đồng hồ</span> để bấm giờ
-                      </span>
+              <div className="w-full max-w-md py-1.5 rounded-2xl flex flex-col items-center justify-center">
+                <div className="flex items-center justify-center gap-2.5">
+                  {latestSolve?.penalty === 'dnf' && (
+                    <span className="rounded-lg bg-[var(--color-destructive)] px-2.5 py-1 font-mono-tabular text-xl font-bold text-white">
+                      DNF
                     </span>
-                  </div>
-                )}
-
-                {/* Mobile Post-Solve Overlay over dimmed Cube ONLY when resting after solve (never covers active scramble or "You can start!" cube!) */}
-                {useMobileCubeOverlay && latestSolve && (
+                  )}
                   <div
-                    onPointerDown={(e) => {
-                      if (e.button !== 0 && e.pointerType === 'mouse') return;
-                      beginHold();
-                    }}
-                    onPointerUp={() => releaseHold()}
-                    onPointerCancel={() => releaseHold()}
-                    className="sm:hidden absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-3 select-none touch-none cursor-pointer"
+                    data-testid="timer-display"
+                    className={`font-mono-tabular text-6xl sm:text-[78px] xl:text-[86px] leading-none font-medium tracking-tight transition-colors ${timerColorClass}`}
                   >
-                    <div className="flex items-center justify-center gap-2">
-                      {latestSolve.penalty === 'dnf' && (
-                        <span className="rounded-lg bg-[var(--color-destructive)] px-2 py-0.5 font-mono-tabular text-lg font-bold text-white">
-                          DNF
-                        </span>
-                      )}
-                      <span
-                        className={`font-mono-tabular text-5xl font-medium tracking-tight transition-colors ${timerColorClass}`}
-                      >
-                        {latestSolve.penalty === 'dnf'
-                          ? `(${formatTimeMs(latestSolve.timeMs)})`
-                          : formatTimeMs(getEffectiveTimeMs(latestSolve))}
-                      </span>
-                      {latestSolve.penalty === '+2' && <Plus2Badge size="hero-sm" />}
-                    </div>
-                    <p className="font-mono-tabular text-xs text-[var(--color-muted-foreground)]">
-                      {latestSolve.tps !== null ? `${latestSolve.tps.toFixed(2)} TPS` : '- TPS'}
-                      {'  |  '}
-                      {latestSolve.stm !== null ? `${latestSolve.stm} turns` : '- turns'}
-                      {'  |  '}
-                      {latestSolve.fluencyPct != null ? `${latestSolve.fluencyPct}% fluency` : '—'}
-                    </p>
+                    {latestSolve
+                      ? latestSolve.penalty === 'dnf'
+                        ? `(${formatTimeMs(latestSolve.timeMs)})`
+                        : formatTimeMs(latestSolve.timeMs)
+                      : formatTimeMs(0)}
                   </div>
+                  {latestSolve?.penalty === '+2' && <Plus2Badge size="hero" />}
+                </div>
+
+                {timerPhase === 'ready' && (
+                  <p
+                    className={`mt-1 text-xs font-medium ${
+                      manualHoldReady
+                        ? 'text-[var(--color-optimal)]'
+                        : 'text-[var(--color-muted-foreground)]'
+                    }`}
+                  >
+                    {holdingForInspection ? 'Thả tay để bắt đầu quan sát 15s' : 'Thả tay để bắt đầu'}
+                  </p>
                 )}
               </div>
 
-              {/* Instant Post-Solve CFOP Telemetry + Interactive Dual-Tone Phase Bar (stays calm mid-scramble like Acubemy Image 1; simplifies cleanly on "You can start!" like Image 3) */}
-              {postSolveCfop && latestSolve && (
-                <div
-                  data-testid="post-solve-overlay"
-                  className="w-full flex flex-col items-center justify-center gap-2 mt-1 sm:mt-3 px-1 sm:px-2"
-                >
-                  <div
-                    onPointerDown={(e) => {
-                      if (e.button !== 0 && e.pointerType === 'mouse') return;
-                      beginHold();
-                    }}
-                    onPointerUp={() => releaseHold()}
-                    onPointerCancel={() => releaseHold()}
-                    className={`${useMobileCubeOverlay ? 'hidden sm:flex' : 'flex'} items-center justify-center gap-2.5 select-none touch-none cursor-pointer`}
+              {timerPhase === 'finished' && latestSolve && (
+                <div className="shrink-0 flex items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void toggleSolvePenalty(
+                        latestSolve.id,
+                        latestSolve.penalty === '+2' ? 'none' : '+2',
+                      )
+                    }
+                    className={`h-8 sm:h-9 px-3.5 sm:px-4 rounded-full border font-mono-tabular text-xs font-semibold cursor-pointer transition-colors ${
+                      latestSolve.penalty === '+2'
+                        ? 'border-[#E67E22]/50 bg-[#B8500B] text-white'
+                        : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]'
+                    }`}
                   >
-                    {latestSolve.penalty === 'dnf' && (
+                    +2
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void toggleSolvePenalty(
+                        latestSolve.id,
+                        latestSolve.penalty === 'dnf' ? 'none' : 'dnf',
+                      )
+                    }
+                    className={`h-8 sm:h-9 px-3.5 sm:px-4 rounded-full border font-mono-tabular text-xs font-semibold cursor-pointer transition-colors ${
+                      latestSolve.penalty === 'dnf'
+                        ? 'border-[var(--color-destructive)] bg-[var(--color-destructive)] text-white'
+                        : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]'
+                    }`}
+                  >
+                    DNF
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void removeSolve(latestSolve.id)}
+                    aria-label="Xóa lượt vừa giải"
+                    className="h-8 w-8 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-destructive)] hover:bg-[var(--color-destructive)]/15 cursor-pointer transition-colors"
+                  >
+                    <Trash2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div
+              data-testid="timer-touch-zone"
+              onPointerDown={handleStagePointerDown}
+              onPointerUp={() => releaseHold()}
+              onPointerCancel={() => releaseHold()}
+              aria-label="Vùng bấm giờ — nhấn giữ khối Rubik hoặc khoảng trống để sẵn sàng, thả để bắt đầu"
+              className="flex-1 w-full min-h-0 flex flex-col items-center justify-center select-none touch-none cursor-pointer"
+            >
+              <div
+                className={`w-full flex flex-col items-center justify-center transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  showFinishedHero || hideDisconnectedCubeOnHold
+                    ? 'translate-y-0'
+                    : 'translate-y-6 sm:translate-y-7'
+                }`}
+              >
+                {/* Centered Big 3D Cube Stage + Gliding Hero Time Overlay */}
+              <div className="relative w-full flex flex-col items-center justify-center">
+                <div
+                  className={`relative flex flex-col items-center justify-center transition-opacity duration-200 ${
+                    hideDisconnectedCubeOnHold ? 'opacity-0 pointer-events-none' : 'opacity-100'
+                  }`}
+                  style={{ height: `${smartCubeSize}px` }}
+                >
+                  <Cube3D
+                    facelets={displayFacelets}
+                    lastMove={lastCubeMove}
+                    size={smartCubeSize}
+                    topFace={settings.topFace}
+                    straightFront={gyroStraightFront}
+                    followLiveGyro={followLiveGyro}
+                    dimmed={(connectionStatus !== 'connected' && !isImmersive) || showFinishedHero}
+                    hoverFloat={
+                      settings.hoverAnimation &&
+                      timerPhase === 'idle' &&
+                      !isActivelyScrambling &&
+                      !showFinishedHero
+                    }
+                  />
+                  {connectionStatus === 'connected' && (
+                    <div
+                      aria-hidden="true"
+                      className={`w-36 sm:w-44 h-3.5 rounded-full bg-black/50 blur-md -mt-2 pointer-events-none transition-opacity duration-300 ${
+                        showFinishedHero ? 'opacity-15' : 'opacity-100'
+                      }`}
+                    />
+                  )}
+
+                  {/* Disconnected Centered Connect CTA over Cube */}
+                  {connectionStatus !== 'connected' && (
+                    <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void connectSmartCube(false)}
+                        className="min-h-[46px] px-6 sm:px-7 inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/95 hover:bg-[var(--color-blue-soft-hover)] text-sm sm:text-[15px] font-medium text-[var(--color-ble)] shadow-lg cursor-pointer transition-colors"
+                      >
+                        <Bluetooth className="h-4 w-4" />
+                        <span>Connect</span>
+                      </button>
+                      <span className="font-mono-tabular text-xs text-[var(--color-muted-foreground)] whitespace-nowrap">
+                        <span className="hidden sm:inline">
+                          or hold <span className="font-semibold text-[var(--color-accent)]">[SPACE]</span> to start timer
+                        </span>
+                        <span className="sm:hidden">
+                          hoặc giữ <span className="font-semibold text-[var(--color-accent)]">màn hình</span> để bấm giờ
+                        </span>
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Single Gliding Time + Post-Solve Telemetry Layer:
+                    - Finished solve: centered dead-on over the dimmed cube (Acubemy style) with TPS | turns | fluency
+                    - Scrambling / newly connected / ready: smoothly glides down below the cube showing ONLY time! */}
+                <div
+                  className="absolute inset-x-0 top-1/2 z-10 flex flex-col items-center justify-center pointer-events-none transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    transform: showFinishedHero
+                      ? 'translateY(-50%) scale(1)'
+                      : hideDisconnectedCubeOnHold
+                        ? 'translateY(-50%) scale(1.12)'
+                        : `translateY(${timeGlideOffsetPx}px) scale(0.8)`,
+                  }}
+                >
+                  <div className="flex items-center justify-center gap-2.5 px-4 py-1 rounded-2xl">
+                    {latestSolve?.penalty === 'dnf' && (
                       <span className="rounded-lg bg-[var(--color-destructive)] px-2.5 py-1 font-mono-tabular text-xl font-bold text-white">
                         DNF
                       </span>
                     )}
-                      <span
-                        data-testid="timer-display"
-                        className={`font-mono-tabular font-medium leading-none tracking-tight transition-colors ${timerColorClass} text-[42px] sm:text-[68px] xl:text-[74px]`}
-                      >
-                        {latestSolve.penalty === 'dnf'
+                    <span
+                      data-testid="timer-display"
+                      className={`font-mono-tabular font-medium leading-none tracking-tight transition-colors ${timerColorClass} text-[54px] sm:text-[72px] xl:text-[78px]`}
+                    >
+                      {latestSolve
+                        ? latestSolve.penalty === 'dnf'
                           ? `(${formatTimeMs(latestSolve.timeMs)})`
-                          : formatTimeMs(getEffectiveTimeMs(latestSolve))}
-                      </span>
-                      {latestSolve.penalty === '+2' && <Plus2Badge size="hero" />}
+                          : formatTimeMs(latestSolve.timeMs)
+                        : formatTimeMs(0)}
+                    </span>
+                    {latestSolve?.penalty === '+2' && <Plus2Badge size="hero" />}
                   </div>
 
-                  <p
-                    className={`${useMobileCubeOverlay ? 'hidden sm:block' : 'block'} font-mono-tabular text-xs sm:text-[15px] text-[var(--color-muted-foreground)] text-center`}
-                  >
-                    {latestSolve.tps !== null ? `${latestSolve.tps.toFixed(2)} TPS` : '- TPS'}
-                    {'  |  '}
-                    {latestSolve.stm !== null ? `${latestSolve.stm} turns` : '- turns'}
-                    {'  |  '}
-                    {latestSolve.fluencyPct != null ? `${latestSolve.fluencyPct}% fluency` : '—'}
-                  </p>
+                  {/* TPS | turns | fluency — smoothly slides down & fades out when scrambling/idle */}
+                  {latestSolve?.isSmartCube && (
+                    <p
+                      aria-hidden={!showFinishedHero}
+                      className={`mt-2 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 font-mono-tabular text-[13px] sm:text-[15px] text-[var(--color-muted-foreground)] text-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        showFinishedHero
+                          ? 'opacity-100 translate-y-0'
+                          : 'opacity-0 translate-y-5 pointer-events-none'
+                      }`}
+                    >
+                      <span className="whitespace-nowrap">
+                        {latestSolve.tps !== null ? `${latestSolve.tps.toFixed(2)} TPS` : '- TPS'}
+                      </span>
+                      <span aria-hidden="true" className="opacity-50">|</span>
+                      <span className="whitespace-nowrap">
+                        {latestSolve.stm !== null ? `${latestSolve.stm} turns` : '- turns'}
+                      </span>
+                      <span aria-hidden="true" className="opacity-50">|</span>
+                      <span className="whitespace-nowrap">
+                        {latestSolve.fluencyPct != null ? `${latestSolve.fluencyPct}% fluency` : '—'}
+                      </span>
+                    </p>
+                  )}
 
-                  {!isScrambleReadyNoInspect && (
-                    <CfopPhaseBar
-                      cfop={postSolveCfop}
-                      tooltipPlacement="top"
-                      isSingleSolve
-                      onOpenDetail={() => void openSolveDetail(latestSolve.id)}
-                      className="max-w-[560px] mt-1 px-1 sm:px-2"
-                    />
+                  {timerPhase === 'ready' && manualHoldReady && (
+                    <p className="mt-1 text-xs font-medium text-[var(--color-optimal)]">
+                      {holdingForInspection
+                        ? 'Thả tay để bắt đầu quan sát 15s'
+                        : 'Thả tay để bắt đầu (nhấn để dừng)'}
+                    </p>
                   )}
                 </div>
-              )}
-            </div>
-          )}
-
-          {/* Interactive Large Tabular Timer (hidden when Post-Solve Overlay already displays big time) */}
-          {!postSolveCfop && (
-            <div
-              data-testid="timer-touch-zone"
-              onPointerDown={(e) => {
-                if (e.button !== 0 && e.pointerType === 'mouse') return;
-                beginHold();
-              }}
-              onPointerUp={() => releaseHold()}
-              onPointerCancel={() => releaseHold()}
-              className="w-full max-w-md py-1.5 rounded-2xl flex flex-col items-center justify-center select-none touch-none cursor-pointer"
-              role="button"
-              tabIndex={0}
-              aria-label="Đồng hồ bấm giờ — nhấn giữ để sẵn sàng, thả để bắt đầu, chạm để dừng"
-            >
-              <div className="flex items-center justify-center gap-2.5">
-                {elapsedMs === 0 && latestSolve?.penalty === 'dnf' && (
-                  <span className="rounded-lg bg-[var(--color-destructive)] px-2.5 py-1 font-mono-tabular text-xl font-bold text-white">
-                    DNF
-                  </span>
-                )}
-                <div
-                  data-testid="timer-display"
-                  className={`font-mono-tabular text-6xl sm:text-[78px] xl:text-[86px] leading-none font-medium tracking-tight transition-colors ${timerColorClass}`}
-                >
-                  {elapsedMs > 0
-                    ? formatTimeMs(elapsedMs)
-                    : latestSolve
-                      ? latestSolve.penalty === 'dnf'
-                        ? `(${formatTimeMs(latestSolve.timeMs)})`
-                        : formatTimeMs(getEffectiveTimeMs(latestSolve))
-                      : formatTimeMs(0)}
-                </div>
-                {elapsedMs === 0 && latestSolve?.penalty === '+2' && <Plus2Badge size="hero" />}
               </div>
 
-              {timerPhase === 'ready' && (
-                <p
-                  className={`mt-1 text-xs font-medium ${
-                    manualHoldReady
-                      ? 'text-[var(--color-optimal)]'
-                      : 'text-[var(--color-muted-foreground)]'
+              {/* Below-Cube Details Slot (steady height keeps Cube optically centered with ZERO layout shift!):
+                  - Finished solve: CFOP Phase Bar + [+2 | DNF | Xóa] smoothly visible
+                  - Scrambling / newly connected / ready: smoothly slides DOWN & fades out while Time glides into this slot! */}
+              <div
+                data-testid="post-solve-overlay"
+                className="w-full min-h-[100px] sm:min-h-[116px] pt-2 sm:pt-3 px-1 sm:px-2 flex flex-col items-center justify-start"
+              >
+                <div
+                  aria-hidden={!showFinishedHero}
+                  className={`w-full flex flex-col items-center gap-2.5 sm:gap-3 transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    showFinishedHero
+                      ? 'opacity-100 translate-y-0 pointer-events-auto'
+                      : 'opacity-0 translate-y-8 pointer-events-none'
                   }`}
                 >
-                  {manualHoldReady
-                    ? 'Thả tay để bắt đầu (nhấn để dừng)'
-                    : !isRegularMode && connectionStatus === 'connected'
-                      ? 'Xoay cube để bắt đầu · hoặc nhấn giữ để bấm tay'
-                      : 'Thả tay để bắt đầu'}
-                </p>
-              )}
-            </div>
-          )}
+                  {postSolveCfop && latestSolve && (
+                    <div data-no-timer-hold="true" className="w-full flex justify-center">
+                      <CfopPhaseBar
+                        cfop={postSolveCfop}
+                        tooltipPlacement="top"
+                        isSingleSolve
+                        onOpenDetail={() => void openSolveDetail(latestSolve.id)}
+                        className="max-w-[560px] px-1 sm:px-2"
+                      />
+                    </div>
+                  )}
 
-          {/* Quick 1-Tap Post-Solve Penalty Bar (+2 | DNF | Xóa — hidden during "You can start!" zen focus) */}
-          {timerPhase === 'finished' && latestSolve && !isScrambleReadyNoInspect && !isActivelyScrambling && (
-            <div className="flex items-center justify-center gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  void toggleSolvePenalty(
-                    latestSolve.id,
-                    latestSolve.penalty === '+2' ? 'none' : '+2',
-                  )
-                }
-                className={`min-h-11 sm:min-h-9 px-4 rounded-full border font-mono-tabular text-xs font-semibold cursor-pointer transition-colors ${
-                  latestSolve.penalty === '+2'
-                    ? 'border-[#E67E22]/50 bg-[#B8500B] text-white'
-                    : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]'
-                }`}
-              >
-                +2
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  void toggleSolvePenalty(
-                    latestSolve.id,
-                    latestSolve.penalty === 'dnf' ? 'none' : 'dnf',
-                  )
-                }
-                className={`min-h-11 sm:min-h-9 px-4 rounded-full border font-mono-tabular text-xs font-semibold cursor-pointer transition-colors ${
-                  latestSolve.penalty === 'dnf'
-                    ? 'border-[var(--color-destructive)] bg-[var(--color-destructive)] text-white'
-                    : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]'
-                }`}
-              >
-                DNF
-              </button>
-              <button
-                type="button"
-                onClick={() => void removeSolve(latestSolve.id)}
-                aria-label="Xóa lượt vừa giải"
-                className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9 inline-flex items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-destructive)] hover:bg-[var(--color-destructive)]/15 cursor-pointer transition-colors"
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
+                  {latestSolve && (
+                    <div className="shrink-0 flex items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        tabIndex={showFinishedHero ? 0 : -1}
+                        onClick={() =>
+                          void toggleSolvePenalty(
+                            latestSolve.id,
+                            latestSolve.penalty === '+2' ? 'none' : '+2',
+                          )
+                        }
+                        className={`h-8 sm:h-9 px-3.5 sm:px-4 rounded-full border font-mono-tabular text-xs font-semibold cursor-pointer transition-colors ${
+                          latestSolve.penalty === '+2'
+                            ? 'border-[#E67E22]/50 bg-[#B8500B] text-white'
+                            : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]'
+                        }`}
+                      >
+                        +2
+                      </button>
+                      <button
+                        type="button"
+                        tabIndex={showFinishedHero ? 0 : -1}
+                        onClick={() =>
+                          void toggleSolvePenalty(
+                            latestSolve.id,
+                            latestSolve.penalty === 'dnf' ? 'none' : 'dnf',
+                          )
+                        }
+                        className={`h-8 sm:h-9 px-3.5 sm:px-4 rounded-full border font-mono-tabular text-xs font-semibold cursor-pointer transition-colors ${
+                          latestSolve.penalty === 'dnf'
+                            ? 'border-[var(--color-destructive)] bg-[var(--color-destructive)] text-white'
+                            : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]'
+                        }`}
+                      >
+                        DNF
+                      </button>
+                      <button
+                        type="button"
+                        tabIndex={showFinishedHero ? 0 : -1}
+                        onClick={() => void removeSolve(latestSolve.id)}
+                        aria-label="Xóa lượt vừa giải"
+                        className="h-8 w-8 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-destructive)] hover:bg-[var(--color-destructive)]/15 cursor-pointer transition-colors"
+                      >
+                        <Trash2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+              </div>
             </div>
           )}
 
@@ -1437,23 +1530,18 @@ export function PlaygroundPage() {
             />
           )}
 
-          {/* Hands-Free Gesture HUD (hides cleanly on "You can start!" like Acubemy Image 3) */}
-          {!isRegularMode && !isScrambleReadyNoInspect && (
-            <GestureHud context="playground-idle" isSolving={false} />
-          )}
-
-          {/* ALWAYS-VISIBLE 2-COLUMN MOBILE FOOTER TABLE */}
-          <div className="lg:hidden w-full mt-auto pt-2">
+          {/* ALWAYS-VISIBLE 2-COLUMN MOBILE FOOTER TABLE + SLIDE-UP LATEST SOLVE ANALYSIS ARROW */}
+          <div className="lg:hidden w-full shrink-0 pt-1">
             <div className="grid grid-cols-[1fr_1.15fr] gap-3 px-1 font-mono-tabular text-xs">
               {/* Left: Latest 5 Solves (TPS | TIME) */}
               <div>
-                <div className="grid grid-cols-[44px_1fr] pb-1 text-[11px] uppercase tracking-wider text-[var(--color-disabled)]">
+                <div className="grid grid-cols-[44px_1fr] pb-0.5 text-[10.5px] uppercase tracking-wider text-[var(--color-disabled)]">
                   <span>TPS</span>
                   <span>TIME</span>
                 </div>
-                <div className="space-y-0.5">
+                <div>
                   {solves.length === 0 ? (
-                    <p className="py-2 text-[11px] text-[var(--color-muted-foreground)]">—</p>
+                    <p className="py-1.5 text-[11px] text-[var(--color-muted-foreground)]">—</p>
                   ) : (
                     solves.slice(0, 5).map((s) => {
                       const eff = getEffectiveTimeMs(s);
@@ -1463,7 +1551,7 @@ export function PlaygroundPage() {
                           key={s.id}
                           type="button"
                           onClick={() => void openSolveDetail(s.id)}
-                          className="w-full min-h-7 grid grid-cols-[44px_1fr] items-center text-left hover:bg-[var(--color-surface)] rounded px-0.5 cursor-pointer"
+                          className="w-full h-6 grid grid-cols-[44px_1fr] items-center text-left hover:bg-[var(--color-surface)] rounded px-0.5 cursor-pointer"
                         >
                           <span className="text-[var(--color-muted-foreground)]">
                             {s.tps !== null ? s.tps.toFixed(2) : '-'}
@@ -1481,7 +1569,7 @@ export function PlaygroundPage() {
                             ) : (
                               <span className="inline-flex items-center gap-1 min-w-0">
                                 <span className={isPb ? 'text-[var(--color-accent)] font-semibold' : ''}>
-                                  {formatTimeMs(eff)}
+                                  {formatTimeMs(s.timeMs)}
                                 </span>
                                 {s.penalty === '+2' && <Plus2Badge size="xs" />}
                               </span>
@@ -1496,12 +1584,12 @@ export function PlaygroundPage() {
 
               {/* Right: NOW | BEST (single, ao5, ao12, ao50, ao100) */}
               <div>
-                <div className="grid grid-cols-[48px_1fr_1fr] pb-1 text-[11px] uppercase tracking-wider text-[var(--color-disabled)] text-right">
+                <div className="grid grid-cols-[44px_1fr_1fr] pb-0.5 text-[10.5px] uppercase tracking-wider text-[var(--color-disabled)] text-right">
                   <span />
                   <span>NOW</span>
                   <span>BEST</span>
                 </div>
-                <div className="space-y-0.5">
+                <div>
                   {mobileFooterStats.map((row) => {
                     const isPb =
                       row.now !== null &&
@@ -1516,10 +1604,18 @@ export function PlaygroundPage() {
                       row.key === 'single' &&
                       row.bestStartIdx !== null &&
                       solves[row.bestStartIdx]?.penalty === '+2';
+                    const nowDisplayMs =
+                      nowHasPlus2 && row.nowStartIdx !== null
+                        ? solves[row.nowStartIdx]!.timeMs
+                        : row.now;
+                    const bestDisplayMs =
+                      bestHasPlus2 && row.bestStartIdx !== null
+                        ? solves[row.bestStartIdx]!.timeMs
+                        : row.best;
                     return (
                   <div
                     key={row.label}
-                    className={`grid grid-cols-[44px_1fr_1fr] items-center min-h-7 text-right ${
+                    className={`grid grid-cols-[44px_1fr_1fr] items-center h-6 text-right ${
                       isPb ? 'text-[var(--color-accent)] font-semibold' : ''
                     }`}
                   >
@@ -1530,9 +1626,9 @@ export function PlaygroundPage() {
                       <button
                         type="button"
                         onClick={() => handleSelectStat(row.key, 'now')}
-                        className="h-7 flex items-center justify-end gap-1 hover:text-[var(--color-accent)] cursor-pointer"
+                        className="h-6 flex items-center justify-end gap-1 hover:text-[var(--color-accent)] cursor-pointer"
                       >
-                        <span>{formatTimeMs(row.now)}</span>
+                        <span>{formatTimeMs(nowDisplayMs)}</span>
                         {nowHasPlus2 && <Plus2Badge size="xs" />}
                       </button>
                     ) : (
@@ -1542,11 +1638,11 @@ export function PlaygroundPage() {
                       <button
                         type="button"
                         onClick={() => handleSelectStat(row.key, 'best')}
-                        className={`h-7 flex items-center justify-end gap-1 hover:text-[var(--color-accent)] cursor-pointer ${
+                        className={`h-6 flex items-center justify-end gap-1 hover:text-[var(--color-accent)] cursor-pointer ${
                           isPb ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted-foreground)]'
                         }`}
                       >
-                        <span>{formatTimeMs(row.best)}</span>
+                        <span>{formatTimeMs(bestDisplayMs)}</span>
                         {bestHasPlus2 && <Plus2Badge size="xs" />}
                       </button>
                     ) : (
@@ -1561,53 +1657,19 @@ export function PlaygroundPage() {
               </div>
             </div>
 
-            {/* Expand Chevron for full mobile History / Stats drawer */}
-            <div className="flex justify-center mt-1">
-              <button
-                type="button"
-                onClick={() => setMobileExpanded((v) => !v)}
-                aria-expanded={mobileExpanded}
-                aria-label={mobileExpanded ? 'Thu gọn thống kê' : 'Mở rộng lịch sử & thống kê'}
-                className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-full text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] cursor-pointer"
-              >
-                {mobileExpanded ? (
-                  <ChevronDown className="h-5 w-5" />
-                ) : (
+            {/* Up-Arrow Trigger: slides up latest solve CFOP analysis sheet from bottom */}
+            {latestSolve && (
+              <div className="flex justify-center pt-0.5">
+                <button
+                  type="button"
+                  data-testid="mobile-latest-analysis-btn"
+                  onClick={() => void openSolveDetail(latestSolve.id)}
+                  aria-label="Mở phân tích lượt giải mới nhất"
+                  title="Phân tích lượt giải mới nhất"
+                  className="h-8 w-16 inline-flex items-center justify-center rounded-full text-[var(--color-muted-foreground)] hover:text-[var(--color-accent)] hover:bg-[var(--color-surface)] transition-colors cursor-pointer"
+                >
                   <ChevronUp className="h-5 w-5" />
-                )}
-              </button>
-            </div>
-
-            {mobileExpanded && (
-              <div className="mt-2 space-y-3">
-                <StatsPanel solves={solves} onSelectStat={handleSelectStat} />
-                {solves.length > 5 && (
-                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] divide-y divide-[var(--color-border)]/50 max-h-56 overflow-y-auto">
-                    {solves.slice(0, 30).map((s, idx) => (
-                      <button
-                        key={s.id}
-                        type="button"
-                        onClick={() => void openSolveDetail(s.id)}
-                        className="w-full min-h-11 px-3 flex items-center justify-between font-mono-tabular text-xs cursor-pointer hover:bg-[var(--color-surface-elevated)]"
-                      >
-                        <span className="text-[var(--color-muted-foreground)]">
-                          #{solves.length - idx}
-                        </span>
-                        <span className="font-semibold inline-flex items-center gap-1.5">
-                          <span>
-                            {s.penalty === 'dnf'
-                              ? `DNF (${formatTimeMs(s.timeMs)})`
-                              : formatTimeMs(getEffectiveTimeMs(s))}
-                          </span>
-                          {s.penalty === '+2' && <Plus2Badge size="xs" />}
-                        </span>
-                        <span className="text-[var(--color-muted-foreground)]">
-                          {s.tps !== null ? `${s.tps.toFixed(2)} TPS` : '-'}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
+                </button>
               </div>
             )}
           </div>

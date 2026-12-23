@@ -287,6 +287,51 @@ export function snapshotActiveSolveGyroFrames(
   return copy;
 }
 
+// Track overturn moves arriving during the async IndexedDB save inside `stopTimerNow`
+// so 1, 2, or 3+ rapid post-solve overturns are ALWAYS penalized with +2 reliably!
+let stoppingSolveStartedAtMs: number | null = null;
+let overturnDuringStop = false;
+
+export function markStoppingSolveStarted(nowMs: number): void {
+  stoppingSolveStartedAtMs = nowMs;
+  overturnDuringStop = false;
+}
+
+export function isStoppingSolveActive(): boolean {
+  return stoppingSolveStartedAtMs !== null;
+}
+
+export function hasOverturnDuringStop(): boolean {
+  return overturnDuringStop;
+}
+
+export function recordOverturnDuringStop(nowMs: number): boolean {
+  if (stoppingSolveStartedAtMs === null) return false;
+  if (nowMs - stoppingSolveStartedAtMs <= 500) {
+    overturnDuringStop = true;
+    return true;
+  }
+  return false;
+}
+
+export function consumeStoppingSolveOverturn(): boolean {
+  const hit = overturnDuringStop;
+  stoppingSolveStartedAtMs = null;
+  overturnDuringStop = false;
+  return hit;
+}
+
+// Active Training result card allows quick 4x gestures: F4 (Lặp) & R4 (Tiếp)
+let trainingResult4xActive = false;
+
+export function setTrainingResult4xActive(active: boolean): void {
+  trainingResult4xActive = active;
+}
+
+export function isTrainingResult4xActive(): boolean {
+  return trainingResult4xActive;
+}
+
 export function resolvePreciseMoveTimestampMs(
   hostMs: number,
   cubeTimestampMs: number | null,

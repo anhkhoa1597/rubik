@@ -5,7 +5,7 @@ import {
   type CubieCoord,
   type LayerTurnSpec,
 } from './cubeAnimation';
-import { getLiveGyro, subscribeLiveGyro } from './liveGyroBus';
+import { findLiveMovePath, getLiveGyro, subscribeLiveGyro } from './liveGyroBus';
 import { applyMove, type FaceChar } from './state';
 
 export type Quaternion = readonly [number, number, number, number];
@@ -540,19 +540,68 @@ export const Cube3D = memo(function Cube3D({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
 
-  // Track latest single-move transition synchronously for zero-flicker turn detection & accessible state
-  const [prevFacelets, setPrevFacelets] = useState(facelets);
-  const [activeTurn, setActiveTurn] = useState<{ id: number; spec: LayerTurnSpec } | null>(null);
+  // Track move transitions synchronously with a STRICTLY MONOTONIC turnId so paused turns
+  // never collide with `lastQueuedTurnId`, and multi-move React batches recover every turn!
+  const [turnState, setTurnState] = useState<{
+    prevFacelets: string;
+    turnId: number;
+    activeTurn: { id: number; spec: LayerTurnSpec } | null;
+    pendingBatch: readonly { id: number; spec: LayerTurnSpec; postFacelets: string }[];
+  }>({
+    prevFacelets: facelets,
+    turnId: 0,
+    activeTurn: null,
+    pendingBatch: [],
+  });
 
-  if (facelets !== prevFacelets) {
+  if (facelets !== turnState.prevFacelets) {
     const matchedMove =
-      lastMove && applyMoveSafe(prevFacelets, lastMove) === facelets
+      lastMove && applyMoveSafe(turnState.prevFacelets, lastMove) === facelets
         ? lastMove
-        : inferSingleMove(prevFacelets, facelets);
-    const spec = matchedMove ? getLayerTurnSpec(matchedMove) : null;
-    setPrevFacelets(facelets);
-    setActiveTurn((prev) => (spec ? { id: (prev?.id ?? 0) + 1, spec } : null));
+        : inferSingleMove(turnState.prevFacelets, facelets);
+
+    if (matchedMove) {
+      const spec = getLayerTurnSpec(matchedMove);
+      if (spec) {
+        const nextId = turnState.turnId + 1;
+        setTurnState({
+          prevFacelets: facelets,
+          turnId: nextId,
+          activeTurn: { id: nextId, spec },
+          pendingBatch: [{ id: nextId, spec, postFacelets: facelets }],
+        });
+      } else {
+        setTurnState({
+          prevFacelets: facelets,
+          turnId: turnState.turnId,
+          activeTurn: null,
+          pendingBatch: [],
+        });
+      }
+    } else {
+      const livePath = findLiveMovePath(turnState.prevFacelets, facelets);
+      const batch: { id: number; spec: LayerTurnSpec; postFacelets: string }[] = [];
+      let nextId = turnState.turnId;
+      if (livePath) {
+        for (const step of livePath) {
+          const spec = getLayerTurnSpec(step.move);
+          if (spec) {
+            nextId += 1;
+            batch.push({ id: nextId, spec, postFacelets: step.postFacelets });
+          }
+        }
+      }
+      const lastItem = batch[batch.length - 1];
+      setTurnState({
+        prevFacelets: facelets,
+        turnId: nextId,
+        activeTurn: lastItem ? { id: lastItem.id, spec: lastItem.spec } : null,
+        pendingBatch: batch,
+      });
+    }
   }
+
+  const activeTurn = turnState.activeTurn;
 
   const initialQuat = quaternion
     ? normalizeQuat(quaternion)
@@ -681,7 +730,9 @@ export const Cube3D = memo(function Cube3D({
             const finishedId = head.id;
             st.queue.shift();
             if (st.queue.length === 0) {
-              setActiveTurn((curr) => (curr?.id === finishedId ? null : curr));
+              setTurnState((curr) =>
+                curr.activeTurn?.id === finishedId ? { ...curr, activeTurn: null } : curr,
+              );
               break;
             }
             // Carry leftover frame time seamlessly into the next turn (0 stutter in fast TPS bursts!)
@@ -827,23 +878,31 @@ export const Cube3D = memo(function Cube3D({
       st.targetQuat = IDENTITY_QUAT;
     }
 
-    if (activeTurn && activeTurn.id !== st.lastQueuedTurnId) {
-      st.lastQueuedTurnId = activeTurn.id;
-      if (!st.reducedMotion) {
-        st.queue.push({
-          id: activeTurn.id,
-          spec: activeTurn.spec,
-          postFacelets: facelets,
-          elapsedMs: 0,
-        });
-        if (st.queue.length > 5) {
-          st.queue.splice(0, st.queue.length - 5);
+    let enqueuedAny = false;
+    if (turnState.pendingBatch.length > 0) {
+      for (const item of turnState.pendingBatch) {
+        if (item.id > st.lastQueuedTurnId) {
+          st.lastQueuedTurnId = item.id;
+          enqueuedAny = true;
+          if (!st.reducedMotion) {
+            st.queue.push({
+              id: item.id,
+              spec: item.spec,
+              postFacelets: item.postFacelets,
+              elapsedMs: 0,
+            });
+          }
         }
       }
-    } else if (!activeTurn && st.queue.length > 0 && st.lastQueuedTurnId > 0) {
-      // Clear queue only on non-turn jumps (scramble reset / sync)
-      const head = st.queue[st.queue.length - 1];
-      if (head && head.postFacelets !== facelets) {
+      if (st.queue.length > 8) {
+        st.queue.splice(0, st.queue.length - 8);
+      }
+    }
+
+    if (!enqueuedAny && !activeTurn && st.queue.length > 0 && st.lastQueuedTurnId > 0) {
+      // Clear queue only on genuine non-turn jumps (scramble reset / sync)
+      const tail = st.queue[st.queue.length - 1];
+      if (tail && tail.postFacelets !== facelets) {
         st.queue.length = 0;
       }
     }
@@ -868,6 +927,7 @@ export const Cube3D = memo(function Cube3D({
     straightFront,
     maskedIndices,
     activeTurn,
+    turnState.pendingBatch,
     wakeLoop,
     renderFrame,
   ]);
@@ -898,7 +958,7 @@ export const Cube3D = memo(function Cube3D({
       data-has-quaternion={quaternion ? 'true' : 'false'}
       data-quat={quaternion ? quaternion.map((v) => v.toFixed(2)).join(',') : ''}
       data-turning-move={activeTurn?.spec.move ?? ''}
-      className={`relative flex items-center justify-center select-none ${dimmed ? 'opacity-20' : 'opacity-100'} ${hoverFloat && !dimmed ? 'animate-cube-float' : ''} transition-opacity duration-200 ${className}`}
+      className={`relative flex items-center justify-center select-none ${dimmed ? 'opacity-20' : ''} ${hoverFloat && !dimmed ? 'animate-cube-float' : ''} transition-opacity duration-200 ${className}`}
       style={{ width: `${size}px`, height: `${size}px` }}
       aria-label="Mô hình khối Rubik 3x3x3 3D"
       role="img"
@@ -924,7 +984,9 @@ export const Cube3D = memo(function Cube3D({
             data-testid="cube-turning-pivot"
             onAnimationEnd={() => {
               const finishedId = activeTurn.id;
-              setActiveTurn((curr) => (curr?.id === finishedId ? null : curr));
+              setTurnState((curr) =>
+                curr.activeTurn?.id === finishedId ? { ...curr, activeTurn: null } : curr,
+              );
             }}
             style={{ '--turn-deg': `${activeTurn.spec.fromDeg}deg` } as CSSProperties}
           >

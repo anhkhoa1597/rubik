@@ -122,7 +122,7 @@ export const SolveSidebarList = memo(function SolveSidebarList({
                               : 'text-[var(--color-foreground)]'
                           }
                         >
-                          {formatTimeMs(eff)}
+                          {formatTimeMs(s.timeMs)}
                         </span>
                         {s.penalty === '+2' && <Plus2Badge size="xs" />}
                       </span>

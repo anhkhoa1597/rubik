@@ -1,5 +1,6 @@
 export {
   ALL_6_GESTURES,
+  SIDE_4_GESTURES,
   type ContextGestureMap,
   type EditableGestureContext,
   type GestureAction,
@@ -7,6 +8,7 @@ export {
   type GestureContext,
   type GestureId,
   type GestureId4,
+  type GestureId8,
   type GestureMoveInput,
   type GestureTrigger,
   type PartialGestureConfig,

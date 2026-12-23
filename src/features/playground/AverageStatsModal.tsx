@@ -278,7 +278,7 @@ export function AverageStatsModal({
                 const rawTime =
                   item.solve.penalty === 'dnf'
                     ? 'DNF'
-                    : formatTimeMs(item.effectiveMs);
+                    : formatTimeMs(item.solve.timeMs);
                 const displayTime = item.trimRole !== 'counted' ? `(${rawTime})` : rawTime;
                 const timeCls =
                   item.trimRole === 'best'

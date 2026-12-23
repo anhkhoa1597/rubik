@@ -77,6 +77,14 @@ export function StatsPanel({ solves, onSelectStat }: StatsPanelProps) {
               row.key === 'single' &&
               row.bestStartIdx !== null &&
               solves[row.bestStartIdx]?.penalty === '+2';
+            const nowDisplayMs =
+              nowHasPlus2 && row.nowStartIdx !== null
+                ? solves[row.nowStartIdx]!.timeMs
+                : row.now;
+            const bestDisplayMs =
+              bestHasPlus2 && row.bestStartIdx !== null
+                ? solves[row.bestStartIdx]!.timeMs
+                : row.best;
             return (
             <div
               key={row.key}
@@ -101,12 +109,12 @@ export function StatsPanel({ solves, onSelectStat }: StatsPanelProps) {
                     row.isPbNow ? 'text-[var(--color-accent)] font-medium' : 'text-[var(--color-foreground)]'
                   }`}
                 >
-                  <span>{formatTimeMs(row.now)}</span>
+                  <span>{formatTimeMs(nowDisplayMs)}</span>
                   {nowHasPlus2 && <Plus2Badge size="xs" />}
                 </button>
               ) : (
                 <span className={`inline-flex items-center justify-end gap-1 ${row.isPbNow ? 'text-[var(--color-accent)] font-medium' : row.now !== null ? 'text-[var(--color-foreground)]' : 'text-[var(--color-disabled)]'}`}>
-                  <span>{formatTimeMs(row.now)}</span>
+                  <span>{formatTimeMs(nowDisplayMs)}</span>
                   {nowHasPlus2 && <Plus2Badge size="xs" />}
                 </span>
               )}
@@ -119,12 +127,12 @@ export function StatsPanel({ solves, onSelectStat }: StatsPanelProps) {
                     row.isPbNow ? 'text-[var(--color-accent)] font-medium' : 'text-[var(--color-disabled)]'
                   }`}
                 >
-                  <span>{formatTimeMs(row.best)}</span>
+                  <span>{formatTimeMs(bestDisplayMs)}</span>
                   {bestHasPlus2 && <Plus2Badge size="xs" />}
                 </button>
               ) : (
                 <span className={`inline-flex items-center justify-end gap-1 ${row.isPbNow ? 'text-[var(--color-accent)] font-medium' : 'text-[var(--color-disabled)]'}`}>
-                  <span>{formatTimeMs(row.best)}</span>
+                  <span>{formatTimeMs(bestDisplayMs)}</span>
                   {bestHasPlus2 && <Plus2Badge size="xs" />}
                 </span>
               )}

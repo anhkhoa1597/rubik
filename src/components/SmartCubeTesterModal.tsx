@@ -235,10 +235,6 @@ export function SmartCubeTesterModal() {
     const unsub = registerMoveListener((ev) => {
       const prev = prevMoveRef.current;
       const deltaMs = prev ? Math.max(0, Math.round(ev.hostTimestampMs - prev.ts)) : null;
-      // Check opposite-face Slice pairs (M/M'/E/E'/S/S') FIRST before single-face + gyro wide moves,
-      // because physical M/E/S also rotates the core gyro and would otherwise be misclassified as r/u/f!
-      const compound =
-        prev && deltaMs !== null ? detectWideOrSlicePair(prev.move, ev.move, deltaMs, 340) : null;
 
       const now = Date.now();
       const history = gyroHistoryRef.current;
@@ -246,6 +242,26 @@ export function SmartCubeTesterModal() {
         [...history].reverse().find((s) => now - s.ts >= 80 && now - s.ts <= 450) ??
         history[0] ??
         null;
+
+      // Check opposite-face Slice pairs (M/M'/E/E'/S/S') FIRST before single-face + gyro wide moves,
+      // requiring either core gyro rotation (>= 36°) or simultaneous hardware tick (<= 45ms) so
+      // two independent side turns (e.g. L + R' 80ms apart in Cross) are never misread as M'!
+      const rawPair =
+        prev && deltaMs !== null ? detectWideOrSlicePair(prev.move, ev.move, deltaMs, 180) : null;
+      let compound = rawPair;
+      if (rawPair && deltaMs !== null) {
+        if (beforeSample && latestQuatRef.current) {
+          const b = beforeSample.q;
+          const a = latestQuatRef.current;
+          const dot = Math.abs(b[0] * a[0] + b[1] * a[1] + b[2] * a[2] + b[3] * a[3]);
+          const coreDeg = (2 * Math.acos(Math.min(1, dot)) * 180) / Math.PI;
+          if (coreDeg < 36) {
+            compound = null;
+          }
+        } else if (deltaMs > 45) {
+          compound = null;
+        }
+      }
 
       setLastMove(ev.move);
       setMoveCounts((c) => ({ ...c, [ev.move]: (c[ev.move] ?? 0) + 1 }));

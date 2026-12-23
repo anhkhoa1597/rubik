@@ -2,7 +2,7 @@ import { getAlgStartSetup, type DirectionId, type SlotDirection } from '../cube-
 import { type CaseLookupIndex, type CfopSubset } from '../alg-catalog';
 import { type SolveDetailRecord } from '../storage-backup';
 
-export type SuggestionReason = 'forgot_or_wrong' | 'too_slow' | 'learn_optimal';
+export type SuggestionReason = 'forgot_or_wrong' | 'slow_recognition' | 'too_slow' | 'learn_optimal';
 
 export interface PostSolveSuggestion {
   id: string;
@@ -140,11 +140,12 @@ export function extractPostSolveSuggestions(
     const isF2l = isF2lSubset(resolved.subset);
     const stmOver = phase.stm - primary.stm;
     const isVeryInefficient = stmOver >= 4 || phase.qualityTag === 'blunder';
-    const isVerySlow =
+    const isSlowRecog = !isF2l && phase.recognitionMs >= 1100;
+    const isSlowExec =
       !isF2l &&
-      (phase.qualityTag === 'fumble' ||
-        phase.recognitionMs >= 1100 ||
-        phase.durationMs >= 4500);
+      (phase.executionMs >= 3400 ||
+        phase.durationMs >= 4500 ||
+        (phase.qualityTag === 'fumble' && !isSlowRecog));
 
     if (isVeryInefficient && options.showLearnSuggestions) {
       seenDirectional.add(phase.directionalId);
@@ -170,39 +171,69 @@ export function extractPostSolveSuggestions(
         descriptionAccent: 'xem & học nhanh không?',
         launchMode: 'learn',
       });
-    } else if (isVerySlow && options.showRefreshSuggestions) {
+    } else if ((isSlowRecog || isSlowExec) && options.showRefreshSuggestions) {
       seenDirectional.add(phase.directionalId);
       const sec = (phase.durationMs / 1000).toFixed(2);
       const recogSec = (phase.recognitionMs / 1000).toFixed(2);
-      out.push({
-        id: `sug-${detail.solveId}-${phase.directionalId}`,
-        reason: 'too_slow',
-        directionalId: phase.directionalId,
-        caseId: resolved.caseId,
-        caseName: resolved.name,
-        subset: resolved.subset,
-        mode: resolved.mode,
-        direction: resolved.direction,
-        setup: getAlgStartSetup(primary.moves, resolved.previewSetup),
-        previewCamera: resolved.previewCamera,
-        recommendedAlg: primary.moves,
-        recommendedStm: primary.stm,
-        actualStm: phase.stm,
-        actualTimeMs: phase.durationMs,
-        stmDelta: Math.max(0, stmOver),
-        timeDeltaMs: 0,
-        title: 'Khựng nhận diện / xoay hơi lâu',
-        descriptionLead: `Giai đoạn ${phase.phase} mất ${sec}s (nhận diện ${recogSec}s). Cần `,
-        descriptionAccent: 'ôn nhanh lại không?',
-        launchMode: 'drill',
-      });
+      const execSec = (phase.executionMs / 1000).toFixed(2);
+      const prioritizeRecog =
+        isSlowRecog && (!isSlowExec || phase.recognitionMs / 1100 >= phase.executionMs / 3400);
+
+      if (prioritizeRecog) {
+        out.push({
+          id: `sug-${detail.solveId}-${phase.directionalId}`,
+          reason: 'slow_recognition',
+          directionalId: phase.directionalId,
+          caseId: resolved.caseId,
+          caseName: resolved.name,
+          subset: resolved.subset,
+          mode: resolved.mode,
+          direction: resolved.direction,
+          setup: getAlgStartSetup(primary.moves, resolved.previewSetup),
+          previewCamera: resolved.previewCamera,
+          recommendedAlg: primary.moves,
+          recommendedStm: primary.stm,
+          actualStm: phase.stm,
+          actualTimeMs: phase.durationMs,
+          stmDelta: Math.max(0, stmOver),
+          timeDeltaMs: 0,
+          title: 'Khựng nhận diện thế này',
+          descriptionLead: `Nhận diện ${phase.phase} mất ${recogSec}s (tổng ${sec}s). Cần `,
+          descriptionAccent: 'luyện nhìn thế nhanh?',
+          launchMode: 'drill',
+        });
+      } else {
+        out.push({
+          id: `sug-${detail.solveId}-${phase.directionalId}`,
+          reason: 'too_slow',
+          directionalId: phase.directionalId,
+          caseId: resolved.caseId,
+          caseName: resolved.name,
+          subset: resolved.subset,
+          mode: resolved.mode,
+          direction: resolved.direction,
+          setup: getAlgStartSetup(primary.moves, resolved.previewSetup),
+          previewCamera: resolved.previewCamera,
+          recommendedAlg: primary.moves,
+          recommendedStm: primary.stm,
+          actualStm: phase.stm,
+          actualTimeMs: phase.durationMs,
+          stmDelta: Math.max(0, stmOver),
+          timeDeltaMs: 0,
+          title: 'Thế này xoay hơi lâu',
+          descriptionLead: `Thực thi ${phase.phase} mất ${execSec}s (tổng ${sec}s). Muốn `,
+          descriptionAccent: 'drill tăng tốc không?',
+          launchMode: 'drill',
+        });
+      }
     }
   }
 
   const REASON_PRIORITY: Record<SuggestionReason, number> = {
     forgot_or_wrong: 0,
-    too_slow: 1,
-    learn_optimal: 2,
+    slow_recognition: 1,
+    too_slow: 2,
+    learn_optimal: 3,
   };
 
   out.sort((a, b) => {

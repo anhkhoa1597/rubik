@@ -78,7 +78,7 @@ export function SyncCubeModal() {
           onClick={confirmSyncCorrect}
           className="mt-5 w-full min-h-12 rounded-full border border-[var(--color-accent-edge)] bg-[var(--color-accent-soft)] hover:bg-[var(--color-accent-soft-hover)] text-sm font-medium text-[var(--color-accent)] transition-colors cursor-pointer"
         >
-          Khớp rồi [R4]
+          Khớp rồi [U4]
         </button>
 
         <div className="my-5 w-full border-t border-[var(--color-border)]" />
@@ -93,7 +93,7 @@ export function SyncCubeModal() {
           onClick={() => void markCubeSolvedAndCloseSync()}
           className="mt-3.5 w-full min-h-12 rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] hover:bg-[var(--color-muted)] text-sm font-medium text-[var(--color-foreground)] transition-colors cursor-pointer"
         >
-          Đánh dấu đã giải [D8]
+          Đánh dấu đã giải [D4]
         </button>
       </div>
     </div>

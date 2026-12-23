@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Clock, Sparkles, TriangleAlert } from 'lucide-react';
+import { CheckCircle2, Clock, Eye, Sparkles, TriangleAlert } from 'lucide-react';
 import { formatAlgString, type DirectionId } from '../../modules/cube-engine';
 import { type PostSolveSuggestion, type SuggestionReason } from '../../modules/cfop-analyzer';
 import { type SolveDetailRecord } from '../../modules/storage-backup';
@@ -25,8 +25,13 @@ const REASON_META: Record<
     icon: TriangleAlert,
     textCls: 'text-[var(--color-accent)]',
   },
+  slow_recognition: {
+    label: 'Khựng nhận diện',
+    icon: Eye,
+    textCls: 'text-[var(--color-warning)]',
+  },
   too_slow: {
-    label: 'Xoay chậm',
+    label: 'Xoay hơi lâu',
     icon: Clock,
     textCls: 'text-[var(--color-warning)]',
   },
@@ -91,7 +96,7 @@ export function HabitBanner({
     return (
       <div
         data-testid="habit-banner-overlay"
-        className="fixed bottom-[calc(4.65rem+env(safe-area-inset-bottom))] sm:bottom-6 inset-x-0 z-40 flex justify-center px-3 pointer-events-none"
+        className="fixed bottom-[calc(4.55rem+env(safe-area-inset-bottom))] sm:bottom-6 inset-x-0 z-40 flex justify-center px-3 pointer-events-none"
       >
         <div
           data-testid="habit-banner"
@@ -101,33 +106,33 @@ export function HabitBanner({
           onPointerLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
-          className="pointer-events-auto scramble-banner-enter w-full max-w-[590px] rounded-[22px] border border-white/[0.08] bg-[#1C1F22]/96 backdrop-blur-md px-4 pt-3.5 pb-3 sm:px-5 sm:pt-4 sm:pb-3.5 shadow-[0_16px_44px_rgba(0,0,0,0.72)]"
+          className="pointer-events-auto scramble-banner-enter w-full max-w-[560px] rounded-[20px] border border-white/[0.08] bg-[#1C1F22]/96 backdrop-blur-md px-3.5 pt-3 pb-2.5 sm:px-5 sm:pt-3.5 sm:pb-3 shadow-[0_16px_44px_rgba(0,0,0,0.72)]"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-            {/* Top row on Mobile / Left+Center on Desktop: Case Diagram + Diagnostic Text */}
-            <div className="flex items-center gap-3.5 flex-1 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
+            {/* Case Diagram + Diagnostic Text */}
+            <div className="flex items-center gap-3 flex-1 min-w-0">
               {/* Visual Case Diagram + Short Label (clickable to open case in Algorithms!) */}
               <button
                 type="button"
                 onClick={() => onOpenCase?.(top.caseId, top.direction)}
                 title={`Mở trang công thức ${top.caseName}`}
-                className="group shrink-0 flex flex-col items-center gap-1 min-w-[60px] rounded-xl p-1 -m-1 hover:bg-white/[0.05] cursor-pointer transition-colors"
+                className="group shrink-0 flex flex-col items-center gap-1 min-w-[54px] rounded-xl p-1 -m-1 hover:bg-white/[0.05] cursor-pointer transition-colors"
               >
                 <CaseSvgPreview
                   setup={top.setup}
-                  size={56}
+                  size={50}
                   subset={top.subset}
                   direction={top.direction}
                   cameraSlot={top.previewCamera}
                 />
-                <span className="font-mono-tabular text-[11px] font-medium text-[var(--color-muted-foreground)] group-hover:text-[var(--color-accent)] whitespace-nowrap leading-none transition-colors">
+                <span className="font-mono-tabular text-[10.5px] font-medium text-[var(--color-muted-foreground)] group-hover:text-[var(--color-accent)] whitespace-nowrap leading-none transition-colors">
                   {top.caseName} <span className="text-[var(--color-disabled)]">·</span> {dirLabel}
                 </span>
               </button>
 
               {/* Diagnostic Copy + Compact Alg Hint */}
               <div className="flex-1 min-w-0 text-left">
-                <div className="flex items-center gap-2 mb-0.5">
+                <div className="flex items-center gap-1.5 mb-0.5">
                   <span
                     className={`inline-flex items-center gap-1 text-[11px] font-medium ${meta.textCls}`}
                   >
@@ -135,7 +140,7 @@ export function HabitBanner({
                     <span>{meta.label}</span>
                   </span>
                   {suggestions.length > 1 ? (
-                    <span className="font-mono-tabular text-[11px] text-[var(--color-disabled)]">
+                    <span className="font-mono-tabular text-[10.5px] text-[var(--color-disabled)]">
                       1/{suggestions.length}
                     </span>
                   ) : (
@@ -149,11 +154,11 @@ export function HabitBanner({
                   )}
                 </div>
 
-                <h3 className="text-[15px] font-semibold tracking-tight text-[var(--color-foreground)] leading-snug">
+                <h3 className="text-[14px] sm:text-[15px] font-semibold tracking-tight text-[var(--color-foreground)] leading-snug">
                   {top.title}
                 </h3>
 
-                <p className="mt-0.5 text-xs leading-relaxed text-[var(--color-muted-foreground)]">
+                <p className="mt-0.5 text-[11.5px] sm:text-xs leading-snug text-[var(--color-muted-foreground)]">
                   {top.descriptionLead}
                   <span className="font-medium text-[var(--color-accent)]">
                     {top.descriptionAccent}
@@ -161,43 +166,43 @@ export function HabitBanner({
                 </p>
 
                 {displayAlg && (
-                  <p className="mt-1 font-mono-tabular text-[11px] text-[var(--color-disabled)] truncate">
+                  <p className="mt-1 font-mono-tabular text-[10.5px] sm:text-[11px] text-[var(--color-disabled)] truncate">
                     {displayAlg}
                   </p>
                 )}
               </div>
             </div>
 
-            {/* 2-Row Stacked Action Pills (matching Acubemy: primary Practice [R4] top, Dismiss [L4] bottom) */}
-            <div className="shrink-0 flex flex-col gap-2 w-full sm:w-[148px]">
+            {/* Balanced 2-Column Action Row on Mobile (zero empty gap, compact ~160px pills); stacked right column on Desktop */}
+            <div className="shrink-0 grid grid-cols-2 sm:flex sm:flex-col gap-2 w-full sm:w-[144px]">
               <button
                 type="button"
                 data-testid="suggestion-accept-btn"
                 onClick={() => onAcceptSuggestion(top)}
-                className="w-full min-h-10 rounded-full bg-[var(--color-accent-soft)] hover:bg-[var(--color-accent-soft-hover)] active:scale-[0.98] border border-[var(--color-accent-edge)] px-3.5 text-[13px] font-medium text-[var(--color-accent)] transition-all cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap"
+                className="order-2 sm:order-1 w-full h-9 rounded-full bg-[var(--color-accent-soft)] hover:bg-[var(--color-accent-soft-hover)] active:scale-[0.98] border border-[var(--color-accent-edge)] px-3 text-xs sm:text-[13px] font-medium text-[var(--color-accent)] transition-all cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap"
               >
                 <span>Luyện ngay</span>
-                <span className="font-mono-tabular text-[11px] opacity-90">[R4]</span>
+                <span className="font-mono-tabular text-[10.5px] sm:text-[11px] opacity-90">[R4]</span>
               </button>
 
               <button
                 type="button"
                 data-testid="suggestion-dismiss-btn"
                 onClick={onDismissSuggestion}
-                className="w-full min-h-10 rounded-full bg-[var(--color-surface-elevated)] hover:bg-[var(--color-surface-3)] active:scale-[0.98] border border-[var(--color-border)] px-3.5 text-[13px] font-medium text-[var(--color-foreground-secondary)] transition-all cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap"
+                className="order-1 sm:order-2 w-full h-9 rounded-full bg-[var(--color-surface-elevated)] hover:bg-[var(--color-surface-3)] active:scale-[0.98] border border-[var(--color-border)] px-3 text-xs sm:text-[13px] font-medium text-[var(--color-foreground-secondary)] transition-all cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap"
               >
                 <span>Bỏ qua</span>
-                <span className="font-mono-tabular text-[11px] text-[var(--color-muted-foreground)]">
+                <span className="font-mono-tabular text-[10.5px] sm:text-[11px] text-[var(--color-muted-foreground)]">
                   [L4]
                 </span>
               </button>
             </div>
           </div>
 
-          {/* Sleek Bottom Draining Orange Progress Bar (matching Acubemy) */}
+          {/* Sleek Bottom Draining Orange Progress Bar */}
           <div
             aria-hidden="true"
-            className="mt-3 w-full h-[3px] rounded-full bg-white/[0.06] overflow-hidden"
+            className="mt-2.5 w-full h-[2.5px] rounded-full bg-white/[0.06] overflow-hidden"
           >
             <div
               data-testid="suggestion-progress-bar"

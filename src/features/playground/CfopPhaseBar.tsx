@@ -61,29 +61,57 @@ export function CfopPhaseBar({
     return cfop.f2lSlots.find((s) => s.id === hoveredPhase) ?? null;
   })();
 
+  // Build ordered visible stages (omits 0ms skipped phases like PLL/OLL skip so labels
+  // NEVER drift over neighboring bars and the pill's left/right rounded ends stay exact!)
+  type StageKey = 'Cross' | 'F2L' | 'OLL' | 'PLL';
+  const allStages: readonly {
+    key: StageKey;
+    label: string;
+    totalMs: number;
+    segment?: AggregatePhaseSegment;
+  }[] = [
+    { key: 'Cross', label: 'CROSS', totalMs: cfop.cross.totalMs, segment: cfop.cross },
+    { key: 'F2L', label: 'F2L', totalMs: cfop.f2lTotal.totalMs },
+    { key: 'OLL', label: 'OLL', totalMs: cfop.oll.totalMs, segment: cfop.oll },
+    { key: 'PLL', label: 'PLL', totalMs: cfop.pll.totalMs, segment: cfop.pll },
+  ];
+  const visibleStages = allStages.filter((s) => s.totalMs > 0);
+  const effectiveStages = visibleStages.length > 0 ? visibleStages : allStages;
+  const visibleTotalMs = Math.max(
+    1,
+    effectiveStages.reduce((sum, s) => sum + s.totalMs, 0),
+  );
+
   // Precompute horizontal center % of each segment so Desktop tooltip anchors right over the hovered phase
-  const crossW = (cfop.cross.totalMs / cfop.totalMs) * 100;
-  const f2lW = (cfop.f2lTotal.totalMs / cfop.totalMs) * 100;
-  const ollW = (cfop.oll.totalMs / cfop.totalMs) * 100;
-  const pllW = (cfop.pll.totalMs / cfop.totalMs) * 100;
-
-  const slotCenters: number[] = [];
-  let cursor = crossW;
-  for (const slot of cfop.f2lSlots) {
-    const sw = (slot.totalMs / Math.max(1, cfop.f2lTotal.totalMs)) * f2lW;
-    slotCenters.push(cursor + sw * 0.5);
-    cursor += sw;
-  }
-
   const centerByPhase: Record<AggregatePhaseSegment['id'], number> = {
-    Cross: crossW * 0.5,
-    'F2L-1': slotCenters[0] ?? crossW + f2lW * 0.125,
-    'F2L-2': slotCenters[1] ?? crossW + f2lW * 0.375,
-    'F2L-3': slotCenters[2] ?? crossW + f2lW * 0.625,
-    'F2L-4': slotCenters[3] ?? crossW + f2lW * 0.875,
-    OLL: crossW + f2lW + ollW * 0.5,
-    PLL: crossW + f2lW + ollW + pllW * 0.5,
+    Cross: 10,
+    'F2L-1': 30,
+    'F2L-2': 42,
+    'F2L-3': 54,
+    'F2L-4': 66,
+    OLL: 80,
+    PLL: 92,
   };
+  let cursorPct = 0;
+  for (const st of effectiveStages) {
+    const wPct = (st.totalMs / visibleTotalMs) * 100;
+    if (st.key === 'F2L') {
+      let slotCursor = cursorPct;
+      const visibleSlots = cfop.f2lSlots.filter((sl) => sl.totalMs > 0);
+      const slotSum = Math.max(
+        1,
+        visibleSlots.reduce((sum, sl) => sum + sl.totalMs, 0),
+      );
+      for (const slot of visibleSlots) {
+        const sw = (slot.totalMs / slotSum) * wPct;
+        centerByPhase[slot.id] = slotCursor + sw * 0.5;
+        slotCursor += sw;
+      }
+    } else {
+      centerByPhase[st.key] = cursorPct + wPct * 0.5;
+    }
+    cursorPct += wPct;
+  }
 
   const activatePhase = (id: AggregatePhaseSegment['id']) => {
     setHoveredPhase(id);
@@ -281,134 +309,103 @@ export function CfopPhaseBar({
         </div>
       )}
 
-      {/* Phase Timestamps Above Bar */}
-      <div className="flex w-full font-mono-tabular text-xs sm:text-sm text-[var(--color-foreground-secondary)] mb-1.5 gap-0.5">
-        <span
-          style={{ flex: `${Math.max(0.12, cfop.cross.totalMs / cfop.totalMs)} 0 40px` }}
-          className="text-center whitespace-nowrap"
-        >
-          {(cfop.cross.totalMs / 1000).toFixed(2)}
-        </span>
-        <span
-          style={{ flex: `${Math.max(0.12, cfop.f2lTotal.totalMs / cfop.totalMs)} 0 40px` }}
-          className="text-center whitespace-nowrap"
-        >
-          {(cfop.f2lTotal.totalMs / 1000).toFixed(2)}
-        </span>
-        <span
-          style={{ flex: `${Math.max(0.12, cfop.oll.totalMs / cfop.totalMs)} 0 40px` }}
-          className="text-center whitespace-nowrap"
-        >
-          {(cfop.oll.totalMs / 1000).toFixed(2)}
-        </span>
-        <span
-          style={{ flex: `${Math.max(0.12, cfop.pll.totalMs / cfop.totalMs)} 0 40px` }}
-          className="text-center whitespace-nowrap"
-        >
-          {(cfop.pll.totalMs / 1000).toFixed(2)}
-        </span>
-      </div>
+      {/* Unified Stage Columns: each visible stage owns its timestamp, colored bar segment, and label
+          in ONE flex column so timestamps & labels are 100% locked directly over their exact bar! */}
+      <div className="flex w-full gap-0.5">
+        {effectiveStages.map((stage, stageIdx) => {
+          const isFirst = stageIdx === 0;
+          const isLast = stageIdx === effectiveStages.length - 1;
+          const weight = Math.max(0.01, stage.totalMs / visibleTotalMs);
+          const roundCls = `${isFirst ? 'rounded-l-full' : ''} ${isLast ? 'rounded-r-full' : ''}`.trim();
 
-      {/* Interactive Dual-Tone Segmented Bar (Generous 34px touch target on each button while keeping sleek 10px visual pill!) */}
-      <div className="relative h-2.5 w-full rounded-full flex gap-0.5 bg-[var(--color-background)]">
-        <button
-          type="button"
-          aria-label={isSingleSolve ? 'Chi tiết Cross' : 'Chi tiết trung bình Cross'}
-          onMouseEnter={() => activatePhase('Cross')}
-          onFocus={() => activatePhase('Cross')}
-          onClick={(e) => handleSegmentClick('Cross', e.detail === 0 ? false : window.innerWidth < 640)}
-          style={{ width: `${crossW}%` }}
-          className={`py-3 -my-3 flex items-center cursor-pointer transition-opacity ${
-            hoveredPhase && hoveredPhase !== 'Cross' ? 'opacity-45' : 'opacity-100'
-          }`}
-        >
-          <span className="block h-2.5 w-full">
-            {renderDualFill(cfop.cross, 0, 'rounded-l-full')}
-          </span>
-        </button>
-
-        <div style={{ width: `${f2lW}%` }} className="h-full flex gap-0.5">
-          {cfop.f2lSlots.map((slot, i) => (
-            <button
-              key={slot.id}
-              type="button"
-              aria-label={
-                isSingleSolve
-                  ? `Chi tiết ${slot.label}`
-                  : `Chi tiết trung bình ${slot.label}`
-              }
-              onMouseEnter={() => activatePhase(slot.id)}
-              onFocus={() => activatePhase(slot.id)}
-              onClick={(e) => handleSegmentClick(slot.id, e.detail === 0 ? false : window.innerWidth < 640)}
-              style={{
-                width: `${(slot.totalMs / Math.max(1, cfop.f2lTotal.totalMs)) * 100}%`,
-              }}
-              className={`py-3 -my-3 flex items-center cursor-pointer transition-opacity ${
-                hoveredPhase && hoveredPhase !== slot.id ? 'opacity-45' : 'opacity-100'
-              }`}
+          return (
+            <div
+              key={stage.key}
+              style={{ flex: `${weight} 1 0%` }}
+              className="min-w-[40px] flex flex-col items-stretch"
             >
-              <span className="block h-2.5 w-full">{renderDualFill(slot, i)}</span>
-            </button>
-          ))}
-        </div>
+              {/* Timestamp directly centered above this stage's bar */}
+              <span className="font-mono-tabular text-xs sm:text-sm text-[var(--color-foreground-secondary)] text-center whitespace-nowrap mb-1.5 leading-none">
+                {(stage.totalMs / 1000).toFixed(2)}
+              </span>
 
-        <button
-          type="button"
-          aria-label={isSingleSolve ? 'Chi tiết OLL' : 'Chi tiết trung bình OLL'}
-          onMouseEnter={() => activatePhase('OLL')}
-          onFocus={() => activatePhase('OLL')}
-          onClick={(e) => handleSegmentClick('OLL', e.detail === 0 ? false : window.innerWidth < 640)}
-          style={{ width: `${ollW}%` }}
-          className={`py-3 -my-3 flex items-center cursor-pointer transition-opacity ${
-            hoveredPhase && hoveredPhase !== 'OLL' ? 'opacity-45' : 'opacity-100'
-          }`}
-        >
-          <span className="block h-2.5 w-full">{renderDualFill(cfop.oll, 0)}</span>
-        </button>
+              {/* Dual-Tone Bar Segment (generous 34px touch target over sleek 10px pill) */}
+              <div className="relative h-2.5 w-full flex gap-0.5">
+                {stage.key === 'F2L' ? (
+                  (() => {
+                    const visibleSlots = cfop.f2lSlots.filter((sl) => sl.totalMs > 0);
+                    const slotsToRender = visibleSlots.length > 0 ? visibleSlots : cfop.f2lSlots;
+                    const slotSum = Math.max(
+                      1,
+                      slotsToRender.reduce((sum, sl) => sum + sl.totalMs, 0),
+                    );
+                    return slotsToRender.map((slot, i) => {
+                      const slotRound = `${isFirst && i === 0 ? 'rounded-l-full' : ''} ${
+                        isLast && i === slotsToRender.length - 1 ? 'rounded-r-full' : ''
+                      }`.trim();
+                      return (
+                        <button
+                          key={slot.id}
+                          type="button"
+                          aria-label={
+                            isSingleSolve
+                              ? `Chi tiết ${slot.label}`
+                              : `Chi tiết trung bình ${slot.label}`
+                          }
+                          onMouseEnter={() => activatePhase(slot.id)}
+                          onFocus={() => activatePhase(slot.id)}
+                          onClick={(e) =>
+                            handleSegmentClick(
+                              slot.id,
+                              e.detail === 0 ? false : window.innerWidth < 640,
+                            )
+                          }
+                          style={{ width: `${(slot.totalMs / slotSum) * 100}%` }}
+                          className={`py-3 -my-3 flex items-center cursor-pointer transition-opacity ${
+                            hoveredPhase && hoveredPhase !== slot.id ? 'opacity-45' : 'opacity-100'
+                          }`}
+                        >
+                          <span className="block h-2.5 w-full">
+                            {renderDualFill(slot, i, slotRound)}
+                          </span>
+                        </button>
+                      );
+                    });
+                  })()
+                ) : (
+                  <button
+                    type="button"
+                    aria-label={
+                      isSingleSolve
+                        ? `Chi tiết ${stage.key}`
+                        : `Chi tiết trung bình ${stage.key}`
+                    }
+                    onMouseEnter={() => activatePhase(stage.key as AggregatePhaseSegment['id'])}
+                    onFocus={() => activatePhase(stage.key as AggregatePhaseSegment['id'])}
+                    onClick={(e) =>
+                      handleSegmentClick(
+                        stage.key as AggregatePhaseSegment['id'],
+                        e.detail === 0 ? false : window.innerWidth < 640,
+                      )
+                    }
+                    className={`w-full py-3 -my-3 flex items-center cursor-pointer transition-opacity ${
+                      hoveredPhase && hoveredPhase !== stage.key ? 'opacity-45' : 'opacity-100'
+                    }`}
+                  >
+                    <span className="block h-2.5 w-full">
+                      {stage.segment && renderDualFill(stage.segment, 0, roundCls)}
+                    </span>
+                  </button>
+                )}
+              </div>
 
-        <button
-          type="button"
-          aria-label={isSingleSolve ? 'Chi tiết PLL' : 'Chi tiết trung bình PLL'}
-          onMouseEnter={() => activatePhase('PLL')}
-          onFocus={() => activatePhase('PLL')}
-          onClick={(e) => handleSegmentClick('PLL', e.detail === 0 ? false : window.innerWidth < 640)}
-          style={{ width: `${pllW}%` }}
-          className={`py-3 -my-3 flex items-center cursor-pointer transition-opacity ${
-            hoveredPhase && hoveredPhase !== 'PLL' ? 'opacity-45' : 'opacity-100'
-          }`}
-        >
-          <span className="block h-2.5 w-full">
-            {renderDualFill(cfop.pll, 0, 'rounded-r-full')}
-          </span>
-        </button>
-      </div>
-
-      {/* Phase Labels Below Bar */}
-      <div className="flex w-full font-mono-tabular text-[11px] sm:text-xs uppercase tracking-wider text-[var(--color-disabled)] mt-1.5 gap-0.5">
-        <span
-          style={{ flex: `${Math.max(0.12, cfop.cross.totalMs / cfop.totalMs)} 0 40px` }}
-          className="text-center whitespace-nowrap"
-        >
-          CROSS
-        </span>
-        <span
-          style={{ flex: `${Math.max(0.12, cfop.f2lTotal.totalMs / cfop.totalMs)} 0 40px` }}
-          className="text-center whitespace-nowrap"
-        >
-          F2L
-        </span>
-        <span
-          style={{ flex: `${Math.max(0.12, cfop.oll.totalMs / cfop.totalMs)} 0 40px` }}
-          className="text-center whitespace-nowrap"
-        >
-          OLL
-        </span>
-        <span
-          style={{ flex: `${Math.max(0.12, cfop.pll.totalMs / cfop.totalMs)} 0 40px` }}
-          className="text-center whitespace-nowrap"
-        >
-          PLL
-        </span>
+              {/* Stage label directly centered below this stage's bar */}
+              <span className="font-mono-tabular text-[11px] sm:text-xs uppercase tracking-wider text-[var(--color-disabled)] text-center whitespace-nowrap mt-1.5 leading-none">
+                {stage.label}
+              </span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

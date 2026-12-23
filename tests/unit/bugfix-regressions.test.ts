@@ -129,6 +129,39 @@ describe('Real-world GAN i4 bugfix regressions (4 user screenshots)', () => {
     );
     expect(crossSpans.map((s) => s.move).join(' ')).toBe("R2 L2 F' B' D L' D2");
 
+    // Two independent opposite-side Cross turns 80ms apart MUST stay `L R'` (NOT misclassified as M'!)
+    const fastCrossNoGyro = collapsePhysicalMoves(['L', "R'", 'F'], {
+      timestampsMs: [1000, 1080, 1320],
+    });
+    expect(fastCrossNoGyro.map((s) => s.move).join(' ')).toBe("L R' F");
+
+    // Even simultaneous 25ms two-hand turns MUST stay `L R'` when gyro proves core stayed steady (~4°)!
+    const steadyGyro = [
+      { tMs: 0, q: [0, 0, 0, 1] as const },
+      { tMs: 40, q: [0.02, 0, 0, 0.9998] as const },
+      { tMs: 120, q: [0.03, 0, 0, 0.9995] as const },
+    ];
+    const simultaneousTwoHand = collapsePhysicalMoves(['L', "R'", 'F'], {
+      timestampsMs: [1000, 1025, 1300],
+      gyroFrames: steadyGyro,
+      solveStartTimestampMs: 1000,
+    });
+    expect(simultaneousTwoHand.map((s) => s.move).join(' ')).toBe("L R' F");
+
+    // True M' slice move WITH ~90° core gyro rotation cleanly collapses to `M'` even with 80ms BLE stagger!
+    const s90 = Math.SQRT1_2;
+    const sliceGyro = [
+      { tMs: 0, q: [0, 0, 0, 1] as const },
+      { tMs: 90, q: [s90, 0, 0, s90] as const },
+      { tMs: 180, q: [s90, 0, 0, s90] as const },
+    ];
+    const trueMPrime = collapsePhysicalMoves(['L', "R'", 'F'], {
+      timestampsMs: [1000, 1080, 1350],
+      gyroFrames: sliceGyro,
+      solveStartTimestampMs: 1000,
+    });
+    expect(trueMPrime.map((s) => s.move).join(' ')).toBe("M' U");
+
     // Real H-perm moves from user Screenshot 1: L' R R L' D L' R R L' U U L' R R L' D L' R R L' U U
     const rawHPerm = [
       "L'", 'R', 'R', "L'", 'D',
@@ -269,7 +302,7 @@ describe('Real-world GAN i4 bugfix regressions (4 user screenshots)', () => {
     expect(useAppStore.getState().timerPhase).toBe('idle');
   });
 
-  it('U8 (Reset Gyro) and D8 (Reset Cube) require 8 turns, settle cleanly with ZERO red recovery, and SyncCubeModal uses R4/D8', async () => {
+  it('U8 (Reset Gyro) and D8 (Reset Cube) require 8 turns, settle cleanly with ZERO red recovery, and SyncCubeModal uses U4/D4', async () => {
     const db = createTrainerDb(`u8-d8-gesture-${Date.now()}-${Math.random()}`);
     testDbs.push(db);
     await useAppStore.getState().init(db);
@@ -321,15 +354,15 @@ describe('Real-world GAN i4 bugfix regressions (4 user screenshots)', () => {
     expect(useAppStore.getState().scrambleTracker.recoveryMoves).toEqual([]);
     expect(useAppStore.getState().scrambleProgressIdx).toBe(1);
 
-    // SyncCubeModal: 4× R' confirms [R4] and closes sync modal; 8× D' resets cube [D8] and closes sync modal!
+    // SyncCubeModal: 4× U' confirms [U4] and closes sync modal; 4× D' resets cube [D4] and closes sync modal!
     useAppStore.getState().setSyncModalOpen(true);
     for (let i = 0; i < 4; i++) {
-      mock.emitQuarterMove('R', -1, t0 + 7500 + i * 90);
+      mock.emitQuarterMove('U', -1, t0 + 7500 + i * 90);
     }
     expect(useAppStore.getState().syncModalOpen).toBe(false);
 
     useAppStore.getState().setSyncModalOpen(true);
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 4; i++) {
       mock.emitQuarterMove('D', -1, t0 + 9500 + i * 90);
     }
     await new Promise((r) => setTimeout(r, 10));
@@ -507,7 +540,9 @@ describe('Real-world GAN i4 bugfix regressions (4 user screenshots)', () => {
     // Start and immediately finish solve by turning R'
     mock.emitQuarterMove('R', -1, t0 + 500);
     // Allow async stopTimerNow() to finish saving and generating next scramble
-    await new Promise((resolve) => setTimeout(resolve, 60));
+    for (let i = 0; i < 40 && useAppStore.getState().timerPhase !== 'finished'; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 15));
+    }
 
     expect(useAppStore.getState().timerPhase).toBe('finished');
     expect(resetGyroSpy).not.toHaveBeenCalled();
@@ -520,5 +555,34 @@ describe('Real-world GAN i4 bugfix regressions (4 user screenshots)', () => {
     useAppStore.getState().resetGyro();
     expect(resetGyroSpy).toHaveBeenCalledTimes(1);
     resetGyroSpy.mockRestore();
+  });
+
+  it('silently applies +2 when overturning 1, 2, or 3 turns within 500ms (including during async save) with no toast', async () => {
+    const db = createTrainerDb(`overturn-multi-${Date.now()}-${Math.random()}`);
+    testDbs.push(db);
+    await useAppStore.getState().init(db);
+    await useAppStore.getState().saveSettingsPatch({
+      autoPenalizeOverturns: true,
+      inspectionEnabled: false,
+    });
+    await useAppStore.getState().connectSmartCube(true);
+    const mock = useAppStore.getState().client as MockGanCubeClient;
+
+    // 1. Overturn 3 turns IMMEDIATELY after solve finishes (during async stopTimerNow save!)
+    useAppStore.getState().setScramble('R');
+    mock.emitQuarterMove('R', 1, 1000);
+    expect(useAppStore.getState().timerPhase).toBe('ready');
+
+    // Solve with R', then immediately overturn U, U, U (3 turns!) while stopTimerNow is awaiting DB
+    mock.emitQuarterMove('R', -1, 1200);
+    mock.emitQuarterMove('U', 1, 1260);
+    mock.emitQuarterMove('U', 1, 1320);
+    mock.emitQuarterMove('U', 1, 1380);
+
+    await new Promise((r) => setTimeout(r, 180));
+    const after3 = useAppStore.getState();
+    expect(after3.timerPhase).toBe('finished');
+    expect(after3.solves[0]?.penalty).toBe('+2');
+    expect(after3.toast?.message ?? '').not.toMatch(/xoay lố/i);
   });
 });

@@ -4,6 +4,7 @@ import {
   type CrossColorMode,
   type HabitFindingRecord,
   type PhaseBreakdownRecord,
+  type TimedGyroFrame,
   type TimedMove,
 } from '../storage-backup';
 
@@ -21,6 +22,7 @@ export interface PhaseSplitInput {
   moves: readonly TimedMove[];
   crossColorMode: CrossColorMode;
   lookupIndex: CaseLookupIndex;
+  gyroFrames?: readonly TimedGyroFrame[];
 }
 
 export interface ExtendedPhaseBreakdown extends PhaseBreakdownRecord {

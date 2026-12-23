@@ -370,7 +370,6 @@ export function HistoryView({ onBack }: HistoryViewProps) {
                 const s = filteredSolves[idx];
                 if (!s) return null;
                 const checked = selectedIds.has(s.id);
-                const eff = getEffectiveTimeMs(s);
                 return (
                   <div
                     key={s.id}
@@ -406,7 +405,7 @@ export function HistoryView({ onBack }: HistoryViewProps) {
                         <span>
                           {s.penalty === 'dnf'
                             ? `DNF (${formatTimeMs(s.timeMs)})`
-                            : formatTimeMs(eff)}
+                            : formatTimeMs(s.timeMs)}
                         </span>
                         {s.penalty === '+2' && <Plus2Badge size="xs" />}
                       </span>

@@ -345,6 +345,65 @@ describe('extractPostSolveSuggestions', () => {
     expect(longF2lSuggestions).toHaveLength(2);
     expect(longF2lSuggestions[0]!.reason).toBe('forgot_or_wrong');
     expect(longF2lSuggestions[1]!.reason).toBe('learn_optimal');
+
+    // 7. Splits slow recognition vs slow execution into two distinct reasons & titles
+    const slowRecogDetail: SolveDetailRecord = {
+      solveId: 's-slow-recog',
+      moves: [],
+      phases: [
+        {
+          phase: 'PLL',
+          startMoveIdx: 0,
+          endMoveIdx: savedMoves.length - 1,
+          moves: savedMoves,
+          stm: savedStm,
+          durationMs: 3100,
+          recognitionMs: 1350,
+          executionMs: 1750,
+          tps: 7.5,
+          directionalId: pll0.directionalId,
+          caseId: pll0.caseId,
+          qualityTag: 'fumble',
+        },
+      ],
+      habitFindings: [],
+    };
+    const slowRecogSugs = extractPostSolveSuggestions(slowRecogDetail, index, {
+      showRefreshSuggestions: true,
+      showLearnSuggestions: true,
+    });
+    expect(slowRecogSugs).toHaveLength(1);
+    expect(slowRecogSugs[0]!.reason).toBe('slow_recognition');
+    expect(slowRecogSugs[0]!.title).toBe('Khựng nhận diện thế này');
+
+    const slowExecDetail: SolveDetailRecord = {
+      solveId: 's-slow-exec',
+      moves: [],
+      phases: [
+        {
+          phase: 'PLL',
+          startMoveIdx: 0,
+          endMoveIdx: savedMoves.length - 1,
+          moves: savedMoves,
+          stm: savedStm,
+          durationMs: 4200,
+          recognitionMs: 550,
+          executionMs: 3650,
+          tps: 3.6,
+          directionalId: pll0.directionalId,
+          caseId: pll0.caseId,
+          qualityTag: 'fumble',
+        },
+      ],
+      habitFindings: [],
+    };
+    const slowExecSugs = extractPostSolveSuggestions(slowExecDetail, index, {
+      showRefreshSuggestions: true,
+      showLearnSuggestions: true,
+    });
+    expect(slowExecSugs).toHaveLength(1);
+    expect(slowExecSugs[0]!.reason).toBe('too_slow');
+    expect(slowExecSugs[0]!.title).toBe('Thế này xoay hơi lâu');
   });
 });
 
@@ -401,7 +460,7 @@ describe('HabitBanner Suggestion Card UI', () => {
 });
 
 describe('Playground hands-free [L4] dismiss integration', () => {
-  it('populates postSolveSuggestions after inefficient solve and dismisses cleanly on L4 without changing route', async () => {
+  it('populates postSolveSuggestions after inefficient solve and dismisses cleanly on L4 (4 turns) without changing route', async () => {
     const db = freshDb('l4-dismiss');
     await useAppStore.getState().init(db);
 
@@ -430,7 +489,7 @@ describe('Playground hands-free [L4] dismiss integration', () => {
     });
     expect(useAppStore.getState().postSolveSuggestions[0]!.reason).toBe('forgot_or_wrong');
 
-    // Rotate L4 on GAN i4 -> dismisses suggestion card while staying on Playground with clean scrambleTracker!
+    // Rotate L4 (4 turns) on GAN i4 -> dismisses suggestion card while staying on Playground with clean scrambleTracker!
     const ts = Date.now() + 2000;
     for (let i = 0; i < 4; i++) {
       mock.emitQuarterMove('L', 1, ts + i * 150);

@@ -46,10 +46,10 @@ describe('SettingsPage: 6-gesture CW remapper, U8 abort mode, and CFOP1 backup U
       expect(useAppStore.getState().settings.u8AbortMode).toBe('dnf');
     });
 
-    const r4Select = screen.getByLabelText(/gán chức năng cho R4 ở playground-idle/i);
-    fireEvent.change(r4Select, { target: { value: 'NAV_TRAINING' } });
+    const r8Select = screen.getByLabelText(/gán chức năng cho R8 ở playground-idle/i);
+    fireEvent.change(r8Select, { target: { value: 'NAV_TRAINING' } });
     await waitFor(() => {
-      expect(useAppStore.getState().settings.gestureConfig.maps['playground-idle'].R4).toBe(
+      expect(useAppStore.getState().settings.gestureConfig.maps['playground-idle'].R8).toBe(
         'NAV_TRAINING',
       );
     });
@@ -84,7 +84,7 @@ describe('SettingsPage: 6-gesture CW remapper, U8 abort mode, and CFOP1 backup U
     await screen.findByText(/khôi phục thành công/i, {}, { timeout: 5000 });
 
     expect(useAppStore.getState().settings.u8AbortMode).toBe('dnf');
-    expect(useAppStore.getState().settings.gestureConfig.maps['playground-idle'].R4).toBe(
+    expect(useAppStore.getState().settings.gestureConfig.maps['playground-idle'].R8).toBe(
       'NAV_TRAINING',
     );
     const restoredPref = await cleanDb.algPreferences.get('F2L-1::BL');

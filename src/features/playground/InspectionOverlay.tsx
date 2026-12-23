@@ -5,7 +5,7 @@ import type { TimerPhase } from '../../stores/useAppStore';
 export interface InspectionOverlayProps {
   timerPhase: TimerPhase;
   manualHoldReady: boolean;
-  isRegularMode: boolean;
+  showCube: boolean;
   displayFacelets: string;
   lastCubeMove: string | null;
   isDesktop: boolean;
@@ -22,7 +22,7 @@ export interface InspectionOverlayProps {
 export function InspectionOverlay({
   timerPhase,
   manualHoldReady,
-  isRegularMode,
+  showCube,
   displayFacelets,
   lastCubeMove,
   isDesktop,
@@ -53,7 +53,7 @@ export function InspectionOverlay({
             : 'Quan sát ngay — bắt đầu khi bạn sẵn sàng'}
       </p>
 
-      {!isRegularMode && (
+      {showCube && (
         <div className="flex flex-col items-center">
           <Cube3D
             facelets={displayFacelets}

@@ -4,6 +4,7 @@ import {
   type GestureConfig,
   type GestureContext,
   type GestureId4,
+  type GestureId8,
   type GestureMoveInput,
   type GestureTrigger,
   type PartialGestureConfig,
@@ -48,7 +49,11 @@ export class GestureDetector {
     this.cooldownUntilMs = 0;
   }
 
-  pushMove(input: GestureMoveInput, context: GestureContext): GestureTrigger | null {
+  pushMove(
+    input: GestureMoveInput,
+    context: GestureContext,
+    options?: { forceEmit4x?: GestureId4[] },
+  ): GestureTrigger | null {
     if (!this.config.enabled) return null;
     const { face, direction, timestampMs } = input;
 
@@ -69,13 +74,31 @@ export class GestureDetector {
       this.run = { face, direction, timestamps: retained };
     }
 
-    const cutoff8 = timestampMs - this.config.abortWindowMs;
-    const count8 = this.run.timestamps.filter((t) => t >= cutoff8).length;
+    // SyncCubeModal initial-connection exception: allow explicit 4x gestures (U4/D4/L4)
+    if (options?.forceEmit4x && options.forceEmit4x.length > 0 && context !== 'playground-solving') {
+      const cutoff4 = timestampMs - Math.min(this.config.windowMs, 2200);
+      const count4 = this.run.timestamps.filter((t) => t >= cutoff4).length;
+      if (count4 >= 4) {
+        const gesture4: GestureId4 = `${face}4`;
+        if (options.forceEmit4x.includes(gesture4)) {
+          this.run = null;
+          this.cooldownUntilMs = timestampMs + this.config.cooldownMs;
+          return {
+            gesture: gesture4,
+            action: 'NONE',
+            context,
+            timestampMs,
+          };
+        }
+      }
+    }
 
-    // Active Playground solve: ALL 4x gestures and D8 are strictly locked.
+    // Active Playground solve: ALL gestures except U8 are strictly locked.
     // ONLY 8 consecutive same-direction U quarter-turns (8× U or 8× U') abort the running timer.
     if (context === 'playground-solving') {
-      if (face === 'U' && count8 >= 8) {
+      const cutoffAbort = timestampMs - this.config.abortWindowMs;
+      const countAbort = this.run.timestamps.filter((t) => t >= cutoffAbort).length;
+      if (face === 'U' && countAbort >= 8) {
         this.run = null;
         this.cooldownUntilMs = timestampMs + Math.max(this.config.cooldownMs, 600);
         return {
@@ -88,9 +111,15 @@ export class GestureDetector {
       return null;
     }
 
-    // Outside active solve: fixed 8x reset gestures (prevents accidental 4x resets!)
-    // U8 (8× U or U') -> RESET_GYRO, D8 (8× D or D') -> RESET_CUBE
-    if (face === 'U' && count8 >= 8) {
+    // Outside active solve: ALL gestures require 8 consecutive same-direction turns (8×).
+    const cutoff8 = timestampMs - this.config.windowMs;
+    const count8 = this.run.timestamps.filter((t) => t >= cutoff8).length;
+    if (count8 < 8) {
+      return null;
+    }
+
+    // Fixed global 8x reset gestures: U8 -> RESET_GYRO, D8 -> RESET_CUBE
+    if (face === 'U') {
       this.run = null;
       this.cooldownUntilMs = timestampMs + Math.max(this.config.cooldownMs, 600);
       return {
@@ -100,7 +129,7 @@ export class GestureDetector {
         timestampMs,
       };
     }
-    if (face === 'D' && count8 >= 8) {
+    if (face === 'D') {
       this.run = null;
       this.cooldownUntilMs = timestampMs + Math.max(this.config.cooldownMs, 600);
       return {
@@ -111,23 +140,18 @@ export class GestureDetector {
       };
     }
 
-    // Idle / Training / Algorithms contexts: trigger mapped 4x gestures (skip when action === 'NONE'
-    // so unmapped U4/D4 never truncate an in-progress U8/D8 8-turn streak!)
-    const cutoff4 = timestampMs - this.config.windowMs;
-    const count4 = this.run.timestamps.filter((t) => t >= cutoff4).length;
-    if (count4 >= 4) {
-      const gesture: GestureId4 = `${face}4`;
-      const action = this.config.maps[context][gesture];
-      if (action && action !== 'NONE') {
-        this.run = null;
-        this.cooldownUntilMs = timestampMs + this.config.cooldownMs;
-        return {
-          gesture,
-          action,
-          context,
-          timestampMs,
-        };
-      }
+    // Side faces (R8, L8, F8, B8): trigger mapped 8x gestures
+    const gesture8: GestureId8 = `${face}8`;
+    const action = this.config.maps[context][gesture8];
+    if (action && action !== 'NONE') {
+      this.run = null;
+      this.cooldownUntilMs = timestampMs + Math.max(this.config.cooldownMs, 600);
+      return {
+        gesture: gesture8,
+        action,
+        context,
+        timestampMs,
+      };
     }
 
     return null;

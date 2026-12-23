@@ -1,5 +1,4 @@
 import { memo, useEffect, useRef } from 'react';
-import { GestureHud } from '../../components/GestureHud';
 import { Cube3D, type FaceChar } from '../../modules/cube-engine';
 import { formatTimeMs } from './stats';
 
@@ -52,7 +51,7 @@ const LiveSolveTimer = memo(function LiveSolveTimer({
 });
 
 export interface SolvingOverlayProps {
-  isRegularMode: boolean;
+  showCube: boolean;
   displayFacelets: string;
   lastCubeMove: string | null;
   topFace: FaceChar;
@@ -67,7 +66,7 @@ export interface SolvingOverlayProps {
 }
 
 export function SolvingOverlay({
-  isRegularMode,
+  showCube,
   displayFacelets,
   lastCubeMove,
   topFace,
@@ -90,7 +89,7 @@ export function SolvingOverlay({
         }
       }}
     >
-      {!isRegularMode && (
+      {showCube && (
         <Cube3D
           facelets={displayFacelets}
           lastMove={lastCubeMove}
@@ -115,21 +114,17 @@ export function SolvingOverlay({
         <LiveSolveTimer timerStartHostMs={timerStartHostMs} initialMs={elapsedMs} />
       )}
 
-      <p
-        data-testid="solving-stop-hint"
-        className="font-mono-tabular text-xs text-center text-[var(--color-muted-foreground)]"
-      >
-        {canManuallyStopSolving ? (
-          <>
-            <span className="hidden sm:inline">
-              Nhấn <span className="text-[var(--color-accent)] font-semibold">[SPACE]</span> hoặc chạm màn hình để dừng
-            </span>
-            <span className="sm:hidden">Chạm màn hình để dừng đồng hồ</span>
-          </>
-        ) : (
-          <span>Tự động dừng khi giải xong khối GAN i4</span>
-        )}
-      </p>
+      {canManuallyStopSolving && (
+        <p
+          data-testid="solving-stop-hint"
+          className="font-mono-tabular text-xs text-center text-[var(--color-muted-foreground)]"
+        >
+          <span className="hidden sm:inline">
+            Nhấn <span className="text-[var(--color-accent)] font-semibold">[SPACE]</span> hoặc chạm màn hình để dừng
+          </span>
+          <span className="sm:hidden">Chạm màn hình để dừng đồng hồ</span>
+        </p>
+      )}
 
       <button
         type="button"
@@ -138,8 +133,6 @@ export function SolvingOverlay({
       >
         Abort
       </button>
-
-      {!isRegularMode && <GestureHud context="playground-idle" isSolving />}
     </div>
   );
 }

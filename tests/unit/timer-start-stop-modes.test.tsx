@@ -91,7 +91,7 @@ describe('Playground dual timer start/stop modes (hold -> manual stop vs cube tu
     mock.emitQuarterMove('U', -1, 2000);
     expect(useAppStore.getState().timerPhase).toBe('solving');
     expect(useAppStore.getState().activeTimerTrigger).toBe('cube');
-    expect((await screen.findByTestId('solving-stop-hint')).textContent).toMatch(/tự động dừng/i);
+    expect(screen.queryByTestId('solving-stop-hint')).toBeNull();
 
     // Accidental Spacebar tap does NOT stop a cube-started solve
     fireEvent.keyDown(window, { code: 'Space' });
@@ -170,5 +170,34 @@ describe('Playground dual timer start/stop modes (hold -> manual stop vs cube tu
       expect(useAppStore.getState().timerPhase).toBe('finished');
       expect(useAppStore.getState().solves).toHaveLength(1);
     });
+  });
+
+  it('requires holding for timerHoldMs and releasing before entering 15s inspection', async () => {
+    const db = freshDb('hold-for-inspection');
+    await useAppStore.getState().init(db);
+    await useAppStore.getState().saveSettingsPatch({
+      inspectionEnabled: true,
+      timerHoldMs: 60,
+    });
+
+    render(<PlaygroundPage />);
+
+    const touchZone = screen.getByTestId('timer-touch-zone');
+
+    // Quick accidental tap (< timerHoldMs) must NOT enter inspection
+    fireEvent.pointerDown(touchZone, { button: 0, pointerType: 'touch' });
+    expect(useAppStore.getState().timerPhase).toBe('holding');
+    fireEvent.pointerUp(window, { pointerType: 'touch' });
+    expect(useAppStore.getState().timerPhase).toBe('idle');
+
+    // Holding >= timerHoldMs turns ready without jumping into inspection yet; releasing enters inspection!
+    fireEvent.pointerDown(touchZone, { button: 0, pointerType: 'touch' });
+    await waitFor(() => {
+      expect(useAppStore.getState().manualHoldReady).toBe(true);
+    });
+    expect(useAppStore.getState().timerPhase).toBe('ready');
+
+    fireEvent.pointerUp(window, { pointerType: 'touch' });
+    expect(useAppStore.getState().timerPhase).toBe('inspection');
   });
 });
