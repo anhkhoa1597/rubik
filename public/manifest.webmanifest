@@ -1,0 +1,31 @@
+{
+  "name": "CFOP GAN i4 Trainer",
+  "short_name": "CFOP i4",
+  "description": "Offline-first 3x3x3 CFOP Smart Cube Trainer for GAN i4 with 4-direction FSRS & hands-free gestures.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#131619",
+  "theme_color": "#131619",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

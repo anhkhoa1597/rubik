@@ -1,0 +1,1418 @@
+[
+  {
+    "id": "OLL-1",
+    "subset": "OLL",
+    "group": "Dot",
+    "name": "OLL 1",
+    "mode": "angle",
+    "baseAlg": "R U2 R2 F R F' U2 R' F R F'",
+    "variants": [
+      {
+        "moves": "R U2 R2 F R F' U2 R' F R F'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb",
+        "note": "R U2 R' sledge U2 sledge"
+      },
+      {
+        "moves": "R U' R2 D' r U' r' D R2 U R'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U2 F' L F L' U' L2 B L B' U L",
+      "R U2 F' L2 B L2 F U2 L' B' R' L",
+      "F' L F L' B' R B' R' B2 R B2 L' B2 R' U2 L"
+    ]
+  },
+  {
+    "id": "OLL-2",
+    "subset": "OLL",
+    "group": "Dot",
+    "name": "OLL 2",
+    "mode": "angle",
+    "baseAlg": "r U r' U2 R U2 R' U2 r U' r'",
+    "variants": [
+      {
+        "moves": "r U r' U2 R U2 R' U2 r U' r'",
+        "usagePct": 68,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R U' R2 D' r U r' D R2 U R'",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "F R U R' U' S R U R' U' f'",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U' R U2 L' B L U2 L' B' L U2 R' U",
+      "L F U2 F2 L F' L' F2 U2 R' F2 R F2 L' U2",
+      "B R D2 L' F D2 B U2 R B2 D2 R' D2 L2 D2 R D2"
+    ],
+    "previewSetup": "r U r' U2 R U2 R' U2 r U' r' U'"
+  },
+  {
+    "id": "OLL-3",
+    "subset": "OLL",
+    "group": "Dot",
+    "name": "OLL 3",
+    "mode": "angle",
+    "baseAlg": "R' F2 R2 U2 R' F R U2 R2 F2 R",
+    "variants": [
+      {
+        "moves": "R' F2 R2 U2 R' F R U2 R2 F2 R",
+        "usagePct": 68,
+        "usageSource": "speedcubedb",
+        "note": "Inverse of OLL 4"
+      },
+      {
+        "moves": "f R U R' U' f' U' F R U R' U' F'",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "r' R2 U R' U r U2 r' U M'",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U' F R2 F2 U2 F R' F' U2 F2 R2 F' U",
+      "R B U2 B2 R B L D2 L D2 R2 D2 B2 R' B2 D2 L2",
+      "B' U2 B2 L2 B2 R' F2 R' F2 R U2 R F' B2 L' F B'"
+    ],
+    "previewSetup": "R' F2 R2 U2 R' F' R U2 R2 F2 R U'"
+  },
+  {
+    "id": "OLL-4",
+    "subset": "OLL",
+    "group": "Dot",
+    "name": "OLL 4",
+    "mode": "angle",
+    "baseAlg": "R' F2 R2 U2 R' F' R U2 R2 F2 R",
+    "variants": [
+      {
+        "moves": "R' F2 R2 U2 R' F' R U2 R2 F2 R",
+        "usagePct": 68,
+        "usageSource": "speedcubedb",
+        "note": "Inverse of OLL 3"
+      },
+      {
+        "moves": "f R U R' U' f' U F R U R' U' F'",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "M U' r U2 r' U' R U' R' M'",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "L F2 L2 U2 L F L' U2 L2 F2 L'",
+      "U2 R B2 R2 U2 R B R' U2 R2 B2 R' U2",
+      "B U2 B2 R2 B2 R U2 R B2 R' B2 R' F B2 R F' B"
+    ],
+    "previewSetup": "R' F2 R2 U2 R' F R U2 R2 F2 R U"
+  },
+  {
+    "id": "OLL-5",
+    "subset": "OLL",
+    "group": "Square",
+    "name": "OLL 5",
+    "mode": "angle",
+    "baseAlg": "r' U2 R U R' U r",
+    "variants": [
+      {
+        "moves": "r' U2 R U R' U r",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "Wide sune"
+      }
+    ],
+    "scrambles": [
+      "L' U' L' B2 D' B' D B' L U L",
+      "R' F B' R' F' R2 F R2 F' R' B R U2",
+      "U2 R' U2 R B2 L' B' L B'"
+    ]
+  },
+  {
+    "id": "OLL-6",
+    "subset": "OLL",
+    "group": "Square",
+    "name": "OLL 6",
+    "mode": "angle",
+    "baseAlg": "r U2 R' U' R U' r'",
+    "variants": [
+      {
+        "moves": "r U2 R' U' R U' r'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "Wide antisune"
+      }
+    ],
+    "scrambles": [
+      "U B L' B' U B L B' U2 F U F' U'",
+      "U F' B L2 F L2 B' L2 B L B' L U'",
+      "U R' F R' F' R2 U2 F B' R B R' F' U'"
+    ]
+  },
+  {
+    "id": "OLL-7",
+    "subset": "OLL",
+    "group": "Lightning",
+    "name": "OLL 7",
+    "mode": "angle",
+    "baseAlg": "r U R' U R U2 r'",
+    "variants": [
+      {
+        "moves": "r U R' U R U2 r'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "Wide sune"
+      }
+    ],
+    "scrambles": [
+      "U' R B R' U2 L U' L' U2 R B' R' U2",
+      "F' L F' L' F2 R U2 R' U2",
+      "U' F U F R' D R' D' R2 F' U' F' U"
+    ]
+  },
+  {
+    "id": "OLL-8",
+    "subset": "OLL",
+    "group": "Lightning",
+    "name": "OLL 8",
+    "mode": "angle",
+    "baseAlg": "r' U' R U' R' U2 r",
+    "variants": [
+      {
+        "moves": "r' U' R U' R' U2 r",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "Wide antisune"
+      }
+    ],
+    "scrambles": [
+      "U2 R' F' L' U2 L F R' F R F' R",
+      "U2 R2 L D2 L D2 R L' F' L' F R U2",
+      "U2 F D' F L F L' F' D F' R' F' R U2"
+    ],
+    "previewSetup": "r' U2 R U R' U r U2"
+  },
+  {
+    "id": "OLL-9",
+    "subset": "OLL",
+    "group": "Fish",
+    "name": "OLL 9",
+    "mode": "angle",
+    "baseAlg": "R U R' U' R' F R2 U R' U' F'",
+    "variants": [
+      {
+        "moves": "R U R' U' R' F R2 U R' U' F'",
+        "usagePct": 68,
+        "usageSource": "speedcubedb",
+        "note": "sexy R' F R sexy F'"
+      },
+      {
+        "moves": "R U2 R' U' S' R U' R' S",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "F' U' F r U' r' U r U r'",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "F R2 U R2 U' R F' R' U2 R2 U2 R' U2 R' U2",
+      "D2 F R2 U R2 U' R F' R' U2 R2 U2 R' U2 R' U2 D2",
+      "B' R' U' R B U' F' L2 B' U2 B' L2 B U2 B' L2 F B2"
+    ],
+    "previewSetup": "F U R U' R2 F' R U R U' R' U'"
+  },
+  {
+    "id": "OLL-10",
+    "subset": "OLL",
+    "group": "Fish",
+    "name": "OLL 10",
+    "mode": "angle",
+    "baseAlg": "R U R' U R' F R F' R U2 R'",
+    "variants": [
+      {
+        "moves": "R U R' U R' F R F' R U2 R'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb",
+        "note": "Sune with sledge in the middle"
+      },
+      {
+        "moves": "F U F' R' F R U' R' F' R",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "F U2 F' U L' U' L U' F U' F'",
+      "B' R B R2 F R U R' U' R' F' R2",
+      "F' L F' L' F L' B' U' B U' L F U2"
+    ]
+  },
+  {
+    "id": "OLL-11",
+    "subset": "OLL",
+    "group": "Lightning",
+    "name": "OLL 11",
+    "mode": "angle",
+    "baseAlg": "S R U R' U R U2 R' U2 S'",
+    "variants": [
+      {
+        "moves": "S R U R' U R U2 R' U2 S'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb",
+        "note": "S sune U2 S'"
+      },
+      {
+        "moves": "r' R2 U R' U R U2 R' U M'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb",
+        "note": "M sune U M'"
+      }
+    ],
+    "scrambles": [
+      "F2 R2 F L F' L' F2 R U2 R' F2 R2 F2",
+      "L2 B2 L2 F' L F' R' D2 R F2 L B2 L2",
+      "D2 F2 R2 F L F' L' F2 R U2 R' F2 R2 F2 D2"
+    ]
+  },
+  {
+    "id": "OLL-12",
+    "subset": "OLL",
+    "group": "Lightning",
+    "name": "OLL 12",
+    "mode": "angle",
+    "baseAlg": "S R' U' R U' R' U2 R U2 S'",
+    "variants": [
+      {
+        "moves": "S R' U' R U' R' U2 R U2 S'",
+        "usagePct": 68,
+        "usageSource": "speedcubedb",
+        "note": "S antisune U2 S'"
+      },
+      {
+        "moves": "r R2' U' R U' R' U2 R U' M",
+        "usagePct": 21,
+        "usageSource": "speedcubedb",
+        "note": "M' antisune U' M"
+      },
+      {
+        "moves": "F R U R' U' F' U F R U R' U' F'",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "B2 R2 B' L' B L B2 R' U2 R B2 R2 B2",
+      "L2 F2 L2 B L' B R D2 R' B2 L' F2 L2",
+      "D B2 R2 B' L' B L B2 R' U2 R B2 R2 B2 D'"
+    ],
+    "previewSetup": "S U2 R' U2 R U R' U R S' U"
+  },
+  {
+    "id": "OLL-13",
+    "subset": "OLL",
+    "group": "Knight",
+    "name": "OLL 13",
+    "mode": "angle",
+    "baseAlg": "F U R U' R2 F' R U R U' R'",
+    "variants": [
+      {
+        "moves": "F U R U' R2 F' R U R U' R'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb",
+        "note": "Inverse of OLL 9, F inverse sexy R' F' R inverse sexy"
+      },
+      {
+        "moves": "F U R U2 R' U' R U R' F'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U2 R U2 R U2 R2 U2 R F R' U R2 U' R2 F'",
+      "F U2 R U2 R U2 R2 F2 U' R2 U' R2 U F2 U' F'",
+      "B2 R2 B R2 B U2 F' L2 B L2 U L' U' L B' U2 F"
+    ]
+  },
+  {
+    "id": "OLL-14",
+    "subset": "OLL",
+    "group": "Knight",
+    "name": "OLL 14",
+    "mode": "angle",
+    "baseAlg": "R' F R U R' F' R F U' F'",
+    "variants": [
+      {
+        "moves": "R' F R U R' F' R F U' F'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U2 B2 U2 B' L B L' U' L U' B' L' B' U2",
+      "F U D' R2 U F2 U' F2 R' U' R2 D R F'",
+      "D F' L2 F2 U' L U' L' F D2 F' U2 F D2 F L2 F D'"
+    ]
+  },
+  {
+    "id": "OLL-15",
+    "subset": "OLL",
+    "group": "Knight",
+    "name": "OLL 15",
+    "mode": "angle",
+    "baseAlg": "l' U' l L' U' L U l' U l",
+    "variants": [
+      {
+        "moves": "l' U' l L' U' L U l' U l",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R' F' L F' R' D2 L D R2 B2 R2 D L2 F2 R2",
+      "L F' L F L2 F' L2 B2 U' L2 U L2 U B2 U' F",
+      "U F' L' B L' F' D2 B D F2 R2 F2 D B2 L2 F2 U'"
+    ],
+    "previewSetup": "l' U' l U' L' U L l' U l U2"
+  },
+  {
+    "id": "OLL-16",
+    "subset": "OLL",
+    "group": "Knight",
+    "name": "OLL 16",
+    "mode": "angle",
+    "baseAlg": "r U r' R U R' U' r U' r'",
+    "variants": [
+      {
+        "moves": "r U r' R U R' U' r U' r'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R' F R' F' R2 F R2 B2 U R2 U' R2 U' B2 U F'",
+      "L' U2 L' F2 L' F2 L2 U2 R B L2 U L' U B' R'",
+      "U' F R B' R F D2 B' D' F2 L2 F2 D' B2 R2 F2 U"
+    ]
+  },
+  {
+    "id": "OLL-17",
+    "subset": "OLL",
+    "group": "Dot",
+    "name": "OLL 17",
+    "mode": "angle",
+    "baseAlg": "F R' F' R U S' R U' R' S",
+    "variants": [
+      {
+        "moves": "F R' F' R U S' R U' R' S",
+        "usagePct": 61,
+        "usageSource": "speedcubedb",
+        "note": "Hedge inverse sexy with S moves inserted"
+      },
+      {
+        "moves": "F R' F' R2 r' U R U' R' U' M'",
+        "usagePct": 22,
+        "usageSource": "speedcubedb",
+        "note": "Hedge inverse sexy with M moves inserted"
+      },
+      {
+        "moves": "R U R' U R' F R F' U2 R' F R F'",
+        "usagePct": 10,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "F' r U r' U' S r' F r S'",
+        "usagePct": 5,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U' L' B2 U' R U B U' R' B U L U",
+      "B' R2 U' F U R U' F' R U B",
+      "F2 B L2 D L2 B2 R2 U R2 D F R F' D' B U' F2"
+    ],
+    "previewSetup": "S' R U R' S U' R' F R F' U2"
+  },
+  {
+    "id": "OLL-18",
+    "subset": "OLL",
+    "group": "Dot",
+    "name": "OLL 18",
+    "mode": "angle",
+    "baseAlg": "R U2 R2 F R F' U2 M' U R U' r'",
+    "variants": [
+      {
+        "moves": "R U2 R2 F R F' U2 M' U R U' r'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "r U R' U R U2 r2 U' R U' R' U2 r",
+        "usagePct": 20,
+        "usageSource": "speedcubedb",
+        "note": "Wide sune, wide antisune"
+      }
+    ],
+    "scrambles": [
+      "U L F R U2 R' U2 R U2 R' F' L' U",
+      "U B U2 B' R' F' U2 F R B U2 B' U",
+      "U L U F U' R U' R' F' L' B' U B U'"
+    ],
+    "previewSetup": "r U R' U' M U2 F R' F' R2 U2 R' U'"
+  },
+  {
+    "id": "OLL-19",
+    "subset": "OLL",
+    "group": "Dot",
+    "name": "OLL 19",
+    "mode": "angle",
+    "baseAlg": "S' R U R' S U' R' F R F'",
+    "variants": [
+      {
+        "moves": "S' R U R' S U' R' F R F'",
+        "usagePct": 68,
+        "usageSource": "speedcubedb",
+        "note": "Sexy sledge with S moves inserted"
+      },
+      {
+        "moves": "R' U2 F R U R' U' F2 U2 F R",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "r U2 R' U' R U' r2 U2 R U R' U r",
+        "usagePct": 8,
+        "usageSource": "speedcubedb",
+        "note": "Wide antisune, wide sune"
+      }
+    ],
+    "scrambles": [
+      "U2 B U L' U' B' U B L2 U L' U' B' U",
+      "F2 L' D2 R B' R' D2 R2 L B2 L2 D' L2 B2 R2 F2",
+      "L' B' R' U2 R2 B' L B2 R' L2 U2 L' U2 B2 L2 B2 U'"
+    ],
+    "previewSetup": "F R' F' R U S' R U' R' S U'"
+  },
+  {
+    "id": "OLL-20",
+    "subset": "OLL",
+    "group": "Dot",
+    "name": "OLL 20",
+    "mode": "angle",
+    "baseAlg": "S R' U' R U R U R U' R' S'",
+    "variants": [
+      {
+        "moves": "S R' U' R U R U R U' R' S'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "r U R' U' M2 U R U' R' U' M'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "B' R' U' R B R' L2 D F D' R L2 U'",
+      "F2 B D' L D F2 B' R B U' B' R' U'",
+      "U' F2 B' D R' D' F2 B L' B' U B L"
+    ]
+  },
+  {
+    "id": "OLL-21",
+    "subset": "OLL",
+    "group": "Edges oriented",
+    "name": "OLL 21",
+    "mode": "angle",
+    "baseAlg": "R U R' U R U' R' U R U2 R'",
+    "variants": [
+      {
+        "moves": "R U R' U R U' R' U R U2 R'",
+        "usagePct": 68,
+        "usageSource": "speedcubedb",
+        "note": "Double sune"
+      },
+      {
+        "moves": "R U2 R' U' R U R' U' R U' R'",
+        "usagePct": 21,
+        "usageSource": "speedcubedb",
+        "note": "Double antisune"
+      },
+      {
+        "moves": "F R U R' U' R U R' U' R U R' U' F'",
+        "usagePct": 8,
+        "usageSource": "speedcubedb",
+        "note": "F triple sexy F'"
+      }
+    ],
+    "scrambles": [
+      "U' F U' F' U' L' U2 L U L' U' B' U' B L",
+      "U B' U2 B U2 F R2 U' B' U B U R2 U' F' U'",
+      "U' B L F U' F' U F' L F L' U L' U' B' U"
+    ]
+  },
+  {
+    "id": "OLL-22",
+    "subset": "OLL",
+    "group": "Edges oriented",
+    "name": "OLL 22",
+    "mode": "angle",
+    "baseAlg": "R U2 R2 U' R2 U' R2 U2 R",
+    "variants": [
+      {
+        "moves": "R U2 R2 U' R2 U' R2 U2 R",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "B' R2 L' D2 L' D F2 D R2 L B2 L B' U2",
+      "U' B' U' B2 D L2 U' L2 U' L2 U L2 D' B' U",
+      "U' B' U2 B2 U B2 U R2 F B R2 F2 U2 F U"
+    ]
+  },
+  {
+    "id": "OLL-23",
+    "subset": "OLL",
+    "group": "Edges oriented",
+    "name": "OLL 23",
+    "mode": "angle",
+    "baseAlg": "R2 D R' U2 R D' R' U2 R'",
+    "variants": [
+      {
+        "moves": "R2 D R' U2 R D' R' U2 R'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "F2 B2 L D2 L U L' D2 L U' L2 F2 B2",
+      "B R L F' L B2 L' F L B2 R' L2 B'",
+      "U' F2 D' B2 D' B U B' D B U' B D F2 U"
+    ]
+  },
+  {
+    "id": "OLL-24",
+    "subset": "OLL",
+    "group": "Edges oriented",
+    "name": "OLL 24",
+    "mode": "angle",
+    "baseAlg": "r U R' U' r' F R F'",
+    "variants": [
+      {
+        "moves": "r U R' U' r' F R F'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "B' L2 D' F' U F D' F' U' F D2 L2 B",
+      "U2 R' L2 U L2 U' R D F2 U' F2 U' D'",
+      "U2 F2 B2 L' F' R' F L F' R F' B2 U2"
+    ]
+  },
+  {
+    "id": "OLL-25",
+    "subset": "OLL",
+    "group": "Edges oriented",
+    "name": "OLL 25",
+    "mode": "angle",
+    "baseAlg": "F' r U R' U' r' F R",
+    "variants": [
+      {
+        "moves": "F' r U R' U' r' F R",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U R B U' B' U' B L U L' B' R'",
+      "F2 L' U R' D2 R U2 R' D2 R U L F2",
+      "U F' U L U L' U' F U L U' L' U2"
+    ],
+    "previewSetup": "R' F' r U R U' r' F U'"
+  },
+  {
+    "id": "OLL-26",
+    "subset": "OLL",
+    "group": "Edges oriented",
+    "name": "OLL 26",
+    "mode": "angle",
+    "baseAlg": "R U2 R' U' R U' R'",
+    "variants": [
+      {
+        "moves": "R U2 R' U' R U' R'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U F U F2 U' F2 U F R' F2 R L' U2 L",
+      "U F U F' U' B2 U2 B2 U2 B L2 B2 L2 B U'",
+      "U' B U F2 B U2 D2 F2 B2 U' D2 B U2 B' U"
+    ],
+    "previewSetup": "R U R' U R U2 R' U'"
+  },
+  {
+    "id": "OLL-27",
+    "subset": "OLL",
+    "group": "Edges oriented",
+    "name": "OLL 27",
+    "mode": "angle",
+    "baseAlg": "R U R' U R U2 R'",
+    "variants": [
+      {
+        "moves": "R U R' U R U2 R'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R L' U2 R' L F D' L2 U L2 U2 D F' U'",
+      "U F B' R2 F D2 B' D' B D' F' R2 F' B U'",
+      "U' F' U2 F B U2 F' B' U2 F U' B U' B' U"
+    ]
+  },
+  {
+    "id": "OLL-28",
+    "subset": "OLL",
+    "group": "Corners oriented",
+    "name": "OLL 28",
+    "mode": "angle",
+    "baseAlg": "R' F R S R' F' R S'",
+    "variants": [
+      {
+        "moves": "R' F R S R' F' R S'",
+        "usagePct": 68,
+        "usageSource": "speedcubedb",
+        "note": "Inverse of OLL 57, Can be written as commutator [R' F R, S]"
+      },
+      {
+        "moves": "M' U' M U2 M' U' M",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "r U R' U' M U R U' R'",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U L U' L' U R' L F' L F R L2 U'",
+      "U R U B' U' B R' U B L' B' L U2",
+      "U R B L U' L' B' U2 B U B' R' U"
+    ]
+  },
+  {
+    "id": "OLL-29",
+    "subset": "OLL",
+    "group": "Awkward",
+    "name": "OLL 29",
+    "mode": "angle",
+    "baseAlg": "r2 D' r U r' D r2 U' r' U' r",
+    "variants": [
+      {
+        "moves": "r2 D' r U r' D r2 U' r' U' r",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U B' U B U L U2 L' B L' B' L",
+      "B' U R' U2 R U' B' U2 B2 L2 U B2 U B2 U' L2",
+      "F R U R' U F U2 L2 U2 F L2 F' U2 L2 F U2 F2"
+    ]
+  },
+  {
+    "id": "OLL-30",
+    "subset": "OLL",
+    "group": "Awkward",
+    "name": "OLL 30",
+    "mode": "angle",
+    "baseAlg": "r' D' r U' r' D r2 U' r' U r U r'",
+    "variants": [
+      {
+        "moves": "r' D' r U' r' D r2 U' r' U r U r'",
+        "usagePct": 68,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "F R' F R2 U' R' U' R U R' F2",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "F U R U2 R' U' R U2 R' U' F'",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U B U' B' U' R' U2 R B' R B R' U'",
+      "F' L U' L2 U L' F U2 F2 U F2 D' L2 D L2 U",
+      "B L B U B' L' B U' L2 U L2 U' L2 D L2 D' B2"
+    ],
+    "previewSetup": "r U' r' U' r U r2 D' r U r' D r U"
+  },
+  {
+    "id": "OLL-31",
+    "subset": "OLL",
+    "group": "P shape",
+    "name": "OLL 31",
+    "mode": "angle",
+    "baseAlg": "R' U' F U R U' R' F' R",
+    "variants": [
+      {
+        "moves": "R' U' F U R U' R' F' R",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "R' U' (OLL 44) R"
+      }
+    ],
+    "scrambles": [
+      "R' U R U F' B2 L' B' L F B' U'",
+      "U L F U F' U' R2 F2 L' B2 L F2 L' B2 R2",
+      "F' L' U2 L F2 L' F2 R U2 R' U' L' U L2 F U"
+    ]
+  },
+  {
+    "id": "OLL-32",
+    "subset": "OLL",
+    "group": "P shape",
+    "name": "OLL 32",
+    "mode": "angle",
+    "baseAlg": "S R U R' U' R' F R f'",
+    "variants": [
+      {
+        "moves": "S R U R' U' R' F R f'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb",
+        "note": "S sexy sledge S'"
+      },
+      {
+        "moves": "L U F' U' L' U L F L'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U2 F2 B2 R' D' R' D R F' R F' B2 U2",
+      "U2 F U2 L' U2 R U R' U2 L U F' U2",
+      "U2 F R U R' F' R' F U' F' U R U"
+    ]
+  },
+  {
+    "id": "OLL-33",
+    "subset": "OLL",
+    "group": "T shape",
+    "name": "OLL 33",
+    "mode": "angle",
+    "baseAlg": "R U R' U' R' F R F'",
+    "variants": [
+      {
+        "moves": "R U R' U' R' F R F'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R F R2 F' R U R2 U' R2",
+      "D R F R2 F' R U R2 U' R2 D'",
+      "F' R' F2 R F U D' F2 D R2 U' R2"
+    ]
+  },
+  {
+    "id": "OLL-34",
+    "subset": "OLL",
+    "group": "C shape",
+    "name": "OLL 34",
+    "mode": "angle",
+    "baseAlg": "f R f' U' r' U' R U M'",
+    "variants": [
+      {
+        "moves": "f R f' U' r' U' R U M'",
+        "usagePct": 68,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R U R2 U' R' F R U R U' F'",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "F R U R' U' R' F' r U R U' r'",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R' B' R2 B R B2 R2 U B2 U' R2 B2",
+      "D' R' B' R2 B R B2 R2 U B2 U' R2 B2 D",
+      "U R F R2 F' R F2 D B2 D' F2 U' D B2 D'"
+    ],
+    "previewSetup": "M U' R' U r U f R' f' U'"
+  },
+  {
+    "id": "OLL-35",
+    "subset": "OLL",
+    "group": "Fish",
+    "name": "OLL 35",
+    "mode": "angle",
+    "baseAlg": "R U2 R2 F R F' R U2 R'",
+    "variants": [
+      {
+        "moves": "R U2 R2 F R F' R U2 R'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "R U2 R' sledge R U2 R'"
+      }
+    ],
+    "scrambles": [
+      "U' B L F2 R' F' R F' U2 L' U2 B' U",
+      "B' U2 B L' B L B2 U2 B U2",
+      "D2 B' U2 B L' B L B2 U2 B U2 D2"
+    ]
+  },
+  {
+    "id": "OLL-36",
+    "subset": "OLL",
+    "group": "W shape",
+    "name": "OLL 36",
+    "mode": "angle",
+    "baseAlg": "R U R' F' R U R' U' R' F R U' R' F R F'",
+    "variants": [
+      {
+        "moves": "R U R' F' R U R' U' R' F R U' R' F R F'",
+        "usagePct": 68,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R' F' U' F2 U R U' R' F' R",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R U R2 F' U' F U R2 U2 R'",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "F' R' F2 R F U2 R2 D' R2 U' F2 U R2 D R2 U2",
+      "R F R2 F' R' D2 R2 U' L2 U' R2 U L2 U R2 D2",
+      "D2 R F R2 F' R' D2 R2 U' L2 U' R2 U L2 U R2"
+    ],
+    "previewSetup": "F R' F' R U R' F' R U R U' R' F R U' R' U2"
+  },
+  {
+    "id": "OLL-37",
+    "subset": "OLL",
+    "group": "Fish",
+    "name": "OLL 37",
+    "mode": "angle",
+    "baseAlg": "F R U' R' U' R U R' F'",
+    "variants": [
+      {
+        "moves": "F R U' R' U' R U R' F'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "F R' F' R U R U' R'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U' B' R B R' U' B U2 B' R' U R",
+      "U' L2 U' L' U' F U' F' U L U2 L2 U2",
+      "U' D B2 D' R2 U R2 B R B2 R' B' U"
+    ]
+  },
+  {
+    "id": "OLL-38",
+    "subset": "OLL",
+    "group": "W shape",
+    "name": "OLL 38",
+    "mode": "angle",
+    "baseAlg": "R U R' U R U' R' U' R' F R F'",
+    "variants": [
+      {
+        "moves": "R U R' U R U' R' U' R' F R F'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "F R U' R' S U' R U R' f'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U' B' U' B U R B D2 L2 F' U2 L2 D2 B' R",
+      "L2 U' B2 R' B R2 B' R D R2 D' R2 F2 D' R2 B2",
+      "R2 F D' R' D R F' U R2 B2 D L2 U2 L2 B2 U' D'"
+    ]
+  },
+  {
+    "id": "OLL-39",
+    "subset": "OLL",
+    "group": "Lightning",
+    "name": "OLL 39",
+    "mode": "angle",
+    "baseAlg": "f' r U r' U' r' F r S",
+    "variants": [
+      {
+        "moves": "f' r U r' U' r' F r S",
+        "usagePct": 68,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "L F' L' U' L U F U' L'",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R U R' F' U' F U R U2 R'",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U R' L2 F R' F D F' D' F' R2 L2 U'",
+      "B' U L U2 R' U R U2 L' U2 B",
+      "D B' U' B' R' B U R B' D2 F2 D F2 D B2 D'"
+    ],
+    "previewSetup": "S' r' F' r U r U' r' f U"
+  },
+  {
+    "id": "OLL-40",
+    "subset": "OLL",
+    "group": "Lightning",
+    "name": "OLL 40",
+    "mode": "angle",
+    "baseAlg": "R' F R U R' U' F' U R",
+    "variants": [
+      {
+        "moves": "R' F R U R' U' F' U R",
+        "usagePct": 76,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "f R' F' R U R U' R' S'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U' F B' R' F R F2 B U' L' U' L U2",
+      "R' L U F U' F' L' U' R",
+      "L2 F2 L B2 L' F2 L B2 L2 U F U' F' L' U'"
+    ],
+    "previewSetup": "R' U' F U R U' R' F' R U'"
+  },
+  {
+    "id": "OLL-41",
+    "subset": "OLL",
+    "group": "Awkward",
+    "name": "OLL 41",
+    "mode": "angle",
+    "baseAlg": "R U R' U R U2 R' F R U R' U' F'",
+    "variants": [
+      {
+        "moves": "R U R' U R U2 R' F R U R' U' F'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb",
+        "note": "Sune F sexy F'"
+      },
+      {
+        "moves": "F U R2 D R' U' R D' R2 F'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R' F U F U' F' U R' L F2 R2 L'",
+      "F U2 R U2 R F2 U R2 U R2 U2 F2 R2 F'",
+      "L U L' B' R' U' R F' R2 D2 F' B' L2 D2 B2 R2"
+    ],
+    "previewSetup": "F U R U' R' F' R U2 R' U' R U' R' U2"
+  },
+  {
+    "id": "OLL-42",
+    "subset": "OLL",
+    "group": "Awkward",
+    "name": "OLL 42",
+    "mode": "angle",
+    "baseAlg": "R' U' R U' R' U2 R F R U R' U' F'",
+    "variants": [
+      {
+        "moves": "R' U' R U' R' U2 R F R U R' U' F'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "Antisune F sexy F'"
+      }
+    ],
+    "scrambles": [
+      "L' U' L F2 B' D R F2 R2 F2 D2 B2 L2 B2 D F2 B",
+      "F B2 D' F2 U2 F2 R2 F2 U2 F2 R' D F' B2 L U' L'",
+      "B L2 B' U' R L2 D' B U B2 R2 F2 D L2 U' R2 B2 R'"
+    ]
+  },
+  {
+    "id": "OLL-43",
+    "subset": "OLL",
+    "group": "P shape",
+    "name": "OLL 43",
+    "mode": "angle",
+    "baseAlg": "R' U' F' U F R",
+    "variants": [
+      {
+        "moves": "R' U' F' U F R",
+        "usagePct": 76,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "F' U' L' U L F",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U2 L' D B' U' B U L U L' D' L U",
+      "U2 L' U' L' B2 D' B' D L B' U L U2",
+      "U2 R' U' F2 B L F L' F B' U R U2"
+    ],
+    "previewSetup": "R' F' U' F U R U'"
+  },
+  {
+    "id": "OLL-44",
+    "subset": "OLL",
+    "group": "P shape",
+    "name": "OLL 44",
+    "mode": "angle",
+    "baseAlg": "F U R U' R' F'",
+    "variants": [
+      {
+        "moves": "F U R U' R' F'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U' L U F2 B' R' F' R F' B U' L' U",
+      "U' R' D' R' D B R2 U R B' U' R' U",
+      "U' R2 B R2 U F R' F' R2 B' U' R' U"
+    ],
+    "previewSetup": "F R U R' U' F' U2"
+  },
+  {
+    "id": "OLL-45",
+    "subset": "OLL",
+    "group": "T shape",
+    "name": "OLL 45",
+    "mode": "angle",
+    "baseAlg": "F R U R' U' F'",
+    "variants": [
+      {
+        "moves": "F R U R' U' F'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U L F R U2 B U B' R' U F' L' U'",
+      "F' B2 D L D' R2 F2 U2 B2 R B2 U2 F2 R2 F B2",
+      "R2 U F2 R2 F2 U2 F2 R2 F2 U R2 B' U' R' U R B"
+    ]
+  },
+  {
+    "id": "OLL-46",
+    "subset": "OLL",
+    "group": "C shape",
+    "name": "OLL 46",
+    "mode": "angle",
+    "baseAlg": "R' U' R' F R F' U R",
+    "variants": [
+      {
+        "moves": "R' U' R' F R F' U R",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U' B' U' B U B U L' U' B' U L",
+      "F R U' R' F' U' L' U2 L",
+      "R' U2 R U R' F' U F R"
+    ]
+  },
+  {
+    "id": "OLL-47",
+    "subset": "OLL",
+    "group": "L shape",
+    "name": "OLL 47",
+    "mode": "angle",
+    "baseAlg": "F' L' U' L U L' U' L U F",
+    "variants": [
+      {
+        "moves": "F' L' U' L U L' U' L U F",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U2 B' R' U' R U B R U2 R2 F2 L D2 R' D2 R2 F2 L'",
+      "F' L' U' L U F R U2 R2 F2 L D2 R' D2 R2 F2 L' U2",
+      "L' B2 L2 U2 L' B2 R' U2 R2 B2 R' U2 F' L' U' L U F"
+    ]
+  },
+  {
+    "id": "OLL-48",
+    "subset": "OLL",
+    "group": "L shape",
+    "name": "OLL 48",
+    "mode": "angle",
+    "baseAlg": "F R U R' U' R U R' U' F'",
+    "variants": [
+      {
+        "moves": "F R U R' U' R U R' U' F'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U F L' U' B U R2 L B2 R2 F' B2 U2 B2 U B'",
+      "F R U R' U' F' R U2 R2 F2 L D2 R' D2 R2 F2 L' U2",
+      "L' B2 L2 U2 L' B2 R' U2 R2 B2 R' U2 F R U R' U' F'"
+    ]
+  },
+  {
+    "id": "OLL-49",
+    "subset": "OLL",
+    "group": "L shape",
+    "name": "OLL 49",
+    "mode": "angle",
+    "baseAlg": "r U' r2 U r2 U r2 U' r",
+    "variants": [
+      {
+        "moves": "r U' r2 U r2 U r2 U' r",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "B2 R2 B R2 B2 L' B' R L U2 R'",
+      "R' U2 R L B U2 F U2 F' B' L'",
+      "L' F2 L2 B L2 F2 B' R L U2 R'"
+    ],
+    "previewSetup": "r' U r2 U' r2 U' r2 U r' U2"
+  },
+  {
+    "id": "OLL-50",
+    "subset": "OLL",
+    "group": "L shape",
+    "name": "OLL 50",
+    "mode": "angle",
+    "baseAlg": "r' U r2 U' r2 U' r2 U r'",
+    "variants": [
+      {
+        "moves": "r' U r2 U' r2 U' r2 U r'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "F2 R2 F' R2 F2 L F R' L' U2 R",
+      "R U2 R' L' F' U2 B' U2 F B L",
+      "L B' U2 F R' U R F' U2 B L' U'"
+    ]
+  },
+  {
+    "id": "OLL-51",
+    "subset": "OLL",
+    "group": "Line",
+    "name": "OLL 51",
+    "mode": "angle",
+    "baseAlg": "F U R U' R' U R U' R' F'",
+    "variants": [
+      {
+        "moves": "F U R U' R' U R U' R' F'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U F U F2 L' U' L U L2 U' L2 U L2 D' L2 D F U2",
+      "D2 B U' B2 U2 F B2 R2 B2 R2 L' U' B' U L F' U' D2",
+      "F U R U' R' F' R U2 R2 F2 L D2 R' D2 R2 F2 L' U2"
+    ],
+    "previewSetup": "F R U R' U' R U R' U' F' U2"
+  },
+  {
+    "id": "OLL-52",
+    "subset": "OLL",
+    "group": "Line",
+    "name": "OLL 52",
+    "mode": "angle",
+    "baseAlg": "R' F' U' F U' R U R' U R",
+    "variants": [
+      {
+        "moves": "R' F' U' F U' R U R' U R",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U2 L' U' B' U2 B U2 B' U2 B U L",
+      "B' L' U' B' U B' R2 B' L B U2 B R2 B' U2 R2 B'",
+      "F L2 U2 F L2 F' U2 F' R' F L2 F U' F U R F"
+    ],
+    "previewSetup": "R' U' R U' R' U F' U F R U2"
+  },
+  {
+    "id": "OLL-53",
+    "subset": "OLL",
+    "group": "L shape",
+    "name": "OLL 53",
+    "mode": "angle",
+    "baseAlg": "r' U' R U' R' U R U' R' U2 r",
+    "variants": [
+      {
+        "moves": "r' U' R U' R' U R U' R' U2 r",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "Double wide antisune"
+      }
+    ],
+    "scrambles": [
+      "U F' U2 F U2 F U R' U' F2 U F R U2",
+      "R' F R F' U2 F R' F2 L F2 R F2 L2 U2 L F",
+      "B' R' U' R2 U B U' B2 R F2 L D2 L' F2 R2 B2 U"
+    ]
+  },
+  {
+    "id": "OLL-54",
+    "subset": "OLL",
+    "group": "L shape",
+    "name": "OLL 54",
+    "mode": "angle",
+    "baseAlg": "r U R' U R U' R' U R U2 r'",
+    "variants": [
+      {
+        "moves": "r U R' U R U' R' U R U2 r'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "Double wide sune"
+      }
+    ],
+    "scrambles": [
+      "U' B U2 B' U2 B' U' R U B2 U' B' R' U2",
+      "L2 F2 L U2 R L2 U2 R2 F L2 F R F' L F",
+      "R B' R' F R2 F' R2 B2 R U2 R B2 R' B2 R' B'"
+    ]
+  },
+  {
+    "id": "OLL-55",
+    "subset": "OLL",
+    "group": "Line",
+    "name": "OLL 55",
+    "mode": "angle",
+    "baseAlg": "R' F U R U' R2 F' R2 U R' U' R",
+    "variants": [
+      {
+        "moves": "R' F U R U' R2 F' R2 U R' U' R",
+        "usagePct": 61,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R U2 R2 U' R U' R' U2 F R F'",
+        "usagePct": 22,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R' F R U R U' R2 F' R2 U' R' U R U R'",
+        "usagePct": 10,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "F U' R2 D R' U2 R D' R2 U F'",
+        "usagePct": 5,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "F U2 R U2 R U B2 U R2 U' R2 U' B2 R2 F'",
+      "U2 F U2 F' U2 F' L2 F L2 U B' R' U R B",
+      "R2 F2 L2 F L2 F R2 B U2 B' U B' R' U R B"
+    ],
+    "previewSetup": "R' U R U' R2 F R2 U R' U' F' R U"
+  },
+  {
+    "id": "OLL-56",
+    "subset": "OLL",
+    "group": "Line",
+    "name": "OLL 56",
+    "mode": "angle",
+    "baseAlg": "r U r' U R U' R' U R U' R' r U' r'",
+    "variants": [
+      {
+        "moves": "r U r' U R U' R' U R U' R' r U' r'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "F R U R' U' R F' r U R' U' r'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "B' R' U' F' U2 F' U2 F2 U F2 U F2 U' R B",
+      "R' F R' U F' R2 F U' F' U2 R2 B' R2 B U2 R2",
+      "U' L' B' R B' L U2 F2 L2 D2 L2 F2 U' R2 U R2 U' R'"
+    ]
+  },
+  {
+    "id": "OLL-57",
+    "subset": "OLL",
+    "group": "Corners oriented",
+    "name": "OLL 57",
+    "mode": "angle",
+    "baseAlg": "S R' F R S' R' F' R",
+    "variants": [
+      {
+        "moves": "S R' F R S' R' F' R",
+        "usagePct": 76,
+        "usageSource": "speedcubedb",
+        "note": "Inverse of OLL 28, Can be written as commutator [S, R' F R]"
+      },
+      {
+        "moves": "R U R' U' M' U R U' r'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "B' U F' L F L' U' B L' U L U'",
+      "F R U' R' U2 R B U B' R' F' U2",
+      "U R L' F' L2 F R L' U' L2 U R2 L2 U'"
+    ],
+    "previewSetup": "R' F R S R' F' R S' U"
+  }
+]

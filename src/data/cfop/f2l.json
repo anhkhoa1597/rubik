@@ -1,0 +1,2833 @@
+[
+  {
+    "id": "F2L-1",
+    "subset": "F2L",
+    "group": "Basic insert",
+    "name": "F2L 1",
+    "mode": "slot",
+    "baseAlg": "U R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "F' L F L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U f R' f'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U L U' L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R U' R2 D R2 U2 R' U2 R2 D' R2 U",
+      "F2 B2 L D R2 L U' B2 U F2 B2 D' B2 D R2 L2 U'",
+      "D2 B D' B U' B' D B' U' D2 L2 U2 R' D2 B2 R U2 L' D2 L' U2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R U' R2 D R2 U2 R' U2 R2 D' R2 U",
+        "F2 B2 L D R2 L U' B2 U F2 B2 D' B2 D R2 L2 U'",
+        "D2 B D' B U' B' D B' U' D2 L2 U2 R' D2 B2 R U2 L' D2 L' U2"
+      ],
+      "FL": [
+        "U' F2 R' F' R U F'",
+        "L B L2 F' B' L F B L2 B'",
+        "R' U2 B2 R' L' B2 R2 D2 B L F2 U2 R2 L2 D2 R2 B2 L2 F'"
+      ],
+      "BR": [
+        "U2 F U F' U F U2 F' U2 B U2 B' U2",
+        "F2 D B2 D' F2 D B2 D' F2 U2 R' F' U F U2 R U' F2",
+        "R' B2 R' L U2 L F D F L2 B2 U L2 D R2 L2 U' B2 R2"
+      ],
+      "BL": [
+        "U B L2 D L D' B' L U'",
+        "U2 F R2 L2 D2 R2 L2 U2 F' U2 D2 F' L' U L U' D' L D'",
+        "U' L2 D' F' U R2 U' B2 U' R2 F2 L2 U' L2 U L D' L F' D L'"
+      ]
+    }
+  },
+  {
+    "id": "F2L-2",
+    "subset": "F2L",
+    "group": "Basic insert",
+    "name": "F2L 2",
+    "mode": "slot",
+    "baseAlg": "F R' F' R",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "F R' F' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U' L' U L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U' R' U R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U' f' L f",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R U' B' R B R2 U",
+      "U2 L' B L F' L2 B' L2 F U2 F' U2 F U2",
+      "B R' B L U2 L' F B' R' F' U2 B U2 B2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R U' B' R B R2 U",
+        "U2 L' B L F' L2 B' L2 F U2 F' U2 F U2",
+        "B R' B L U2 L' F B' R' F' U2 B U2 B2"
+      ],
+      "FL": [
+        "L2 U' L2 D F2 D' F2 U L D' L D L2",
+        "U' R U R' U R F2 D2 R D2 R' D2 L D2 F2 L'",
+        "F2 L' B2 R' U' L2 F' L2 F' U2 F' L2 B2 R2 F' B2 D L' U2 R"
+      ],
+      "BR": [
+        "U F' U' F2 U F2 U' F R L' U2 B2 R' B2 L U2",
+        "F2 D2 B2 L U' D' R2 D L' D R2 L2 U' L2 D F2 B2",
+        "L' U R2 D' B L2 B' R2 B L2 B' R2 F2 U2 F2 D R2 L F2 R' F2"
+      ],
+      "BL": [
+        "L U2 R' F' U' F U R U2 L'",
+        "U R' F' L2 F L U D' L2 D F2 U' F2 L' U' R",
+        "B2 R U' B' D B' L U' L D B2 R' B2 D2 L B2 R B2 L2 U2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-3",
+    "subset": "F2L",
+    "group": "Basic insert",
+    "name": "F2L 3",
+    "mode": "slot",
+    "baseAlg": "F' U' F",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "F' U' F",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L' U' L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "f' L' f",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "B U2 F' B' U' F B U2 B'",
+      "R2 B' D B U' B2 D' B2 U R2 U' R2 U R2 U",
+      "D' F2 U F' D F' U2 F D2 F' D2 B R2 B' U2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "B U2 F' B' U' F B U2 B'",
+        "R2 B' D B U' B2 D' B2 U R2 U' R2 U R2 U",
+        "D' F2 U F' D F' U2 F D2 F' D2 B R2 B' U2"
+      ],
+      "FL": [
+        "L F' D' L D L2 F U",
+        "F2 R F2 L' U2 R' U' R U2 L F2 R' F2",
+        "R D' F2 R2 U2 B2 R2 F2 R2 L2 U2 F2 R2 D' R' L' U' L"
+      ],
+      "BR": [
+        "L F2 R2 U2 R2 F2 R2 U2 F2 R L' U' R",
+        "B2 L' D L U' L2 D' L2 U B2 U' B2 U B2 U",
+        "L D2 R' L' U' F2 L2 D2 B2 R' L' D2 F2 D2 L'"
+      ],
+      "BL": [
+        "F U2 R2 L2 F' B' D' F B R2 L2 U2 F'",
+        "B U D R2 D2 F2 U2 L2 U2 F2 R2 D B",
+        "R2 D L2 U' F' D F' U' R2 L2 D R2 U' R2 D B2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-4",
+    "subset": "F2L",
+    "group": "Basic insert",
+    "name": "F2L 4",
+    "mode": "slot",
+    "baseAlg": "R U R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R U R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "F U F'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "f R f'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "F' U2 L' U' L F U2",
+      "L' U2 R L U R' L' U2 L",
+      "R U R' L F2 U2 L2 F2 L2 U2 L2 F2 L"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "F' U2 L' U' L F U2",
+        "L' U2 R L U R' L' U2 L",
+        "R U R' L F2 U2 L2 F2 L2 U2 L2 F2 L"
+      ],
+      "FL": [
+        "L' U2 B' U' B L U2",
+        "F U F' B' U' F B U2 F' B' U' B",
+        "R2 B2 L2 B2 U R2 D' F2 D F2 U' R2 B' D' B' L2 B2 R2"
+      ],
+      "BR": [
+        "U' L2 U B2 D' B' U' B D B2 U' L2 U",
+        "B' U' D L2 D F2 U2 R2 U2 F2 D2 L2 B'",
+        "R' D2 B2 L' F2 L2 F' L2 U2 D2 R2 B' R2 B2 R' F U' F R U2"
+      ],
+      "BL": [
+        "B' U2 R' U' R B U2",
+        "L U R2 U2 R2 U2 L' U2 R2 U2 R2 U2",
+        "R' D2 R L U F2 R2 D2 B2 R L D2 F2 D2 R"
+      ]
+    }
+  },
+  {
+    "id": "F2L-5",
+    "subset": "F2L",
+    "group": "Split",
+    "name": "F2L 5",
+    "mode": "slot",
+    "baseAlg": "U' R U R' U2 R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' R U R' U2 R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U2 F R U R' U2 F'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U' R' F R U R' U' F' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U' L U L' U2 L U' L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R U' R' F' U L' U' L U2 L' U2 L F",
+      "F2 B2 D B2 U2 R' F2 R' B2 L2 D2 F2 L2 D' F2 B2 U",
+      "U D2 R B2 L' F2 L U R2 L2 U F2 U' D' L2 U2 R"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R U' R' F' U L' U' L U2 L' U2 L F",
+        "F2 B2 D B2 U2 R' F2 R' B2 L2 D2 F2 L2 D' F2 B2 U",
+        "U D2 R B2 L' F2 L U R2 L2 U F2 U' D' L2 U2 R"
+      ],
+      "FL": [
+        "F U2 F' U2 L' U' L F U2 F' U2",
+        "D F U2 F' U2 L' U' L D' F U2 F' U2",
+        "L2 B L2 B L2 F2 D2 B' D2 F2 L U' L' B L2 B2"
+      ],
+      "BR": [
+        "F2 R' F' U F2 B2 L F L' F2 B2 R F2",
+        "R' F B R' F' R B U B2 R2 D B2 D' B2 R'",
+        "B' U2 R2 F2 L2 D L2 F2 R2 U' B2 U B' R' U R U'"
+      ],
+      "BL": [
+        "L U' L' B' U R' U' R U2 R' U2 R B",
+        "R B2 R U B2 U F2 D2 L D2 F2 U2 B2 R' U",
+        "U D2 L F2 R' B2 R U R2 U2 L2 U' D' B2 U R2 L"
+      ]
+    }
+  },
+  {
+    "id": "F2L-6",
+    "subset": "F2L",
+    "group": "Split",
+    "name": "F2L 6",
+    "mode": "slot",
+    "baseAlg": "U' r U' R' U R U r'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' r U' R' U R U r'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "F2 R U R' U' F2",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U R' U' R U R' U2 R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U' l U' L' U L U l'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "U' R B' R F2 D B D2 L2 D F2 R2 U' B2",
+      "R L F R' F' R' U2 D2 R' U2 R U2 D2 L' U'",
+      "F L2 B L2 U2 F' U2 F U2 L2 B L' F' L B2 L2 F' U"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "U' R B' R F2 D B D2 L2 D F2 R2 U' B2",
+        "R L F R' F' R' U2 D2 R' U2 R U2 D2 L' U'",
+        "F L2 B L2 U2 F' U2 F U2 L2 B L' F' L B2 L2 F' U"
+      ],
+      "FL": [
+        "L' U2 B2 R' U' R U B2 L U2",
+        "R' B2 L D2 R' D R D L' B2 R",
+        "B2 D L D' R2 F2 U2 B2 R B2 U2 F2 R2 B2"
+      ],
+      "BR": [
+        "F2 D R D' R F2 R' U2 R U2 F2 R' F2",
+        "U2 R' B2 R F2 L D2 L' F2 B2 U2 R U' L U' L'",
+        "L U2 B2 L' D2 L2 D2 L' D2 L' D2 B2 L' U' L U' L'"
+      ],
+      "BL": [
+        "D' F' B2 L2 B L B2 L F U2 B2 U D",
+        "U' L F' L B2 D F D2 R2 D B2 L2 U' F2",
+        "R L B L' B' R' F2 B2 R' D2 R F2 B2 L' U'"
+      ]
+    }
+  },
+  {
+    "id": "F2L-7",
+    "subset": "F2L",
+    "group": "Split",
+    "name": "F2L 7",
+    "mode": "slot",
+    "baseAlg": "U' R U2 R' U' R U2 R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' R U2 R' U' R U2 R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "F U R U2 R' U F'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "r U2 R2 U' R2 U' r'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U' L U2 L' U2 L U' L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R B2 D L2 U2 D R F2 R' D2 B2 L2 B2 R' U2 L2",
+      "U' F2 U2 R' F2 R U2 R2 U2 F2 U F2 U R2 F2 U",
+      "D2 R B2 U B2 U R F2 L' B2 R' F2 L2 D2 R' F2 L'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R B2 D L2 U2 D R F2 R' D2 B2 L2 B2 R' U2 L2",
+        "U' F2 U2 R' F2 R U2 R2 U2 F2 U F2 U R2 F2 U",
+        "D2 R B2 U B2 U R F2 L' B2 R' F2 L2 D2 R' F2 L'"
+      ],
+      "FL": [
+        "B L' U L2 U' L' B'",
+        "U' R U B' U' R' U F2 R2 B R2 F2",
+        "F2 U2 F' U2 F' L2 F L2 F' L' U L2 U' L'"
+      ],
+      "BR": [
+        "L F' L' B2 L2 F L2 B2",
+        "U2 R B' R' F' D2 F U2 F' D2 F U2 B U2",
+        "D2 L F' L' F' R2 B R2 B' D2 F D2 F D2"
+      ],
+      "BL": [
+        "L' F' L2 D2 F' R2 D2 B' D2 R2 D2 F2 L' F' L F U2",
+        "F U R2 D B2 D' R2 B2 D' R2 D B2 U L U2 L' F'",
+        "R B2 U' B2 U' L2 U' B2 U' B2 U2 L' U L' U' R' U2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-8",
+    "subset": "F2L",
+    "group": "Split",
+    "name": "F2L 8",
+    "mode": "slot",
+    "baseAlg": "y' R' U2 R U R' U2 R y",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "y' R' U2 R U R' U2 R y",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U L' U2 L U L' U2 L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U R' U2 R U R' U2 R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "l' U2 L2 U L2 U l",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "F' B U' F' L2 U' L2 U L2 D' L2 D F2 B'",
+      "R2 D B U' F U2 R2 F2 R2 B2 D2 B R2 F R2 D",
+      "U F U F2 U F U2 F L2 D2 B' R2 B D2 L2 U2 F'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "F' B U' F' L2 U' L2 U L2 D' L2 D F2 B'",
+        "R2 D B U' F U2 R2 F2 R2 B2 D2 B R2 F R2 D",
+        "U F U F2 U F U2 F L2 D2 B' R2 B D2 L2 U2 F'"
+      ],
+      "FL": [
+        "R2 U R2 D' F2 L2 F2 U' B2 D R F2 R D' B2 D",
+        "L' B2 D' R2 U2 D' L' F2 L D2 B2 R2 B2 L U2 R2",
+        "U F2 U2 R U2 R' U2 R2 U' F2 U R2 U F2 D R2 D'"
+      ],
+      "BR": [
+        "R' F2 D' L2 U2 D' R' B2 R D2 F2 L2 F2 R U2 L2",
+        "U B2 U2 R B2 R U' R2 F2 U2 R2 D' R2 F2 D' B2 D2",
+        "D2 R' F2 U' F2 U R U2 D2 R B2 R' B2 R B2 R' U2"
+      ],
+      "BL": [
+        "R' F R B2 R2 F' R2 B2",
+        "U2 L' B L F D2 F' U2 F D2 F' U2 B' U2",
+        "D2 R' F R F L2 B' L2 B D2 F' D2 F' D2"
+      ]
+    },
+    "previewSetup": "y' R' U2 R U' R' U2 R y U'"
+  },
+  {
+    "id": "F2L-9",
+    "subset": "F2L",
+    "group": "Split",
+    "name": "F2L 9",
+    "mode": "slot",
+    "baseAlg": "U' R U' R' U F' U' F",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' R U' R' U F' U' F",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U L' U' L U' L' U' L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U R' U' R U' R' U' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "y' U L' U' L U' L' U' L y",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "F' U2 L' U B L' B' L2 U2 F U",
+      "D R2 U R2 D' F2 U' F U2 F L F2 L'",
+      "U F2 U F2 U' F2 U' F U2 F L F2 L'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "F' U2 L' U B L' B' L2 U2 F U",
+        "D R2 U R2 D' F2 U' F U2 F L F2 L'",
+        "U F2 U F2 U' F2 U' F U2 F L F2 L'"
+      ],
+      "FL": [
+        "L' B U2 B' R2 F R2 F' U' L F' U F",
+        "B2 D2 F2 L2 F2 L B2 R2 F2 L U2 B2 D' R' F2 B2 L2",
+        "F2 U2 L2 B2 R U2 D2 B2 L' D2 B2 U2 D R' F2 B2 L2"
+      ],
+      "BR": [
+        "R' B L2 B' L2 F U2 F' U' R B' U B",
+        "F2 D2 B2 L2 F2 R B2 R2 B2 R U2 F2 D' L' F2 B2 R2",
+        "L' B2 U2 F2 R F2 R D2 L2 B2 U2 R' D L' F2 B2 R2"
+      ],
+      "BL": [
+        "B' U' B' U2 B2 L' D' L2 U L2 D' B2 D2 B2 L",
+        "R2 D2 L2 B2 L2 B R2 F2 L2 B U2 R2 D' F' R2 L2 B2",
+        "F' L2 U2 R2 B R2 F L2 F2 U2 R2 F' D F' R2 L2 B2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-10",
+    "subset": "F2L",
+    "group": "Split",
+    "name": "F2L 10",
+    "mode": "slot",
+    "baseAlg": "U' R U R' U R U R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' R U R' U R U R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "F U' R U R' U2 F'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R2 U' F' U F R2",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U' L U L' U L U L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R B' U2 B L2 F' L2 F U R' F U' F'",
+      "L F2 U2 B2 R' B2 R' D2 L2 F2 U2 R D' L F2 B2 R2",
+      "F2 U2 R2 B2 L' U2 D2 B2 R D2 B2 U2 D' L F2 B2 R2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R B' U2 B L2 F' L2 F U R' F U' F'",
+        "L F2 U2 B2 R' B2 R' D2 L2 F2 U2 R D' L F2 B2 R2",
+        "F2 U2 R2 B2 L' U2 D2 B2 R D2 B2 U2 D' L F2 B2 R2"
+      ],
+      "FL": [
+        "F U2 R' F D R' D' R2 F2",
+        "U' F L F2 R' F2 R F U F' U' L' U' F'",
+        "B' R2 F2 D2 F2 R2 B2 U2 L2 B' U F' L F L' U'"
+      ],
+      "BR": [
+        "L2 B' D' B U2 R2 F2 L2 U' L2 F2 R2 U2 L2",
+        "F R2 F' R2 L2 F D2 B' D2 F' D' B D L2",
+        "U B2 R2 D B2 D' F2 B2 U B' U' F2 B R2 U' B2"
+      ],
+      "BL": [
+        "L B' R2 B R2 F' U2 F U L' B U' B'",
+        "R B2 U2 F2 L' F2 R' B2 R2 U2 F2 R D' R F2 B2 L2",
+        "F2 D2 B2 L2 B2 L' F2 R2 B2 L' U2 F2 D R F2 B2 L2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-11",
+    "subset": "F2L",
+    "group": "Connected",
+    "name": "F2L 11",
+    "mode": "slot",
+    "baseAlg": "U' R U2 R' U F' U' F",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' R U2 R' U F' U' F",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L' U L U' L' U L U2 L' U L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U R U' R' U R U2 R' U R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U' L U2 L' U f' L' f",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "F' R U B' U' R' U F2 R2 B R2 F' U2",
+      "R U' R' B' R' U R2 U2 B2 R' B2 L U2 L' U' B",
+      "U F2 U' F' L F2 L' U F2 B' R2 D2 F' D2 B R2 U2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "F' R U B' U' R' U F2 R2 B R2 F' U2",
+        "R U' R' B' R' U R2 U2 B2 R' B2 L U2 L' U' B",
+        "U F2 U' F' L F2 L' U F2 B' R2 D2 F' D2 B R2 U2"
+      ],
+      "FL": [
+        "U2 F2 R U R' F2 D R2 U2 D' L2 D R2 D' L2 U'",
+        "L' B U B' L U F U2 F' B2 L2 B' L2 U2 B' U2",
+        "R U F2 D R' D B2 L' B2 D2 R2 U2 R' U2 R F2 R2"
+      ],
+      "BR": [
+        "R' U R' U2 R2 B' U B2 D' R2 D R2 B'",
+        "U F2 U2 F2 R' F2 U2 F2 U' R2 U' R2 U2 R2 U' R'",
+        "L U B2 D L' D F2 R' F2 D2 L2 U2 L' U2 L B2 L2"
+      ],
+      "BL": [
+        "B2 R2 D2 L2 F' L2 D2 R2 U B U' R B2 R' U",
+        "F' B' U2 R2 D2 B' L2 D2 R2 U B U' R B2 R' U",
+        "R B2 U2 R2 F2 L2 B2 D B2 D L2 F U2 F U2 R U"
+      ]
+    }
+  },
+  {
+    "id": "F2L-12",
+    "subset": "F2L",
+    "group": "Connected",
+    "name": "F2L 12",
+    "mode": "slot",
+    "baseAlg": "R U' R' U R U' R' U2 R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R U' R' U R U' R' U2 R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U L' U2 L U' F U F'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U R' U2 R U' f R f'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U' L' U L U' L' U2 L U' L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R U' R U2 R2 F U' F2 D R2 D' R2 F",
+      "U2 F2 L' U' L F2 D' L2 U2 D R2 D' L2 D R2 U",
+      "L' U' F2 D' L D' B2 R B2 D2 L2 U2 L U2 L' F2 L2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R U' R U2 R2 F U' F2 D R2 D' R2 F",
+        "U2 F2 L' U' L F2 D' L2 U2 D R2 D' L2 D R2 U",
+        "L' U' F2 D' L D' B2 R B2 D2 L2 U2 L U2 L' F2 L2"
+      ],
+      "FL": [
+        "U F' U' F' L F L' F2 U' F2 U2 F",
+        "F2 R2 D2 L2 B L2 D2 R2 U' F' U R' F2 R U'",
+        "B2 L2 U2 R2 F2 B' L2 D2 R2 U' F' U R' F2 R U'"
+      ],
+      "BR": [
+        "R' U R' F R F' U R U'",
+        "U B' U' B' R B R' B2 U' B2 U2 B",
+        "B R' U' F U R U' B2 R2 F' R2 B U2"
+      ],
+      "BL": [
+        "L U' L U2 L2 B U' B2 D L2 D' L2 B",
+        "U' F2 U2 F2 L F2 U2 F2 U L2 U L2 U2 L2 U L",
+        "R' U' B2 D' R D' F2 L F2 D2 R2 U2 R U2 R' B2 R2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-13",
+    "subset": "F2L",
+    "group": "Connected",
+    "name": "F2L 13",
+    "mode": "slot",
+    "baseAlg": "y' U R' U R U' R' U' R y",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "y' U R' U R U' R' U' R y",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U L' U L U' L' U' L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U R' U R U' R' U' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "y' U L' U L U' L' U' L y",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "F2 U' F U F R2 L2 B D2 B' R2 L2 F U",
+      "R U R' U' F R' F U B2 U' F2 U B2 U' R",
+      "U L2 F U2 L2 U B' R2 F2 U' L2 U' F2 U2 B2 D R2 B'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "F2 U' F U F R2 L2 B D2 B' R2 L2 F U",
+        "R U R' U' F R' F U B2 U' F2 U B2 U' R",
+        "U L2 F U2 L2 U B' R2 F2 U' L2 U' F2 U2 B2 D R2 B'"
+      ],
+      "FL": [
+        "L2 U' L U L F2 B2 R D2 R' F2 B2 L U",
+        "F U F' U' L F' L U R2 U' L2 U R2 U' F",
+        "R2 D2 R' B2 R D B2 D R2 L2 U L2 F2 L2 U2 F2 L'"
+      ],
+      "BR": [
+        "R2 U' R U R F2 B2 L D2 L' F2 B2 R U",
+        "B U B' U' R B' R U L2 U' R2 U L2 U' B",
+        "D R2 U' D2 R' D2 R' U2 F2 D' F2 R2 L2 D2 L2 D R2"
+      ],
+      "BL": [
+        "B2 U' B U B R2 L2 F D2 F' R2 L2 B U",
+        "L D2 L B L2 B' L U L2 U' L2 U D2 L' U'",
+        "R2 F' B2 U2 F' U R2 U R2 U2 F2 U' R2 B2 R2 B2 U2 B'"
+      ]
+    }
+  },
+  {
+    "id": "F2L-14",
+    "subset": "F2L",
+    "group": "Connected",
+    "name": "F2L 14",
+    "mode": "slot",
+    "baseAlg": "U' R U' R' U R U R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' R U' R' U R U R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "y U' L U' L' U L U L' y'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "y U' R U' R' U R U R' y'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U' L U' L' U L U L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R2 U R' U' R' F2 B2 L' D2 L F2 B2 R' U'",
+      "F' U' F U R' F R' U' L2 U R2 U' L2 U F'",
+      "D' R2 U D2 R D2 R U2 B2 D B2 R2 L2 D2 L2 D' R2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R2 U R' U' R' F2 B2 L' D2 L F2 B2 R' U'",
+        "F' U' F U R' F R' U' L2 U R2 U' L2 U F'",
+        "D' R2 U D2 R D2 R U2 B2 D B2 R2 L2 D2 L2 D' R2"
+      ],
+      "FL": [
+        "F2 U F' U' F2 R2 F D2 L2 U2 B L2 U D2",
+        "L' U' L U F' L F' U' B2 U F2 U' B2 U L'",
+        "D' F2 U D2 F D2 F U2 R2 D R2 F2 B2 D2 B2 D' F2"
+      ],
+      "BR": [
+        "B2 U B' U' B' R2 L2 F' D2 F R2 L2 B' U'",
+        "R' U' R U B' R B' U' F2 U B2 U' F2 U R'",
+        "F2 D2 F L2 F R2 U' F2 B2 D F2 U' R2 B2 R2 U2 B'"
+      ],
+      "BL": [
+        "L2 U L' U' L' F2 B2 R' D2 R F2 B2 L' U'",
+        "B' U' B U L' B L' U' R2 U L2 U' R2 U B'",
+        "R2 D2 R F2 R B2 U' R2 L2 D R2 U' B2 L2 B2 U2 L'"
+      ]
+    }
+  },
+  {
+    "id": "F2L-15",
+    "subset": "F2L",
+    "group": "Connected",
+    "name": "F2L 15",
+    "mode": "slot",
+    "baseAlg": "R U R' U2 R U' R' U R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R U R' U2 R U' R' U R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L' U L U2 F U F'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U R U2 f R f'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U L' U2 L U' L' U L U' L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R F2 R F2 U2 R' U2 R F2 R' D R' D' F2 U' R'",
+      "U F2 R2 U' L' U L B2 D2 R' L2 B2 U2 L' U2 R' F2",
+      "F2 U2 L' U' R2 U' L' D2 L2 U' L2 B2 D' R2 D' L2 U"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R F2 R F2 U2 R' U2 R F2 R' D R' D' F2 U' R'",
+        "U F2 R2 U' L' U L B2 D2 R' L2 B2 U2 L' U2 R' F2",
+        "F2 U2 L' U' R2 U' L' D2 L2 U' L2 B2 D' R2 D' L2 U"
+      ],
+      "FL": [
+        "F U' R U' R' U2 F'",
+        "L' U2 B' U' B U' L",
+        "L' F' L2 B D2 B' D2 F D2 F' D' F D' L'"
+      ],
+      "BR": [
+        "B U' L U' L' U2 B'",
+        "R' U2 F' U' F U' R",
+        "U L D2 L' U2 L D2 L' B2 L' B2 R' B L B' R U"
+      ],
+      "BL": [
+        "U F2 R2 D' L' D L B2 R' B2 R' F2 U2 L",
+        "L B2 R D2 B2 L' B2 L D2 R' D L' D' B2 U' L'",
+        "B2 U2 R' U' L2 U' R' D2 R2 U' R2 F2 D' L2 D' R2 U"
+      ]
+    }
+  },
+  {
+    "id": "F2L-16",
+    "subset": "F2L",
+    "group": "Connected",
+    "name": "F2L 16",
+    "mode": "slot",
+    "baseAlg": "R U' R' U2 F' U' F",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R U' R' U2 F' U' F",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "F U' R U' R' U2 F'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U' R U2 R' U R U' R' U R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U' L' U2 f' L' f",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "F' U L' U L U2 F",
+      "R U2 B U B' U R'",
+      "U' L' D2 L U2 L' D2 L F2 L F2 R F' L' F R' U'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "F' U L' U L U2 F",
+        "R U2 B U B' U R'",
+        "U' L' D2 L U2 L' D2 L F2 L F2 R F' L' F R' U'"
+      ],
+      "FL": [
+        "L' U B' U B U2 L",
+        "U' B' D2 B U2 B' D2 B L2 B L2 F L' B' L F' U'",
+        "B2 L' U B' U B U2 B2 R B2 L B2 R' U2 R' U2 R"
+      ],
+      "BR": [
+        "U' F2 L2 D R D' R' B2 L B2 L F2 U2 R'",
+        "R' B2 R' B2 U2 R U2 R' B2 R D' R D B2 U R",
+        "B2 U2 L U R2 U L D2 L2 U L2 F2 D R2 D L2 U'"
+      ],
+      "BL": [
+        "B' U R' U R U2 B",
+        "L U2 F U F' U L'",
+        "B D L' D R F2 R' D2 L B2 R' U2 R B"
+      ]
+    }
+  },
+  {
+    "id": "F2L-17",
+    "subset": "F2L",
+    "group": "Connected",
+    "name": "F2L 17",
+    "mode": "slot",
+    "baseAlg": "R U2 R' U' R U R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R U2 R' U' R U R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "y R U2 R' U' R U R' y'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U2 F R U R' U' F' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U2 L' U' L U L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R U' B U2 L U L' B' R'",
+      "U R F2 D2 L B2 D2 R2 D' L' D R2 F2",
+      "D R D' R U L2 B2 U R2 U' B2 D L2 F2 U R'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R U' B U2 L U L' B' R'",
+        "U R F2 D2 L B2 D2 R2 D' L' D R2 F2",
+        "D R D' R U L2 B2 U R2 U' B2 D L2 F2 U R'"
+      ],
+      "FL": [
+        "U F D2 L2 F U2 F' B D2 B2 D' F' D B2 R2",
+        "B' U D' R2 D' F' U F' U2 R2 D2 B2 U2 L2 B'",
+        "R2 B' R2 F' L2 F B R2 D B' D F' L2 B R2 F"
+      ],
+      "BR": [
+        "R' U2 B U L U' L' B' R",
+        "L' B R' D2 R' L2 F' L F2 U' R2 D2 R2 U F2 R2 F2 L2",
+        "B' D' R2 U R2 U2 R2 F2 U' D' F2 L' F' L D2 R2 B U"
+      ],
+      "BL": [
+        "U2 D2 R U' R' U F2 D2 B2 L' D2 F2 R' U2 D2",
+        "D L D' L U R2 F2 U L2 U' F2 D R2 B2 U L'",
+        "L D' B2 U' B2 D L U2 F2 R2 B2 D2 B2 R2 F2 U"
+      ]
+    }
+  },
+  {
+    "id": "F2L-18",
+    "subset": "F2L",
+    "group": "Connected",
+    "name": "F2L 18",
+    "mode": "slot",
+    "baseAlg": "y' R' U2 R U R' U' R y",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "y' R' U2 R U R' U' R y",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L' U2 L U L' U' L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U2 R U R' U' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U2 F' L' U' L U F L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R2 B2 D' R2 D' F2 D R2 B2 U' B' D B R2 L2 U'",
+      "D' F' D F' U' B2 L2 U' F2 U L2 D' B2 R2 U' F",
+      "U2 B' U2 F' U' B U L2 F U2 F' U2 B L2 B' U2 F"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R2 B2 D' R2 D' F2 D R2 B2 U' B' D B R2 L2 U'",
+        "D' F' D F' U' B2 L2 U' F2 U L2 D' B2 R2 U' F",
+        "U2 B' U2 F' U' B U L2 F U2 F' U2 B L2 B' U2 F"
+      ],
+      "FL": [
+        "U' L' F2 D2 R' B2 D2 L2 D R D' L2 F2",
+        "L2 U2 R U' B2 R D2 L' D2 R' B2 L2 U R' L",
+        "D' L' D L' U' R2 B2 U' L2 U B2 D' R2 F2 U' L"
+      ],
+      "BR": [
+        "L' B2 R L' D' R D R' L B2 R2 L U2 R",
+        "D' R' D R' U' L2 F2 U' R2 U F2 D' L2 B2 U' R",
+        "R2 U2 R L U' B' R' F2 L F2 L' U2 R U2 R B U L'"
+      ],
+      "BL": [
+        "L U2 B' U' R' U R B L'",
+        "U' B' U2 F' L2 F B2 U2 B2 U2 D' B R' U R B2 D",
+        "D L' U2 R' L2 F2 D2 L' D2 R F2 U' B' U B L U' D'"
+      ]
+    }
+  },
+  {
+    "id": "F2L-19",
+    "subset": "F2L",
+    "group": "Split",
+    "name": "F2L 19",
+    "mode": "slot",
+    "baseAlg": "U R U2 R' U R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U R U2 R' U R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "y' U R U2 R' U R U' R' y",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U R' F' U2 F R U R' U' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U L U2 L' U L U' L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "U B2 R' B2 U2 R U2 R' B2 R D' R D B2 U'",
+      "L2 F2 U F2 L' F2 L' U R2 U' F2 R2 D' R2 U F2 D2 R2",
+      "B2 D' B2 R U2 R' D' R2 B2 U' L2 B2 U' R2 F2 B2 D B2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "U B2 R' B2 U2 R U2 R' B2 R D' R D B2 U'",
+        "L2 F2 U F2 L' F2 L' U R2 U' F2 R2 D' R2 U F2 D2 R2",
+        "B2 D' B2 R U2 R' D' R2 B2 U' L2 B2 U' R2 F2 B2 D B2"
+      ],
+      "FL": [
+        "U R2 F' R2 U2 F U2 F' R2 F D' F D R2 U'",
+        "B R2 B' U2 L2 U2 L2 U F2 B2 D F' B2 U D2 F' U2",
+        "F U2 F' U2 F U2 F' L2 F2 B2 D' B' D F2 B' L2 U'"
+      ],
+      "BR": [
+        "D' B U' B R2 L U L' F2 U L2 U' R2 D2 R2 F2 R2",
+        "R' F2 B2 R D2 L' D2 R' F2 R B2 U' B' R' U' R B",
+        "L F' R2 F U2 R2 F2 U2 R2 U2 F U F U' F2 L' U"
+      ],
+      "BL": [
+        "L U F U' F' U F' L' F U2 F U2 F'",
+        "U F2 R' D2 F2 L F2 L' D2 R D' L D F2 U'",
+        "R2 B2 U B2 R' B2 R' U L2 U' B2 L2 D' L2 U B2 D2 L2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-20",
+    "subset": "F2L",
+    "group": "Split",
+    "name": "F2L 20",
+    "mode": "slot",
+    "baseAlg": "U' R U' R2 F R F' R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' R U' R2 F R F' R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U' L' U2 L U' L' U L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U' R' U2 R U' R' U R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "y U' R' U2 R U' R' U R y'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R B' U' B2 D L2 D' L2 U L2 U' L2 U2 B' R' U2",
+      "F R' F D' F' D F D2 L2 F' D2 R2 B' R2 F' R",
+      "L U' R2 D R2 U F2 L2 U B2 L U2 R B' R' B U'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R B' U' B2 D L2 D' L2 U L2 U' L2 U2 B' R' U2",
+        "F R' F D' F' D F D2 L2 F' D2 R2 B' R2 F' R",
+        "L U' R2 D R2 U F2 L2 U B2 L U2 R B' R' B U'"
+      ],
+      "FL": [
+        "U' B2 R D2 B2 L' B2 L D2 R' D L' D' B2 U",
+        "R2 F2 U' F2 R F2 R U' L2 U F2 L2 D L2 U' F2 D2 L2",
+        "D' B2 D B2 R' F2 R U' B2 R2 F2 L2 D' R2 U' B2 L2 B2"
+      ],
+      "BR": [
+        "U' F2 R F2 U2 R' U2 R F2 R' D R' D' F2 U",
+        "B R B' R' U2 R B' D2 L2 D' L2 D' B2 R2 U R B'",
+        "L2 B2 U' B2 L B2 L U' R2 U B2 R2 D R2 U' B2 D2 R2"
+      ],
+      "BL": [
+        "U' R2 F D2 R2 B' R2 B D2 F' D B' D' R2 U",
+        "D' R2 D R2 F' L2 F U' R2 F2 L2 B2 D' F2 U' R2 B2 R2",
+        "F2 L2 U' L2 F L2 F U' B2 U L2 B2 D B2 U' L2 D2 B2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-21",
+    "subset": "F2L",
+    "group": "Split",
+    "name": "F2L 21",
+    "mode": "slot",
+    "baseAlg": "U R U R' U R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U R U R' U R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "F R U2 R' F'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "r' U r U2 r' U' r",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U2 L U L' U L U' L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R B' U' B R' U F U2 F' L2 B L2 B'",
+      "U' R' U2 R' U2 R U' F2 R2 F2 U' F2 R2 F2",
+      "L' U2 D2 R U' R D2 F2 R2 D2 R L2 B2 L' D2 F2 U2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R B' U' B R' U F U2 F' L2 B L2 B'",
+        "U' R' U2 R' U2 R U' F2 R2 F2 U' F2 R2 F2",
+        "L' U2 D2 R U' R D2 F2 R2 D2 R L2 B2 L' D2 F2 U2"
+      ],
+      "FL": [
+        "L' F' L2 F L U2 F' U2 R2 D2 B' D2 R2",
+        "R2 D2 B D2 R2 U2 F U2 L' F' L2 F L",
+        "F' R2 L2 B L F U2 F' L2 F2 L2 B' U2 F R2 F2 L"
+      ],
+      "BR": [
+        "L' B R B2 R U2 R2 B2 R2 U2 R2 B L",
+        "F B D2 R B2 R' D2 F2 R2 D2 L2 B' L2 D2 R2 B'",
+        "B R2 D2 L2 B L2 D2 R2 F2 D2 R B2 R' D2 F' B'"
+      ],
+      "BL": [
+        "U B U B2 U' B' R B' U B' U' R'",
+        "D2 L2 D2 R2 U2 L' D2 L' D2 R2 U L' U L2 U2 L2",
+        "R L U R' U' R' F2 D2 R D2 L' D2 L D2 F2 U2"
+      ]
+    },
+    "previewSetup": "R U R' U' R U' R' U2"
+  },
+  {
+    "id": "F2L-22",
+    "subset": "F2L",
+    "group": "Split",
+    "name": "F2L 22",
+    "mode": "slot",
+    "baseAlg": "r U' r' U2 r U r'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "r U' r' U2 r U r'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L' U L U2 L' U' L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U R U2 R' U' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "l U' l' U2 l U l'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "L F R2 U2 R2 F2 R2 U2 R F2 R F L'",
+      "F' B' D2 R' F2 R D2 F2 R2 U2 L2 B D2 L2 U2 B",
+      "B' U2 L2 D2 B' L2 U2 R2 F2 D2 R' F2 R D2 F B"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "L F R2 U2 R2 F2 R2 U2 R F2 R F L'",
+        "F' B' D2 R' F2 R D2 F2 R2 U2 L2 B D2 L2 U2 B",
+        "B' U2 L2 D2 B' L2 U2 R2 F2 D2 R' F2 R D2 F B"
+      ],
+      "FL": [
+        "L2 U' L2 U R U2 F2 D2 R2 D2 F2 U2 R'",
+        "R U2 F2 D2 R2 D2 F2 U2 R' U' L2 U L2",
+        "D R' U2 B2 D2 L' D2 B2 U F2 D' L2 U L2"
+      ],
+      "BR": [
+        "L' U2 F2 D2 R' L2 U2 B2 D F2 D R2",
+        "R2 U' R2 U L U2 F2 U2 R2 U2 F2 U2 L'",
+        "D2 F2 U F2 U L' U2 B2 R' B2 L2 B2 U2 L F2 R B2"
+      ],
+      "BL": [
+        "D2 R L2 F2 L2 B' R2 B R2 L2 F L' F R' L' U2 D2",
+        "B' U R F2 U R2 U' F2 R2 U2 B2 D2 L' F2 D2 B2 U' B",
+        "L' U2 L2 F L2 U2 R2 D' B2 L2 F2 R2 U' L2 B2 L' F L2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-23",
+    "subset": "F2L",
+    "group": "Connected",
+    "name": "F2L 23",
+    "mode": "slot",
+    "baseAlg": "U R U' R' U' R U' R' U R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U R U' R' U' R U' R' U R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "F U' R U R' U R U2 R' F'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U R' F R' F' R2 U' R' U R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U L' U2 L U L' U' L U L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R2 B2 U B2 D' R2 U' D F R D R2 D' R' F'",
+      "U R2 D2 F2 U' R2 U2 L2 F2 R2 L D L2 U' L F2 B2",
+      "F L B L2 F R2 D2 L2 B2 L2 F D2 L F' R' U R'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R2 B2 U B2 D' R2 U' D F R D R2 D' R' F'",
+        "U R2 D2 F2 U' R2 U2 L2 F2 R2 L D L2 U' L F2 B2",
+        "F L B L2 F R2 D2 L2 B2 L2 F D2 L F' R' U R'"
+      ],
+      "FL": [
+        "B U2 R2 D2 F D2 R2 U2 D' L2 D F2 U' F2",
+        "D L2 U2 D2 R2 B' L2 D2 R2 F' D' F2 U' F2",
+        "F R2 U2 R2 F D F2 U' F2 D R2 D2 R2 F2"
+      ],
+      "BR": [
+        "R2 U' F D' F' D R2 U F2 U B2 D' F2 D B2 U2",
+        "D' R2 U' F D' F' D2 B2 R2 U2 B2 U' R2 U B2 U2",
+        "U' B' R2 F D2 F' R2 B U2 F' L2 F U B' U B"
+      ],
+      "BL": [
+        "B' L2 D L2 D' B2 U B' L2 U2 L' U L'",
+        "L' U' L2 U2 L2 U' L2 U' F2 U2 F2 L' F2 U2 F2 U",
+        "U R2 D L' D L' U F2 U F2 U' B2 R2 U2 L2 F2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-24",
+    "subset": "F2L",
+    "group": "Connected",
+    "name": "F2L 24",
+    "mode": "slot",
+    "baseAlg": "U' R U R2 F R F' R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' R U R2 F R F' R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U' L' U L U L' U L U' L' U L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U' R' U R U R' U R U' R' U R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U2 r U R' U R U2 B r'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "U B U2 B' R2 F R2 F' U2 F U2 F' U' F U' F'",
+      "R2 U B' D B D' R2 U' B2 U' F2 D B2 D' F2 U2",
+      "D R2 U B' D B D2 F2 R2 U2 F2 U R2 U' F2 U2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "U B U2 B' R2 F R2 F' U2 F U2 F' U' F U' F'",
+        "R2 U B' D B D' R2 U' B2 U' F2 D B2 D' F2 U2",
+        "D R2 U B' D B D2 F2 R2 U2 F2 U R2 U' F2 U2"
+      ],
+      "FL": [
+        "L2 B2 U' B2 D L2 U D' F' L' D' L2 D L F",
+        "U B2 U' R2 L2 U L2 U R2 L' B2 R D2 R' U' D2",
+        "F' R' B' R2 F' L2 D2 R2 B2 R2 F' D2 R' F L U' L"
+      ],
+      "BR": [
+        "R2 F2 U' F2 D R2 U D' B' R' D' R2 D R B",
+        "U' R2 D2 B2 U R2 U2 L2 B2 R2 L' D' L2 U L' F2 B2",
+        "L U2 B2 L2 D L2 B2 R2 U' R2 U2 F2 L' U2 R U2 R2 U'"
+      ],
+      "BL": [
+        "L U' L' F' L F' L' F2 R U2 R'",
+        "B' U2 R' U' R2 B' R' B2 L U2 L' U2",
+        "D L2 F' L' F2 U' F' L F2 U L2 U' L2 F2 D' L2 U2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-25",
+    "subset": "F2L",
+    "group": "Corner in slot",
+    "name": "F2L 25",
+    "mode": "slot",
+    "baseAlg": "U' R' F R F' R U R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' R' F R F' R U R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U' L' U L F' L F L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "L' E' L U' L' E L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "y' U' L' U L F' L F L' y",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "F2 R' F2 R F' U' F2 U F'",
+      "R U' B U2 B' U' R' U2 R U2 R'",
+      "F' R' F R F' U' F' U F2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "F2 R' F2 R F' U' F2 U F'",
+        "R U' B U2 B' U' R' U2 R U2 R'",
+        "F' R' F R F' U' F' U F2"
+      ],
+      "FL": [
+        "U' F2 R' F2 U' F U R U F'",
+        "F' L' U L2 F D F D F2 R2 F2 D2 R2 F2 R2 F2 L'",
+        "B L U L' U' F U' R2 D R2 D' F2 R2 U' R2 U F U B'"
+      ],
+      "BR": [
+        "R F' B U' L U F B' R'",
+        "L U D' B' U B U' D L'",
+        "F B R' D2 R F B' D' L2 D F2 U"
+      ],
+      "BL": [
+        "U' L' U L2 U' L' B L2 B' L2 U",
+        "L' B' U B2 L D L D R2 F2 R2 D2 B2 L2 B2 L2 B'",
+        "R2 D B R B2 L' B R U2 D2 R' D2 R U2 R2 L D' R2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-26",
+    "subset": "F2L",
+    "group": "Corner in slot",
+    "name": "F2L 26",
+    "mode": "slot",
+    "baseAlg": "U R U' R' F R' F' R",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U R U' R' F R' F' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U L F' L' F L' U' L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "y U R U' R' F R' F' R y'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "R E R' U R E' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "U F2 L F2 U F' U' L' U' F",
+      "R F R2 F' U2 B L2 F' D2 F L B' L U' R' U'",
+      "F R U' R2 F' D' F' D F2 U2 F2 R2 F2 U2 R2 F2 R'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "U F2 L F2 U F' U' L' U' F",
+        "R F R2 F' U2 B L2 F' D2 F L B' L U' R' U'",
+        "F R U' R2 F' D' F' D F2 U2 F2 R2 F2 U2 R2 F2 R'"
+      ],
+      "FL": [
+        "F2 L F2 L' F U F2 U' F",
+        "R' F U' F2 U F R U2 L' U2 L",
+        "D2 F2 L F2 L' F U F2 U' F D2"
+      ],
+      "BR": [
+        "U R2 F R2 U R' U' F' U' R",
+        "B R B2 R' U2 L F2 R' D2 R F L' F U' B' U'",
+        "R B U' B2 R' D' R' D R2 U2 R2 B2 R2 U2 B2 R2 B'"
+      ],
+      "BL": [
+        "L F B' U' R' U F' B L'",
+        "U' B2 U' B2 U F B' R' B2 R F' B'",
+        "F' B R F2 R F' B U F2 U' F2 B2 U L2 D2 L2 U2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-27",
+    "subset": "F2L",
+    "group": "Corner in slot",
+    "name": "F2L 27",
+    "mode": "slot",
+    "baseAlg": "R U' R' U R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R U' R' U R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L' U' L U F' L F L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U2 R' F R F' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U' L' U L U' L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "U2 L2 D2 B2 R B2 D2 L' F2 L' U' L' U L F2",
+      "R L U L' U R D2 F2 R U2 R' F2 L D2 B2 R2",
+      "F2 B2 D2 R2 U2 F2 R B2 D2 L' F2 L' U' L' U L F2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "U2 L2 D2 B2 R B2 D2 L' F2 L' U' L' U L F2",
+        "R L U L' U R D2 F2 R U2 R' F2 L D2 B2 R2",
+        "F2 B2 D2 R2 U2 F2 R B2 D2 L' F2 L' U' L' U L F2"
+      ],
+      "FL": [
+        "U' R2 F' D' F L2 D' L2 D2 B2 L2 D L2 B2 R2 U2",
+        "F2 L2 D F D' F L2 D' F2 R2 U' B2 R2 U' L2 U' F2 U2",
+        "R2 U' R2 F' D' F' U' F2 U2 F2 D R2 F2 R2 U' F2 U R2"
+      ],
+      "BR": [
+        "L' U2 R L' B' R' B' L B2 L",
+        "F2 B2 L' F L' F U2 B2 R B2 U2 F2 L2 F2 B2 U2 R",
+        "R' B' U2 R2 F D2 F' R2 F' U2 B2 L2 F U2 L' B' R L"
+      ],
+      "BL": [
+        "U2 R2 D2 F2 L F2 D2 R' B2 R' U' R' U R B2",
+        "D' R2 U2 D R B2 R U' B2 U2 D' R2 D R2 B2 U2",
+        "L U2 B2 R2 D' F2 U L2 U' F2 R2 U' L' D L' D'"
+      ]
+    }
+  },
+  {
+    "id": "F2L-28",
+    "subset": "F2L",
+    "group": "Corner in slot",
+    "name": "F2L 28",
+    "mode": "slot",
+    "baseAlg": "R U R' U' F R' F' R",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R U R' U' F R' F' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L' U L U' L' U L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U R U' R' U R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U2 L F' L' F L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "F R2 U R2 U' R' B' R2 F' R2 F R2 F' B R'",
+      "U L2 F D F U2 L2 U2 R2 U F2 L2 B2 U2 F2 D",
+      "L2 U L2 F D F U F2 U2 F2 D' L2 F2 L2 U F2 U' L2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "F R2 U R2 U' R' B' R2 F' R2 F R2 F' B R'",
+        "U L2 F D F U2 L2 U2 R2 U F2 L2 B2 U2 F2 D",
+        "L2 U L2 F D F U F2 U2 F2 D' L2 F2 L2 U F2 U' L2"
+      ],
+      "FL": [
+        "U2 R' F2 R F D' F2 D R2 U' R2 U2 F'",
+        "L U' B2 R' U' R U' B2 U L2 U' L2 B2 U B2",
+        "D R2 U2 D' R' F2 R' U F2 U2 D R2 D' R2 F2 U2"
+      ],
+      "BR": [
+        "U2 L' B2 L B D' B2 D L2 U' L2 U2 B'",
+        "R U' F2 L' U' L U' F2 U R2 U' R2 F2 U F2",
+        "B2 U2 R' F2 R D2 L D2 R' F2 B2 R U' L U' L' B2"
+      ],
+      "BL": [
+        "B' U2 B U L U2 L' U2 L U' L'",
+        "U2 B' R2 F R F2 U2 L' U2 L F U2 R B U2",
+        "F2 B2 R F' R F' U2 B2 L' B2 U2 F2 R2 F2 B2 U2 L'"
+      ]
+    }
+  },
+  {
+    "id": "F2L-29",
+    "subset": "F2L",
+    "group": "Corner in slot",
+    "name": "F2L 29",
+    "mode": "slot",
+    "baseAlg": "R' F R F' U R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R' F R F' U R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L' U' L U L' U' L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U' R U R' U' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U2 L U' L' f' L' f",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "F' U L F U F' U' F' L' F2 U'",
+      "D' F2 U2 B2 L2 F2 U' R2 U2 L2 U2 F' D' F' L2 U'",
+      "U' F2 L2 D F2 U' F2 B2 D' F2 U2 B2 R2 B' U' B' R2 U'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "F' U L F U F' U' F' L' F2 U'",
+        "D' F2 U2 B2 L2 F2 U' R2 U2 L2 U2 F' D' F' L2 U'",
+        "U' F2 L2 D F2 U' F2 B2 D' F2 U2 B2 R2 B' U' B' R2 U'"
+      ],
+      "FL": [
+        "F2 R U R' U' R' F2 R' D2 B2 L B2 D2 R2 U2",
+        "U' D' L2 U' R B2 R U D2 F2 U F2 U R2 L2 D'",
+        "L2 F2 R U R' U' B2 D2 R' F2 U2 F2 R2 B2 D2 F2"
+      ],
+      "BR": [
+        "B2 L U L' U' L' B2 L' D2 F2 R F2 D2 L2 U2",
+        "L' F2 R D' L' D R' D2 F2 R F2 D2 L F2 L U2",
+        "U' D' R2 U' R U2 R D2 L2 U' L2 U' L2 U' L2 D'"
+      ],
+      "BL": [
+        "B' U' R' U' R B U2 L U2 L' U2",
+        "F' L U' F' L' F U F L U2 L' U2",
+        "L' B' D' B2 D B' L' D2 F2 R' F2 D2 L2 U'"
+      ]
+    }
+  },
+  {
+    "id": "F2L-30",
+    "subset": "F2L",
+    "group": "Corner in slot",
+    "name": "F2L 30",
+    "mode": "slot",
+    "baseAlg": "R U R' U' R U R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R U R' U' R U R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L F' L' F U' L' U L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U2 R' U R f R f'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U L' U' L U L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "F2 L' U' L U L F2 L D2 B2 R' B2 D2 L2 U2",
+      "U D R2 U R' U2 R' D2 L2 U L2 U L2 U L2 D",
+      "D R D' R U L2 B2 U R2 U' B2 D L2 F2 U2 R'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "F2 L' U' L U L F2 L D2 B2 R' B2 D2 L2 U2",
+        "U D R2 U R' U2 R' D2 L2 U L2 U L2 U L2 D",
+        "D R D' R U L2 B2 U R2 U' B2 D L2 F2 U2 R'"
+      ],
+      "FL": [
+        "U2 R2 B2 L2 D' L2 B2 D2 L2 D L2 F' D F R2 U",
+        "D F2 U2 B2 R2 F2 U L2 U2 R2 U2 F D F R2 U",
+        "F2 D' L2 D' B2 L2 D F2 L2 U L2 U2 F' D F R2 U"
+      ],
+      "BR": [
+        "U' R2 F R2 F D2 L2 B' L2 D2 F2 U R' U2 R U'",
+        "U B U2 B' U F2 B2 R2 B2 R B2 R B2 R F2 U",
+        "U B U2 B' U R2 D2 L D2 R B2 D2 L' U2 F2 U' D2"
+      ],
+      "BL": [
+        "B2 R' U' R U R B2 R D2 F2 L' F2 D2 R2 U2",
+        "L2 B2 R' U' R U F2 D2 R F2 U2 F2 R2 B2 D2 F2",
+        "R F2 L' D R D' L D2 F2 L' F2 D2 R' F2 R' U2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-31",
+    "subset": "F2L",
+    "group": "Edge in slot",
+    "name": "F2L 31",
+    "mode": "slot",
+    "baseAlg": "U' R' F R F' R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' R' F R F' R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U L F' L' F L' U L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U R' F R F' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U' L F' L' F L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "U B U2 B' R2 F R2 F' U R U2 R'",
+      "F U F2 U' F' R' F2 R U2 L F2 L' F2",
+      "U2 L F2 L' F' U L2 U' L2 D F2 D' F"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "U B U2 B' R2 F R2 F' U R U2 R'",
+        "F U F2 U' F' R' F2 R U2 L F2 L' F2",
+        "U2 L F2 L' F' U L2 U' L2 D F2 D' F"
+      ],
+      "FL": [
+        "L' U' B' U2 B U L U2 L' U2 L",
+        "R' F2 R F2 R U2 R' F U F2 U' F",
+        "F' U' F2 U F L F2 L' U2 R' F2 R F2"
+      ],
+      "BR": [
+        "R' U' R U' B U B'",
+        "B U2 B' U' R' U2 R U2 R' U2 R",
+        "B U2 B' U' R' U2 L F2 R' F2 R2 L'"
+      ],
+      "BL": [
+        "L U L' U B' U' B",
+        "B' U2 B U L U2 L' U2 L U2 L'",
+        "L U L2 B2 D' B' D L B'"
+      ]
+    }
+  },
+  {
+    "id": "F2L-32",
+    "subset": "F2L",
+    "group": "Edge in slot",
+    "name": "F2L 32",
+    "mode": "slot",
+    "baseAlg": "U R U' R' U R U' R' U R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U R U' R' U R U' R' U R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U2 F U' R U R' U F'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U' R' U R U' R' U R U' R' U R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U L U' L' U L U' L' U L U' L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "B' R2 D B2 U2 L2 U L2 D' B2 U2 R2 U' B",
+      "F' U2 L F2 R2 D2 R D2 L' F2 R2 U2 R' F",
+      "L U' R2 U R2 D R2 U F2 U' F2 D' R' L' F2 R'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "B' R2 D B2 U2 L2 U L2 D' B2 U2 R2 U' B",
+        "F' U2 L F2 R2 D2 R D2 L' F2 R2 U2 R' F",
+        "L U' R2 U R2 D R2 U F2 U' F2 D' R' L' F2 R'"
+      ],
+      "FL": [
+        "L' F' L2 F L D' L2 D F2 U' F2 U2",
+        "F L F2 L' F' U' F2 U F2 U' F2 U2",
+        "D' F L F2 L' F' U' F2 D F2 D R2 D' R2 F2 U2"
+      ],
+      "BR": [
+        "F R2 D B2 U2 L2 U L2 D' B2 U2 R2 U' F'",
+        "B R U2 R2 F2 L D2 R' D2 R2 F2 L' U2 B'",
+        "U' B2 D2 B R2 D2 F' R2 F D2 R2 B U D R2 D'"
+      ],
+      "BL": [
+        "F' U L2 U2 F2 D R2 U' R2 U2 F2 D' L2 F",
+        "B' R U2 R2 F2 L D2 R' D2 R2 F2 L' U2 B",
+        "U F2 U D R F2 L F2 L' U2 R' U2 L' U2 L D'"
+      ]
+    }
+  },
+  {
+    "id": "F2L-33",
+    "subset": "F2L",
+    "group": "Edge in slot",
+    "name": "F2L 33",
+    "mode": "slot",
+    "baseAlg": "U' R U' R' U2 R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' R U' R' U2 R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U' L' U' L U2 L' U' L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U' R' U' R U2 R' U' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U' L U' L' U2 L U' L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "U2 L F2 L' F2 U R L' U R' U L",
+      "R U2 F2 U2 F2 R' D' R2 U R2 D' F2 D2 F2",
+      "L F2 U2 B2 D2 R' D2 B2 L2 D R2 D B2 U R2 D2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "U2 L F2 L' F2 U R L' U R' U L",
+        "R U2 F2 U2 F2 R' D' R2 U R2 D' F2 D2 F2",
+        "L F2 U2 B2 D2 R' D2 B2 L2 D R2 D B2 U R2 D2"
+      ],
+      "FL": [
+        "U' F U' F' U' F R2 D' L2 U2 D' L2 D' R2 D' F'",
+        "L2 U' L2 U L F2 U2 F2 R2 B2 D2 B2 R2 U2 L U",
+        "B2 R' U' R U B2 R' F L2 F' L2 F' L2 F' L2 F R"
+      ],
+      "BR": [
+        "U' B U' B' U' B L2 D' R2 U2 D' R2 D' L2 D' B'",
+        "R2 U' R2 U R F2 U2 F2 R2 F2 U2 F2 R2 U2 R U",
+        "F U F2 U' F2 U' F D2 B L2 B' D2 F' R2 U2 R2 F'"
+      ],
+      "BL": [
+        "R2 L' F2 L2 F' L2 F' L2 F' R2 U F U' F' L'",
+        "L U2 R2 B2 D2 B2 R2 F2 U2 F2 L U L2 U' L2 U",
+        "F' D F U F U2 F2 D F2 U2 R2 U' R2 U' F2 D2 F"
+      ]
+    }
+  },
+  {
+    "id": "F2L-34",
+    "subset": "F2L",
+    "group": "Edge in slot",
+    "name": "F2L 34",
+    "mode": "slot",
+    "baseAlg": "U R U R' U2 R U R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U R U R' U2 R U R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U L' U L U2 L' U L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U R' U R U R' U2 R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U L U L' U2 L U L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "B' U R2 U' R2 U' R2 B' L2 F D2 F' L2 B2",
+      "U2 F L2 F' U2 F2 B' U2 B2 U' L2 U L2 F2 U B'",
+      "R2 U R2 D F R2 B D2 B R2 B R2 D2 F' R2 B' D'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "B' U R2 U' R2 U' R2 B' L2 F D2 F' L2 B2",
+        "U2 F L2 F' U2 F2 B' U2 B2 U' L2 U L2 F2 U B'",
+        "R2 U R2 D F R2 B D2 B R2 B R2 D2 F' R2 B' D'"
+      ],
+      "FL": [
+        "F U' R U' R' U R' F2 R U2 R U2 R' F",
+        "L' U2 F2 U2 F2 L D L2 U' L2 D F2 D2 F2",
+        "R2 L B2 L2 B L2 B L2 B R2 U' B' U B L"
+      ],
+      "BR": [
+        "U2 D2 L' U2 L U' L' U' L U D2",
+        "B' U B2 U' B2 U' B2 L' F2 R D2 R' F2 L B",
+        "R' U2 R2 U R' U' R2 F2 D2 B2 L B2 D2 F2 R2 U2"
+      ],
+      "BL": [
+        "F' U L2 U' L2 U' L2 F' R2 B D2 B' R2 F2",
+        "U B' U B U B' R2 D L2 U2 D L2 D R2 D B",
+        "L2 U L2 U2 D F' U2 F2 R2 U2 R2 F2 R2 U2 R2 F' D'"
+      ]
+    }
+  },
+  {
+    "id": "F2L-35",
+    "subset": "F2L",
+    "group": "Edge in slot",
+    "name": "F2L 35",
+    "mode": "slot",
+    "baseAlg": "U' R U R' U F' U' F",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U' R U R' U F' U' F",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U2 L F' L' F U2 L' U' L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U' f R f' U R' U' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U2 L U L' U' L f' L f",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "L F2 L' U2 R U2 R' F U F2 U' F'",
+      "R U2 R' U2 R U2 R' U' F' U2 F U",
+      "F2 R' F2 R F U' R2 U F2 U F2 U' R2 F'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "L F2 L' U2 R U2 R' F U F2 U' F'",
+        "R U2 R' U2 R U2 R' U' F' U2 F U",
+        "F2 R' F2 R F U' R2 U F2 U F2 U' R2 F'"
+      ],
+      "FL": [
+        "F U2 F' U2 B' L' B U B' L B",
+        "B L2 F' L2 F B2 L' B U B' L B",
+        "L' F U2 F U2 F' U L U2 F U' F2 U'"
+      ],
+      "BR": [
+        "B U2 B' U2 B U2 B' U' R' U2 R U",
+        "F R2 B' R2 F' B2 U2 B' U' R' U2 R U",
+        "R2 B' R2 B R U' B2 U R2 U R2 U' B2 R'"
+      ],
+      "BL": [
+        "D' B' R B' U2 R U F R' D2 L U2 D2 L F2 L' D B R",
+        "U' L B L' U B' L2 B L2 U' B2 U R2 D' F2 D R2 U2 B",
+        "L2 U B' R' U' R B U L2 F U2 F U2 L2 F L2 U2 F L2 F"
+      ]
+    }
+  },
+  {
+    "id": "F2L-36",
+    "subset": "F2L",
+    "group": "Edge in slot",
+    "name": "F2L 36",
+    "mode": "slot",
+    "baseAlg": "U F' U' F U' R U R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "U F' U' F U' R U R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "U2 L' U' L F' L F L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "U2 R' U' R U f R' f'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "U f' L' f U' L U L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "B' R2 B U2 F' U2 F R' U' R2 U R",
+      "F' U2 F U2 F' U2 F U R U2 R' U'",
+      "R2 F R2 F' R' U F2 U' R2 U' R2 U F2 R"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "B' R2 B U2 F' U2 F R' U' R2 U R",
+        "F' U2 F U2 F' U2 F U R U2 R' U'",
+        "R2 F R2 F' R' U F2 U' R2 U' R2 U F2 R"
+      ],
+      "FL": [
+        "U' L' U2 L U F' L2 F L2 B' U2 B U'",
+        "L' U2 B' U' B2 L' B U F2 D' R2 B2 D F2 U",
+        "D' L2 D' B' U2 B U R2 U2 R B2 R D2 L2 U2"
+      ],
+      "BR": [
+        "B' D B2 U B D' B2 R U' R2 U R2 U R U",
+        "D' B' D2 L' D' B' L D L2 D' B2 U' L2 B2 D L2 D'",
+        "R B D B2 D' B2 U B2 U' B2 U B' U' B' R' B U'"
+      ],
+      "BL": [
+        "B' U2 B U2 B' U2 B U L U2 L' U'",
+        "F B2 R2 B R2 F' U2 B U L U2 L' U'",
+        "L2 B L2 B' L' U B2 U' L2 U' L2 U B2 L"
+      ]
+    }
+  },
+  {
+    "id": "F2L-37",
+    "subset": "F2L",
+    "group": "Both in slot",
+    "name": "F2L 37",
+    "mode": "slot",
+    "baseAlg": "R2 U2 F R2 F' U2 R' U R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R2 U2 F R2 F' U2 R' U R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L2 U2 F' L2 F U2 L U' L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U R r U2 R2 U' R2 U' r'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U' L' l' U2 L2 U L2 U l",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "D2 R U' R' D2 B' R2 U2 R2 U2 R2 B",
+      "R U L U2 F U2 F' R F2 B2 R' B2 R' B2 L2 F2 B2 L",
+      "F' U' R' U' L' U' R2 L' U2 F L2 F' U2 L2 U2 F' R' F R'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "D2 R U' R' D2 B' R2 U2 R2 U2 R2 B",
+        "R U L U2 F U2 F' R F2 B2 R' B2 R' B2 L2 F2 B2 L",
+        "F' U' R' U' L' U' R2 L' U2 F L2 F' U2 L2 U2 F' R' F R'"
+      ],
+      "FL": [
+        "D2 L' U L D2 B R2 D2 L2 D2 R2 B'",
+        "L' U L D2 B R2 D2 L2 D2 R2 B' D2",
+        "D L' U L D2 B R2 D2 L2 D2 R2 B' D"
+      ],
+      "BR": [
+        "L F2 D2 R D2 L' F2 U' F D R' D' F'",
+        "F U2 F U2 R2 U2 F' U2 R2 F' D R' U R D'",
+        "B L2 F L2 U2 L2 F' L2 U2 B' D R' U R D'"
+      ],
+      "BL": [
+        "R' F2 D2 L' D2 R F2 U F' D' L D F",
+        "F' L2 D2 B D2 L2 D2 B' D2 F D' L U' L' D",
+        "L U R L' U2 R2 F' L2 D2 F R2 B' L2 B R'"
+      ]
+    }
+  },
+  {
+    "id": "F2L-38",
+    "subset": "F2L",
+    "group": "Both in slot",
+    "name": "F2L 38",
+    "mode": "slot",
+    "baseAlg": "R U' R' U' R U R' U2 R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R U' R' U' R U R' U2 R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L' U L U' L' U2 L U' L' U L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U R U' R' U2 R U' R' U R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U L' U' L U2 L' U' L U L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R U F2 D R D' R F2 R' U2 L F2 D2 R' D2 F2 L'",
+      "U2 B U2 D2 B' U' B U' B2 U2 B2 D L2 U L2 U' D B'",
+      "F U F L2 F D F' D B U2 B U2 D2 F' L2 D2 B' D2 F'"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R U F2 D R D' R F2 R' U2 L F2 D2 R' D2 F2 L'",
+        "U2 B U2 D2 B' U' B U' B2 U2 B2 D L2 U L2 U' D B'",
+        "F U F L2 F D F' D B U2 B U2 D2 F' L2 D2 B' D2 F'"
+      ],
+      "FL": [
+        "F2 L D2 R B2 U2 R' D2 L U' F2 U' L2 F2",
+        "L2 B2 U' B2 U' B L2 B U2 B2 L2 U2 B' U2 B U2",
+        "U D' B2 R2 U' R2 D B2 R2 L2 D2 B' L2 D2 R2 U2 F'"
+      ],
+      "BR": [
+        "B2 R D2 L F2 U2 L' D2 R U' B2 U' R2 B2",
+        "R2 F2 U' F2 U' F R2 F U2 F2 R2 U2 F' U2 F U2",
+        "U D' F2 L2 U' L2 D F2 R2 L2 D2 F' R2 D2 L2 U2 B'"
+      ],
+      "BL": [
+        "B2 L2 U' B2 U' L D2 R' U2 F2 R D2 L B2",
+        "U2 F U2 F' U2 L2 F2 U2 F L2 F U' F2 U' F2 L2",
+        "D' F' L2 D L2 D' F L2 B2 D F2 D2 R2 D' F2 D B2 D2"
+      ]
+    }
+  },
+  {
+    "id": "F2L-39",
+    "subset": "F2L",
+    "group": "Both in slot",
+    "name": "F2L 39",
+    "mode": "slot",
+    "baseAlg": "R U' R' U R U2 R' U R U' R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R U' R' U R U2 R' U R U' R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L' U L U L' U' L U2 L' U L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U' R U R' U2 R U R' U' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U' L' U L U2 L' U L U' L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "F2 R' D2 L' B2 U2 L D2 R' U F2 U R2 F2",
+      "R2 B2 U B2 U B' R2 B' U2 B2 R2 U2 B U2 B' U2",
+      "U' D B2 L2 U L2 D' B2 R2 L2 D2 B R2 D2 L2 U2 F"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "F2 R' D2 L' B2 U2 L D2 R' U F2 U R2 F2",
+        "R2 B2 U B2 U B' R2 B' U2 B2 R2 U2 B U2 B' U2",
+        "U' D B2 L2 U L2 D' B2 R2 L2 D2 B R2 D2 L2 U2 F"
+      ],
+      "FL": [
+        "F R2 F2 U B' D B' D' B2 R2 U R2 U2 F2 R2 F'",
+        "R' F2 R' D' L D' L U' F2 R2 B2 D' B2 U2 L2 B2 U2",
+        "L' U' F2 D' L' D L' F2 L U2 R' F2 D2 L D2 F2 R"
+      ],
+      "BR": [
+        "B2 R2 U B2 U R' D2 L U2 F2 L' D2 R' B2",
+        "U2 F' U2 F U2 R2 F2 U2 F' R2 F' U F2 U F2 R2",
+        "D F R2 D' R2 D F' R2 B2 D' F2 D2 L2 D F2 D' B2 D2"
+      ],
+      "BL": [
+        "B2 L' D2 R' F2 U2 R D2 L' U B2 U L2 B2",
+        "L2 F2 U F2 U F' L2 F' U2 F2 L2 U2 F U2 F' U2",
+        "U' D F2 R2 U R2 D' F2 R2 L2 D2 F L2 D2 R2 U2 B"
+      ]
+    }
+  },
+  {
+    "id": "F2L-40",
+    "subset": "F2L",
+    "group": "Both in slot",
+    "name": "F2L 40",
+    "mode": "slot",
+    "baseAlg": "r U' r' U2 r U r' R U R'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "r U' r' U2 r U r' R U R'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "L' U L l' U l U2 l' U' l",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "R' U R r' U r U2 r' U' r",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "l U' l' U2 l U l' L U L'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R B' R2 L2 F2 D2 F' D' F' R' L2 B R2",
+      "F2 L F' B2 R' D' R F2 B2 L2 U2 L F",
+      "B' R U2 B' R' F' B U F U2 F R2 F' R2 B"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R B' R2 L2 F2 D2 F' D' F' R' L2 B R2",
+        "F2 L F' B2 R' D' R F2 B2 L2 U2 L F",
+        "B' R U2 B' R' F' B U F U2 F R2 F' R2 B"
+      ],
+      "FL": [
+        "F R' F2 B2 L2 D2 L' D' L' F' B2 R F2",
+        "L2 B R2 L' F' D' F R2 L2 B2 U2 B L",
+        "U R2 L' U B' U' R' B' R U2 R' U2 R B2 L U2 R2"
+      ],
+      "BR": [
+        "B L' F2 B2 R2 D2 R' D' R' F2 B' L B2",
+        "R2 F R' L2 B' D' B R2 L2 F2 U2 F R",
+        "F U2 F2 B2 D' L' D' B2 L2 D2 B2 L2 B D2 F L2 U"
+      ],
+      "BL": [
+        "L F' R2 L2 B2 D2 B' D' B' R2 L' F L2",
+        "B2 R F2 B' L' D' L F2 B2 R2 U2 R B",
+        "F' L U2 F' L' F B' U F R2 F R2 F' U2 B"
+      ]
+    }
+  },
+  {
+    "id": "F2L-41",
+    "subset": "F2L",
+    "group": "Both in slot",
+    "name": "F2L 41",
+    "mode": "slot",
+    "baseAlg": "R U' R' r U' r' U2 r U r'",
+    "curatedDirections": {
+      "FR": [
+        {
+          "moves": "R U' R' r U' r' U2 r U r'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Right"
+        }
+      ],
+      "FL": [
+        {
+          "moves": "l' U l U2 l' U' l L' U' L",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Front Left"
+        }
+      ],
+      "BR": [
+        {
+          "moves": "r' U r U2 r' U' r R' U' R",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Right"
+        }
+      ],
+      "BL": [
+        {
+          "moves": "L U' L' l U' l' U2 l U l'",
+          "usagePct": 86,
+          "usageSource": "speedcubedb",
+          "note": "Back Left"
+        }
+      ]
+    },
+    "scrambles": [
+      "R2 B' R L2 F D F D2 F2 R2 L2 B R'",
+      "F' L' U2 L2 F2 B2 R' D R F B2 L' F2",
+      "U' R L2 U' B U L B L' U2 L U2 L' B2 R' U2 L2"
+    ],
+    "directionalScrambles": {
+      "FR": [
+        "R2 B' R L2 F D F D2 F2 R2 L2 B R'",
+        "F' L' U2 L2 F2 B2 R' D R F B2 L' F2",
+        "U' R L2 U' B U L B L' U2 L U2 L' B2 R' U2 L2"
+      ],
+      "FL": [
+        "F2 R' F B2 L D L D2 L2 F2 B2 R F'",
+        "L' B' U2 B2 R2 L2 F' D F R2 L B' L2",
+        "B' D2 L' F2 D2 B2 R' U2 F L F2 L' B' U F'"
+      ],
+      "BR": [
+        "B2 L' F2 B R D R D2 R2 F2 B2 L B'",
+        "R' F' U2 F2 R2 L2 B' D B R L2 F' R2",
+        "F' D2 L' D2 F2 U2 R' U2 B R B2 R' F' U B'"
+      ],
+      "BL": [
+        "L2 F' R2 L B D B D2 B2 R2 L2 F L'",
+        "B' R' U2 R2 F2 B2 L' D L F2 B R' B2",
+        "R' L2 U2 B U2 R2 D2 F D2 L' B L2 B' R' U L'"
+      ]
+    }
+  }
+]

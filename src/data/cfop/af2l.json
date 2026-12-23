@@ -1,0 +1,1406 @@
+[
+  {
+    "id": "AF2L-1",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 1",
+    "mode": "slot",
+    "baseAlg": "L' U' L U R U' R'",
+    "previewSetup": "M F M'",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "L' U' L U R U' R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "F L2 R2 U F2 U' L2 R2 U' F2 U F2 R U F' R' D B2 D'",
+      "L B2 L' U2 F2 L' R2 F2 R' U2 B2 U2 R' U' L U R U' R'",
+      "U2 F2 R D2 L' U2 B2 L D2 L' U2 R' U' L U R U' R'"
+    ]
+  },
+  {
+    "id": "AF2L-1a",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 1a",
+    "mode": "slot",
+    "baseAlg": "L' U' L y' R' U' R",
+    "previewSetup": "l F M' F' L' F",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "L' U' L y' R' U' R",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "L F' U F L2 U R B2 R' B2 L B2 L' B2 L",
+      "R L' U2 R B2 R' B U B R' U' L",
+      "L' F' U F U L' U' L2 D L2 D' B2 U B2 L2"
+    ]
+  },
+  {
+    "id": "AF2L-2",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 2",
+    "mode": "slot",
+    "baseAlg": "l U' F2 U l'",
+    "previewSetup": "R U2 R' L U L'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "l U' F2 U l'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "B L U2 L' B2 R U2 R' B2 R B2 R' B'",
+      "R' B2 D2 B2 R2 F2 U2 F L2 F R'",
+      "L2 R F2 U2 F2 L2 F2 U2 F L2 F R'"
+    ]
+  },
+  {
+    "id": "AF2L-2a",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 2a",
+    "mode": "slot",
+    "baseAlg": "L' B L B' R U2 R'",
+    "previewSetup": "R U2 R' B L' B' L",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "L' B L B' R U2 R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "F2 R2 L F L' F' R2 F2 U2 L U2 L' U2",
+      "B' R U2 R' B2 L R F' L F L2 R' B'",
+      "D F B2 U B2 U R2 U' B2 L2 R2 D' L2 U' F' D2 F D R U2 R'"
+    ]
+  },
+  {
+    "id": "AF2L-3",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 3",
+    "mode": "slot",
+    "baseAlg": "R' U' R2 U2 R'",
+    "previewSetup": "F R' F' R U' B U B'",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "R' U' R2 U2 R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "F2 U2 R2 F2 R2 U2 F2 R U2 R2 U' R",
+      "B2 U2 R2 B2 R2 U2 B2 R U2 R2 U' R",
+      "L F2 R2 F2 L' R U' R"
+    ]
+  },
+  {
+    "id": "AF2L-3a",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 3a",
+    "mode": "slot",
+    "baseAlg": "B' R B R' U2 R U' R'",
+    "previewSetup": "b U' b' R U' R B' R' B",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "B' R B R' U2 R U' R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "R U R' L F' L' F U2 F U2 F' U2 B U2 B' U2",
+      "D2 R U R' L F' L' U2 D2 F' U2 F U2 F' L2 B L2 F",
+      "L' U2 L F2 R2 U2 R' U2 R2 F2 R B U' B' R2 U R"
+    ]
+  },
+  {
+    "id": "AF2L-4",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 4",
+    "mode": "slot",
+    "baseAlg": "U2 L' U L U' R U R'",
+    "previewSetup": "l F' l' U2 F U' F'",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "U2 L' U L U' R U R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U' R' F2 D2 L B2 R' U2 R B2 D2 R U'",
+      "D' F' L2 R2 U2 B' D2 L2 F' D2 F D2 L' R' U L R' D'",
+      "F U2 L F2 L' F2 U2 L' U L F U' L' U' L"
+    ]
+  },
+  {
+    "id": "AF2L-4a",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 4a",
+    "mode": "slot",
+    "baseAlg": "U L' U L y' U2 R' U R",
+    "previewSetup": "F' U2 F2 U' F' U'",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "U L' U L y' U2 R' U R",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U' R' F2 L D2 R' D2 R2 F' R' F L' F2 R",
+      "D U' D' R' U2 B' R' B R' U2 R U2 L' B2 R2 B2 U2 L",
+      "F' U' F2 R U' R' U2 F' U'"
+    ]
+  },
+  {
+    "id": "AF2L-5",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 5",
+    "mode": "slot",
+    "baseAlg": "L U L' U R U R'",
+    "previewSetup": "R U' R' U' L U' L'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "L U L' U R U R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U L2 F2 L' F2 U L F2 R2 U2 B2 R2 F2 L2 U' D' L2 D'",
+      "D F2 L U2 R' F2 D2 R F2 L' D2 L2 F2 U' L D L' F2 L2",
+      "F' L U2 L' U2 R U2 R' U2 R' F R2 U' R' U2"
+    ]
+  },
+  {
+    "id": "AF2L-5a",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 5a",
+    "mode": "slot",
+    "baseAlg": "y' U L' U L R' U2 R",
+    "previewSetup": "b' R' b L U' L' U'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "y' U L' U L R' U2 R",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "F2 R2 F2 U2 F2 R2 F2 U2 B' R2 U' B U'",
+      "F' U2 B' F U' B U'",
+      "B F2 U B2 D R2 D B2 D L2 D B' U'"
+    ]
+  },
+  {
+    "id": "AF2L-6",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 6",
+    "mode": "slot",
+    "baseAlg": "U2 R' U R U R U R'",
+    "previewSetup": "R U' R' B U' B'",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "U2 R' U R U R U R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U' R2 F2 D2 B2 L B2 D2 F2 R2 U",
+      "D F2 L2 D U B2 L2 F2 R' F2 U2 F2 R2 U",
+      "F L2 F' R2 B' F R2 B L2 F' R2 U' R' U R' U R' U'"
+    ]
+  },
+  {
+    "id": "AF2L-6a",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 6a",
+    "mode": "slot",
+    "baseAlg": "U S R S'",
+    "previewSetup": "F' U' F U B U' B' U'",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "U S R S'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "F B F2 U' B' F U'",
+      "L' F2 U2 B' U2 B' R2 B' L2 B' R2 F' L' B F' U' B' F",
+      "F2 B F U' B' F U'"
+    ]
+  },
+  {
+    "id": "AF2L-7",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 7",
+    "mode": "slot",
+    "baseAlg": "U' L' U L R U' R'",
+    "previewSetup": "l F' l' U L F' L' F U",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "U' L' U L R U' R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U F' L2 R2 B' L2 R2 F R2 D2 R2 F2 R2 D' R D' F2 R U",
+      "R U L' R' U' L U",
+      "F2 R2 B2 D L D' L2 F' U2 F L2 D2 L2 F' U2 F' L2 B2"
+    ]
+  },
+  {
+    "id": "AF2L-7a",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 7a",
+    "mode": "slot",
+    "baseAlg": "y' U2 R U' R' U2 R' U R",
+    "previewSetup": "F' U' F U2 F U F' U2",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "y' U2 R U' R' U2 R' U R",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U F U' R2 L2 D' B D F2 R2 B2 L2 D' B2 L2 B2 D B2",
+      "D F2 D2 B' L2 B2 L2 D2 U2 F R2 U2 D' B' U B L2 U2 F'",
+      "F' U2 F2 D F2 D' L2 U L2 F2 U B U' F' U B'"
+    ]
+  },
+  {
+    "id": "AF2L-8",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 8",
+    "mode": "slot",
+    "baseAlg": "R D' R' U R U D R'",
+    "previewSetup": "R U' R' U2 B L' B' L U",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "R D' R' U R U D R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U D2 B' U2 B D2 B' U2 B U' R U' R' U'",
+      "D' L' U2 L D2 L' U2 L D' R U' R' U'",
+      "F2 U F2 D2 R U' R D' R2 U' F2 D2 F2 R2 D' R2 F2 D F2"
+    ]
+  },
+  {
+    "id": "AF2L-8a",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 8a",
+    "mode": "slot",
+    "baseAlg": "U2 L U' L' y L' U2 L",
+    "previewSetup": "b' R' b U' L U L' U2",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "U2 L U' L' y L' U2 L",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U' R L F U F R' F2 U2 R2 U2 B2 D2 R F2 D2 B2 R",
+      "L' F' D' L D' R2 B L2 F2 D' L2 B2 L2 U F2 U' F2 L2 D2",
+      "U R' L F2 L2 B D B R' B2 R B2 L' F2 B2 R B2 R' B2 L2"
+    ]
+  },
+  {
+    "id": "AF2L-9",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 9",
+    "mode": "slot",
+    "baseAlg": "U R' U2 R U' R U R'",
+    "previewSetup": "R U' R' U' R B' R' B U",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "U R' U2 R U' R U R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U D F2 D' F2 D B2 R2 D' L2 F2 U2 L2 R U' R' U' R' U'",
+      "D2 R2 D' R2 U B2 R2 D' L2 F2 U2 L2 R U' R' U' R' U'",
+      "F' R' F2 R F2 R' F' D' F2 D U2 R U'"
+    ]
+  },
+  {
+    "id": "AF2L-9a",
+    "subset": "AF2L",
+    "group": "Trapped Corner",
+    "name": "AF2L 9a",
+    "mode": "slot",
+    "baseAlg": "y U2 R U' R' L' U L",
+    "previewSetup": "F' U' F B U B' U2",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "y U2 R U' R' L' U L",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U R' U2 R' U2 R' U2 R' U2 R' U2 R2 F2 D' F' D R2 F' U2",
+      "F' U F B U' F' B' U2 F U2",
+      "F' U' B2 L2 D2 B2 L2 F2 U2 B2 R2 B' F' U' B' U2"
+    ]
+  },
+  {
+    "id": "AF2L-10",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 10",
+    "mode": "slot",
+    "baseAlg": "U' F U F2 U' F",
+    "previewSetup": "F' U F2 U' F' U",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "U' F U F2 U' F",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "F2 U2 R2 F2 R2 U2 R2 F2 R2 U' F' U2 F U2",
+      "B2 L2 D2 L2 B2 R2 U2 R2 F2 U' F' U2 F U2",
+      "L' R U2 L R' U' F' U2 F U2"
+    ]
+  },
+  {
+    "id": "AF2L-11",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 11",
+    "mode": "slot",
+    "baseAlg": "U' L U' L' R U' R'",
+    "previewSetup": "R U R' L U L' U",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "U' L U' L' R U' R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "R2 L U' L' U F' R2 L2 F R2 L2 F U2 D2 L2 D2",
+      "D2 R2 L U' L' U F R2 L2 F' R2 L2 F' U2 D2 L2",
+      "L R2 U' L' U F' R2 L2 F R2 L2 F U2 D2 L2 D2"
+    ]
+  },
+  {
+    "id": "AF2L-12",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 12",
+    "mode": "slot",
+    "baseAlg": "U2 R U2 R2 U' R2 U R'",
+    "previewSetup": "F' U F U2 B U' B' U",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "U2 R U2 R2 U' R2 U R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "L R U2 R2 U2 R F2 L' U2 L U' F2 U' F2 L'",
+      "B2 L F2 L2 B2 L U2 L U' F2 U' F2 L'",
+      "F2 B2 F2 L F2 L2 B2 L U2 L U' F2 U' F2 L'"
+    ]
+  },
+  {
+    "id": "AF2L-13",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 13",
+    "mode": "slot",
+    "baseAlg": "U' L F' L2 U L U2 F",
+    "previewSetup": "F' U F L F' L' F U'",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "U' L F' L2 U L U2 F",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "F R' D' F D2 R' D' R2 F2 U2",
+      "R U' R' U2 F' L F L' U",
+      "U R' B2 L' B2 R' B2 D2 L2 D2 L' B2 R' F U' R' F' R2 U' R2 U'"
+    ]
+  },
+  {
+    "id": "AF2L-14",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 14",
+    "mode": "slot",
+    "baseAlg": "L U L' U' L U L' U R U R'",
+    "previewSetup": "b' R b U B L' B' L U'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "L U L' U' L U L' U R U R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U' R B2 R D2 L2 D R2 D' L2 D R2 D B2 R2 U2",
+      "D U' D' R B2 R D2 L2 D R2 D' L2 D R2 D B2 R2 U2",
+      "D2 U' D2 R B2 R D2 L2 D R2 D' L2 D R2 D B2 R2 U2"
+    ]
+  },
+  {
+    "id": "AF2L-15",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 15",
+    "mode": "slot",
+    "baseAlg": "U' R' U R U' S R S'",
+    "previewSetup": "F' U F U2 R B' R' B U'",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "U' R' U R U' S R S'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U F2 L2 D2 R2 D2 F D2 F' D2 R2 B' L U' L U F2 R2 U2",
+      "D U' D2 F' U2 B' D2 B' U2 B' R2 B' R2 F2 D' U2 R' U' R U",
+      "F B F2 U' L2 D2 B2 L2 F2 U2 B2 R2 B' F' U' R' U' R U"
+    ]
+  },
+  {
+    "id": "AF2L-16",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 16",
+    "mode": "slot",
+    "baseAlg": "y' U' F' R' U' R F",
+    "previewSetup": "L' F' U F L U",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "y' U' F' R' U' R F",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "R L' R' F' U F L U",
+      "R2 L' R2 F' U F L U",
+      "R' L' R F' U F L U"
+    ]
+  },
+  {
+    "id": "AF2L-17",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 17",
+    "mode": "slot",
+    "baseAlg": "U' L U L' U' F' U' F",
+    "previewSetup": "b' R b U L U' L' U",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "U' L U L' U' F' U' F",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U L U' F' U F L D' R2 D L2 D' R2 U D",
+      "D F2 D' B2 U F2 U' B2 U' F2 L2 U2 L2 F U' L U2 L' U' F U'",
+      "L F2 U2 B L2 F2 D2 F D2 B' L2 U2 F2 U F2 U F' L' U2"
+    ]
+  },
+  {
+    "id": "AF2L-18",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 18",
+    "mode": "slot",
+    "baseAlg": "U R' U2 R y' R' U' R",
+    "previewSetup": "F' U F U R' U R U",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "U R' U2 R y' R' U' R",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U' F' U2 F U2 R' U R' F2 R' B2 L' D2 L B2 R2 F2 U2 R",
+      "B2 R2 D2 R2 B2 L2 U2 R2 B' D B L' F2 L' R2 U'",
+      "L R L' R' F' U F R' U2 R U'"
+    ]
+  },
+  {
+    "id": "AF2L-19",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 19",
+    "mode": "slot",
+    "baseAlg": "U' F U2 F' R U R'",
+    "previewSetup": "l F' l' U' F U' F' U'",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "U' F U2 F' R U R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U R U2 R' U2 F U F R2 D2 F U2 B' L2 D2 B U2 F U2",
+      "D F B2 D2 F2 D' L2 D' B2 R2 F2 R2 F2 U F' D' R U' R' F U2 F'",
+      "B R U2 B2 D' F2 U L2 D2 B2 D' F2 D' L2 F R2 D R' B U' B2 U"
+    ]
+  },
+  {
+    "id": "AF2L-20",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 20",
+    "mode": "slot",
+    "baseAlg": "U L U L' R U R'",
+    "previewSetup": "R U' R' L U' L' U'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "U L U L' R U R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U F L2 F' U2 L2 U2 F' U2 F U2 F' U' R U L2 R' U'",
+      "D B2 L2 U2 F2 L D2 U2 R' B2 F2 U2 R U' R D R U'",
+      "R U' L R' U' L' U'"
+    ]
+  },
+  {
+    "id": "AF2L-21",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 21",
+    "mode": "slot",
+    "baseAlg": "U F D R D' F'",
+    "previewSetup": "B R U' R' B' U'",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "U F D R D' F'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "R2 U' R' U F R2 F' U'",
+      "B R2 U2 B2 L2 B2 U2 F2 R2 B' F' D' R' D' F' U'",
+      "L R L' R' F D R' D' F' U'"
+    ]
+  },
+  {
+    "id": "AF2L-22",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 22",
+    "mode": "slot",
+    "baseAlg": "R L' U2 L R'",
+    "previewSetup": "F' U' F2 U F'",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "R L' U2 L R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "F2 U2 R2 F2 R2 U2 R2 F2 R2",
+      "F2 R2 U2 R2 F2 R2 U2 R2 F2",
+      "B2 L2 D2 L2 B2 R2 U2 R2 F2"
+    ]
+  },
+  {
+    "id": "AF2L-23",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 23",
+    "mode": "slot",
+    "baseAlg": "F' L U' L' F",
+    "previewSetup": "R B' U' B R'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "F' L U' L' F",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "B D2 F2 R2 B2 U2 B2 R2 D2 B' F L' U L' F",
+      "L R L' R' F' L U L' F",
+      "F' R L R' U L' F"
+    ]
+  },
+  {
+    "id": "AF2L-24",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 24",
+    "mode": "slot",
+    "baseAlg": "R' U R2 U' R'",
+    "previewSetup": "F' B U2 B' F",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "R' U R2 U' R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U' R' U2 R U R2 U2 F2 R2 F2 U2 F2 R2 F2",
+      "D2 B2 L2 B2 D2 F2 R2 F2 U' R' U2 R U R2",
+      "U R B2 L' D2 L2 D2 L' B2 R' U' F2 R2 F2 R2"
+    ]
+  },
+  {
+    "id": "AF2L-25",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 25",
+    "mode": "slot",
+    "baseAlg": "R' F R2 U' R2 F' R",
+    "previewSetup": "l F' l' U F U F'",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "R' F R2 U' R2 F' R",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "R2 F2 D R2 F2 U F2 U' R2 F' R' U R F' D' R2",
+      "F R2 U R2 F2 D L2 F R' F' L2 D' F R",
+      "U2 B' R2 B R2 U2 F R2 D R' U R D' F' R2"
+    ]
+  },
+  {
+    "id": "AF2L-26",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 26",
+    "mode": "slot",
+    "baseAlg": "L U L' U' R U2 R'",
+    "previewSetup": "L R U2 R' L'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "L U L' U' R U2 R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U' F' U2 B L2 B' L2 F U2 F' L' U' L F",
+      "D B2 R2 F2 U' R2 U' R2 D2 U' L2 B2 D2 L' B2 L D' F2 R2 U'",
+      "L F2 R' F2 L' R U' L U' L'"
+    ]
+  },
+  {
+    "id": "AF2L-27",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 27",
+    "mode": "slot",
+    "baseAlg": "F' R' U2 R U' F",
+    "previewSetup": "b U' b' R B U' B'",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "F' R' U2 R U' F",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U F2 L2 F U2 F U2 F' L2 F U2 R' U R U",
+      "U' L' U2 L F2 R' F2 U2 R U' B' R B U R'",
+      "D F B2 U' L2 B2 D R2 D2 B2 D L2 B2 U2 R' U2 R F D'"
+    ]
+  },
+  {
+    "id": "AF2L-28",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 28",
+    "mode": "slot",
+    "baseAlg": "L' U L U R U R' U R U' R'",
+    "previewSetup": "F' U F2 U' F' D U' F' U F D'",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "L' U L U R U R' U R U' R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "R2 U2 L' U' L B2 R D2 L2 D2 L' B2 D2 R D2 L",
+      "L R2 L' U2 L' U' L B2 R D2 L2 D2 L' B2 D2 R D2 L",
+      "U2 R2 U2 R2 L' U' L B2 R D2 L2 F2 U2 R F2 R D2 L"
+    ]
+  },
+  {
+    "id": "AF2L-29",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 29",
+    "mode": "slot",
+    "baseAlg": "f' L f R U R2 F R F'",
+    "previewSetup": "b' R b U L U L' U L U L'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "f' L f R U R2 F R F'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U' B' R2 F R2 F' R' U' R2 B' R' B2",
+      "U' R2 B' R' B R' B' U' B",
+      "F' R2 B2 L2 D' B2 R2 F2 L2 F2 U' F' D' U L U L' D"
+    ]
+  },
+  {
+    "id": "AF2L-30",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 30",
+    "mode": "slot",
+    "baseAlg": "R' U R U' R U R' U R U' R'",
+    "previewSetup": "F' U F U2 B U B' U B U B'",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "R' U R U' R U R' U R U' R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U' R' B2 U2 R B2 R F2 L2 B2 L2 F2 U' L U' L' B2 U'",
+      "D B' U2 B' R2 D2 F' U2 L2 F' U2 F L' F U F L D F'",
+      "F D B2 R2 U2 B2 D' F2 D' L2 U F2 D F' U R' U2 R' U"
+    ]
+  },
+  {
+    "id": "AF2L-31",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 31",
+    "mode": "slot",
+    "baseAlg": "R' F R U' R' F' R2 U R' U R U R'",
+    "previewSetup": "F' U' F U F' U F U' F U F'",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "R' F R U' R' F' R2 U R' U R U R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U F2 D U2 R2 U' R2 U' F' U2 F D' L F2 L' U'",
+      "D R2 U' R2 D' F2 D U2 F' U2 F D' L F2 L' U'",
+      "F B' F U2 B2 F L2 B' L' U' L F2 L2 U F'"
+    ]
+  },
+  {
+    "id": "AF2L-32",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 32",
+    "mode": "slot",
+    "baseAlg": "L U' L' y L' U' L U' L' U L",
+    "previewSetup": "b' R b U2 R U R' U' L U' L'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "L U' L' y L' U' L U' L' U L",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U D2 B' L2 D2 B L2 U2 B F2 U2 F R2 D' L2 F2 L' D' B' L",
+      "D R' U B2 D F2 D2 R2 U F2 U' B2 U L2 R D' F' L U L F",
+      "B D2 U2 F2 L2 F' D2 F' U2 B F D' R2 F' R D B R' B"
+    ]
+  },
+  {
+    "id": "AF2L-33",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 33",
+    "mode": "slot",
+    "baseAlg": "R' U R U R' U R2 U R'",
+    "previewSetup": "F' U F U B U B' U B U' B'",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "R' U R U R' U R2 U R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U B2 D2 B2 R2 D2 F2 U' B2 U' L2 D2 L' D' B2 F2 R2 U2 R",
+      "D F2 U2 F2 U2 L' R' B2 R' B2 F2 L' D2 U R' U2 L2 D",
+      "F2 B2 D' F2 B2 R' U R2 U2 F2 B2 L D2 F2 B2 R2"
+    ]
+  },
+  {
+    "id": "AF2L-34",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 34",
+    "mode": "slot",
+    "baseAlg": "L' U' L U y' R' U R U' R' U' R",
+    "previewSetup": "L' F' U F U F' U' F L",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "L' U' L U y' R' U R U' R' U' R",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U F' U' F R' U L' U B2 R' L2 F2 U2 R' U2 L F2 B2 L2",
+      "D F2 U2 L' F2 D2 R2 F2 R B2 U2 R F2 U B U B' R' F2 R' D",
+      "F D2 B2 D' R2 U R2 D' R2 U' L2 F2 U L' F U' L' U F' L' R2"
+    ]
+  },
+  {
+    "id": "AF2L-35",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 35",
+    "mode": "slot",
+    "baseAlg": "L U' L' U' L U L' R U' R'",
+    "previewSetup": "R U' R' U R U2 R' L U2 L'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "L U' L' U' L U L' R U' R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U F2 U2 B U2 F' L2 B' D2 R2 F L2 D2 L' B' D2 R' B' R F2",
+      "D' U2 R F2 U2 F2 R2 F2 R D2 U2 L D' B2 R' U' R2 B2 U",
+      "F' R2 U' F2 D L2 U' R2 F2 R2 U' R2 B U L2 B D2 R U2 R'"
+    ]
+  },
+  {
+    "id": "AF2L-36",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 36",
+    "mode": "slot",
+    "baseAlg": "R' U2 R y' R' U R U' R' U' R",
+    "previewSetup": "R U' R' U R U2 R' B U' B'",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "R' U2 R y' R' U R U' R' U' R",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U L' U' B' R U' R' B R U2 R' U2 L' B2 L B2 U2 L U2",
+      "D R2 B U2 B' U R2 D R' U2 R D2 R' U2 R F2 R' U2 R F2",
+      "F' R2 B2 D L2 U' F2 U L2 B2 U F D' F D R' U2 R"
+    ]
+  },
+  {
+    "id": "AF2L-37",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 37",
+    "mode": "slot",
+    "baseAlg": "L' U' L y' R' U2 R U R' U' R",
+    "previewSetup": "l F' l' F U F' U2 F U' F'",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "L' U' L y' R' U2 R U R' U' R",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U2 L2 R2 D' B2 D B2 D' B2 L2 R2 U' F U F U' L' U L",
+      "D2 L2 R2 U' R2 D R2 U' B2 L2 R2 U' F U F U' L' U L",
+      "F U F2 U F2 L2 D' B2 D2 B2 D' L2 U' F' R2 U2 R2 U' L' U L"
+    ]
+  },
+  {
+    "id": "AF2L-38",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 38",
+    "mode": "slot",
+    "baseAlg": "L U' L' U' R U2 R' U R U' R'",
+    "previewSetup": "R U' R' U' R U R' L U' L'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "L U' L' U' R U2 R' U R U' R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U B2 L2 D' R2 D' L2 U L2 D2 L2 B2 R D' U R D U2 R'",
+      "D L2 F2 U' L2 U' B2 D L2 D2 L2 B2 R D' U R D U2 R'",
+      "F2 D' L2 D R2 F2 U' L2 B2 L2 U R D' U R D U2 R'"
+    ]
+  },
+  {
+    "id": "AF2L-39",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 39",
+    "mode": "slot",
+    "baseAlg": "R' U' R y' U2 R' U2 R U R' U' R",
+    "previewSetup": "R U' R' U' R U R' U B U' B'",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "R' U' R y' U2 R' U2 R U R' U' R",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U2 L2 R2 D' B2 D B2 D' B2 L2 R2 U' F U F U R' U R",
+      "D2 L2 R2 U' R2 D R2 U' B2 L2 R2 U' F U F U R' U R",
+      "F' U2 F R' U2 R U F2 D2 R2 F2 L F2 R B2 D2 R F2 L'"
+    ]
+  },
+  {
+    "id": "AF2L-40",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 40",
+    "mode": "slot",
+    "baseAlg": "F2 R' F2 D' R U' R' D R",
+    "previewSetup": "F' U F2 U2 F' U' F U2 F'",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "F2 R' F2 D' R U' R' D R",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U R2 B' R F2 R F' L2 F R2 U2 B R2 F' L2 F' D2",
+      "D B2 L2 D F2 U B2 R2 U' L2 U L2 U' L F2 L U' L2 U2",
+      "F R2 F2 L F2 L' F2 R2 F2 U2 R U2 R2 F R2 U R'"
+    ]
+  },
+  {
+    "id": "AF2L-41",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 41",
+    "mode": "slot",
+    "baseAlg": "L U L' R U2 R' y' U R' U' R",
+    "previewSetup": "b' R b U L U2 L' U' L U2 L'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "L U L' R U2 R' y' U R' U' R",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "F2 U F2 U2 F2 U' F U F U L F2 U' L'",
+      "F2 R2 D2 L2 B' L2 D2 R2 U F U' L F2 U' L'",
+      "B' F' D2 L2 U2 F' L2 D2 R2 U F U' L F2 U' L'"
+    ]
+  },
+  {
+    "id": "AF2L-42",
+    "subset": "AF2L",
+    "group": "Both Pieces Trapped",
+    "name": "AF2L 42",
+    "mode": "slot",
+    "baseAlg": "R' U R2 U2 R' U R' F R F'",
+    "previewSetup": "F U F2 U F2 U2 F' U B U2 B'",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "R' U R2 U2 R' U R' F R F'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U B2 U' F2 D L2 D B2 D2 F2 U R U B U B' U R'",
+      "D B2 U2 B2 L2 D' R2 D L2 D' R2 U' R' U B U B' U R'",
+      "F' R2 F2 U L2 D L2 U' R2 U' L' B U' B2 L U2 F"
+    ]
+  },
+  {
+    "id": "AF2L-43",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 43",
+    "mode": "slot",
+    "baseAlg": "U R' U' R2 U R'",
+    "previewSetup": "R U' R2 U R U'",
+    "previewCamera": "BR",
+    "variants": [
+      {
+        "moves": "U R' U' R2 U R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U D' R2 D B2 R2 U' R2 U' B2 U' R2 U' R' U2 R' U2",
+      "D U L2 R2 D L2 D' R2 U' B2 D' B2 U' R' U2 R' U2",
+      "F B F2 U2 B' F U R U2 R' U2"
+    ]
+  },
+  {
+    "id": "AF2L-44",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 44",
+    "mode": "slot",
+    "baseAlg": "U B' U' B U R U R'",
+    "previewSetup": "R U' R' U' B' U B U'",
+    "previewCamera": "BL",
+    "variants": [
+      {
+        "moves": "U B' U' B U R U R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U' R B2 R' U2 L F2 R' D2 R F2 U' F' U L' U' F U2",
+      "F D2 F2 U' L2 U F2 D' B2 D' F2 U' B2 R B2 R' U F U2",
+      "B R2 F2 L' D2 L F2 R' B2 R' B2 R' B2 D B2 D' R B U2"
+    ]
+  },
+  {
+    "id": "AF2L-45",
+    "subset": "AF2L",
+    "group": "Trapped Edge",
+    "name": "AF2L 45",
+    "mode": "slot",
+    "baseAlg": "U2 L' U' L R U' R'",
+    "previewSetup": "R U' R' U2 L' U L U'",
+    "previewCamera": "FL",
+    "variants": [
+      {
+        "moves": "U2 L' U' L R U' R'",
+        "usagePct": 68,
+        "usageSource": "acubemy",
+        "tags": [
+          "acubemy",
+          "advanced"
+        ]
+      }
+    ],
+    "scrambles": [
+      "U F U2 F' U2 F U2 L2 U2 F L2 F' U' R U' L2 R' U2",
+      "D U2 R' B2 D2 B2 R' D2 F2 R D2 U2 F2 U R D' R U2",
+      "L' U2 L R U' L' R' U' L U2"
+    ]
+  }
+]

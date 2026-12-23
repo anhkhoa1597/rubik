@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+@theme {
+  /* Gently lifted typography scale (+1–2px across UI for crisp desktop & mobile readability) */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.4;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+}
+
+:root {
+  /* Calibrated Dark Graphite Surface Elevation Hierarchy (Acubemy-aligned) */
+  --color-background: #131619;
+  --color-surface: #1C1F22;
+  --color-surface-elevated: #212427;
+  --color-surface-3: #26292B;
+  --color-surface-4: #2B2D30;
+  --color-muted: #26292B;
+
+  /* Acubemy Case-Card Cool-Slate Elevation Tokens (calibrated from /statistics/oll, pll, f2l) */
+  --color-card-slate: #181E27;
+  --color-card-slate-hover: #1E2633;
+  --color-card-slate-border: #253041;
+  --color-card-slate-border-hover: rgba(148, 163, 184, 0.34);
+
+  /* 4-Step Neutral Foreground & Quiet Metadata Scale */
+  --color-foreground: #E6E8EA;
+  --color-foreground-secondary: #C5C8CB;
+  --color-muted-foreground: #9B9EA1;
+  --color-disabled: #696C6F;
+  --color-hint: rgba(255, 255, 255, 0.22);
+
+  /* Hairline White-Alpha Borders */
+  --color-border-subtle: rgba(255, 255, 255, 0.04);
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+
+  /* Primary Warm Tangerine Accent + Soft Pill Tokens */
+  --color-accent: #FA8C38;
+  --color-accent-solid: #F18E21;
+  --color-accent-soft: #25201E;
+  --color-accent-soft-hover: #2B211D;
+  --color-accent-edge: #2C2725;
+  --color-on-accent: #131619;
+
+  /* Steel-Blue BLE / Selection Accent + Soft Pill Tokens */
+  --color-ble: #78ADDE;
+  --color-blue: #2A80CB;
+  --color-blue-soft: #1D2228;
+  --color-blue-soft-hover: #1F2730;
+  --color-blue-edge: #24292F;
+
+  /* Purple / Violet Tokens */
+  --color-purple: #B492FA;
+  --color-purple-text: #C4AEF9;
+  --color-purple-soft: #24232A;
+  --color-purple-edge: #2B2A30;
+
+  /* Semantic Status Colors */
+  --color-optimal: #1ABE57;
+  --color-optimal-text: #48CB79;
+  --color-on-optimal: #131619;
+  --color-warning: #F2CC44;
+  --color-destructive: #EB4747;
+  --color-destructive-text: #E55656;
+  --color-on-destructive: #FFFFFF;
+  --color-ring: #FA8C38;
+
+  /* Exact 4-Stage CFOP Split Bar & Recognition Palette */
+  --cfop-cross: #825FB0;
+  --cfop-cross-recog: #3B2B4F;
+  --cfop-f2l: #5450A0;
+  --cfop-f2l-alt: #6763B8;
+  --cfop-f2l-recog: #282846;
+  --cfop-oll: #3A82C2;
+  --cfop-oll-recog: #1A3B57;
+  --cfop-pll: #42A88E;
+  --cfop-pll-recog: #1E4C40;
+
+  /* Calibrated Cube Sticker Colors */
+  --sticker-u: #F0EDE0;
+  --sticker-r: #EB4747;
+  --sticker-f: #1ABE57;
+  --sticker-d: #F9E234;
+  --sticker-l: #F18E21;
+  --sticker-b: #2A80CB;
+  --sticker-mask: #3A3D42;
+
+  /* Typography (Geist Sans + Geist Mono) */
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Shadow Scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --shadow-panel: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 8px 24px rgba(6, 10, 18, 0.32);
+  --shadow-card-hover: 0 12px 30px rgba(6, 10, 18, 0.48);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-tabular {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    min-height: 44px;
+    line-height: 1.35;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239B9EA1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+  }
+
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible),
+  [role="button"]:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  @keyframes cube-hover-float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  .animate-cube-float {
+    animation: cube-hover-float 3.4s ease-in-out infinite;
+  }
+
+  @keyframes cube-turn-x {
+    from {
+      transform: rotateX(var(--turn-deg));
+    }
+    to {
+      transform: rotateX(0deg);
+    }
+  }
+
+  @keyframes cube-turn-y {
+    from {
+      transform: rotateY(var(--turn-deg));
+    }
+    to {
+      transform: rotateY(0deg);
+    }
+  }
+
+  @keyframes cube-turn-z {
+    from {
+      transform: rotateZ(var(--turn-deg));
+    }
+    to {
+      transform: rotateZ(0deg);
+    }
+  }
+
+  /* Smooth GPU-composited scramble token animations (zero reflow, cascading green -> gray fade + shrink) */
+  @keyframes scramble-token-complete {
+    0% {
+      transform: scale(1.34) translateY(-1px);
+      color: #2be370;
+      opacity: 1;
+      text-shadow: 0 0 18px rgba(43, 227, 112, 0.58);
+    }
+    22% {
+      transform: scale(1.32) translateY(-0.5px);
+      color: var(--color-optimal-text);
+      opacity: 1;
+      text-shadow: 0 0 14px rgba(72, 203, 121, 0.4);
+    }
+    58% {
+      transform: scale(1.1) translateY(0);
+      color: #5e9c7b;
+      opacity: 0.92;
+      text-shadow: 0 0 4px rgba(72, 203, 121, 0.12);
+    }
+    100% {
+      transform: scale(1) translateY(0);
+      color: var(--color-disabled);
+      opacity: 0.72;
+      text-shadow: none;
+    }
+  }
+
+  @keyframes scramble-token-half-pop {
+    0% {
+      transform: scale(1.34) translateY(-1px);
+    }
+    45% {
+      transform: scale(1.42) translateY(-1.5px);
+    }
+    100% {
+      transform: scale(1.34) translateY(-1px);
+    }
+  }
+
+  @keyframes scramble-banner-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .scramble-token {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform-origin: center;
+    will-change: transform, color;
+    transform: scale(1) translateY(0);
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease-out,
+      text-shadow 300ms ease-out;
+  }
+
+  .scramble-token--static {
+    color: var(--color-foreground-secondary);
+    opacity: 0.95;
+    transform: scale(1) translateY(0);
+    text-shadow: none;
+  }
+
+  .scramble-token--pending {
+    color: var(--color-foreground-secondary);
+    opacity: 0.88;
+    transform: scale(1) translateY(0);
+    text-shadow: none;
+  }
+
+  .scramble-token--active {
+    color: #ffffff;
+    opacity: 1;
+    transform: scale(1.34) translateY(-1px);
+    text-shadow: 0 0 14px rgba(255, 255, 255, 0.28);
+  }
+
+  .scramble-token--half {
+    color: var(--color-warning);
+    opacity: 1;
+    transform: scale(1.34) translateY(-1px);
+    text-shadow: 0 0 16px rgba(242, 204, 68, 0.38);
+    animation: scramble-token-half-pop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .scramble-token--completed {
+    animation: scramble-token-complete 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .scramble-token--done-settled {
+    color: var(--color-disabled);
+    opacity: 0.72;
+    transform: scale(1) translateY(0);
+    text-shadow: none;
+  }
+
+  .scramble-banner-enter {
+    animation: scramble-banner-in 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

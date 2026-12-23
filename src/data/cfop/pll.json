@@ -1,0 +1,535 @@
+[
+  {
+    "id": "PLL-Aa-perm",
+    "subset": "PLL",
+    "group": "Adj corners",
+    "name": "Aa perm",
+    "mode": "angle",
+    "baseAlg": "x R' U R' D2 R U' R' D2 R2 x'",
+    "variants": [
+      {
+        "moves": "x R' U R' D2 R U' R' D2 R2 x'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "Inverse of Ab perm"
+      }
+    ],
+    "scrambles": [
+      "L2 D' B2 D F2 D' B2 D F2 L2",
+      "F2 L2 D R2 D' L2 D R2 D' F2",
+      "R2 U' F2 U B2 U' F2 U B2 R2"
+    ]
+  },
+  {
+    "id": "PLL-Ab-perm",
+    "subset": "PLL",
+    "group": "Adj corners",
+    "name": "Ab perm",
+    "mode": "angle",
+    "baseAlg": "x R2' D2 R U R' D2 R U' R x'",
+    "variants": [
+      {
+        "moves": "x R2' D2 R U R' D2 R U' R x'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "Inverse of Aa perm"
+      }
+    ],
+    "scrambles": [
+      "B2 U L2 U' R2 U L2 U' R2 B2",
+      "R2 B2 U' F2 U B2 U' F2 U R2",
+      "B2 U R2 U' R2 B2 D' R2 D R2"
+    ]
+  },
+  {
+    "id": "PLL-E-perm",
+    "subset": "PLL",
+    "group": "Diag corners",
+    "name": "E perm",
+    "mode": "angle",
+    "baseAlg": "x' R U' R' D R U R' D' R U R' D R U' R' D' x",
+    "variants": [
+      {
+        "moves": "x' R U' R' D R U R' D' R U R' D R U' R' D' x",
+        "usagePct": 76,
+        "usageSource": "speedcubedb",
+        "note": "4 groups of R U R D"
+      },
+      {
+        "moves": "R' U' R' D' R U' R' D R U R' D' R U R' D R2",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R2 D' F2 U R2 U' F2 L2 D B2 D' L2 D R2",
+      "L2 D' B2 U L2 D' R2 F2 D L2 U' R2 D L2",
+      "B2 D L2 U2 B2 U' B2 U' L2 U2 B2 D' B2 U2 B2"
+    ],
+    "previewSetup": "F R B R' F' R B' R' F R B' R' F' R B R' U'"
+  },
+  {
+    "id": "PLL-F-perm",
+    "subset": "PLL",
+    "group": "Adj corners",
+    "name": "F perm",
+    "mode": "angle",
+    "baseAlg": "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R",
+    "variants": [
+      {
+        "moves": "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "R' U' F' (T perm) F U R"
+      }
+    ],
+    "scrambles": [
+      "U2 B2 U' B2 U' B2 U L2 D2 R2 F2 D R2 D L2",
+      "D R2 D B2 R2 D2 L2 U F2 U' F2 U' F2 U2 L2",
+      "F2 R2 F2 U L2 U' L2 D F2 R2 U R2 D' R2 F2"
+    ],
+    "previewSetup": "R' U' R U' R' U R U R2 F' R U R U' R' F U R U'"
+  },
+  {
+    "id": "PLL-Ga-perm",
+    "subset": "PLL",
+    "group": "G perm",
+    "name": "Ga perm",
+    "mode": "angle",
+    "baseAlg": "R2 U R' U R' U' R U' R2 D U' R' U R D'",
+    "variants": [
+      {
+        "moves": "R2 U R' U R' U' R U' R2 D U' R' U R D'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "Inverse of Gb"
+      }
+    ],
+    "scrambles": [
+      "U R2 F2 D B2 D' B2 U B2 U' F2 B2 R2",
+      "B2 R2 U B2 D' B2 D L2 U' R2 L2 B2 U",
+      "R2 D F2 D' L2 U L2 U' R2 U F B U2 F' B'"
+    ]
+  },
+  {
+    "id": "PLL-Gb-perm",
+    "subset": "PLL",
+    "group": "G perm",
+    "name": "Gb perm",
+    "mode": "angle",
+    "baseAlg": "R' U' R U D' R2 U R' U R U' R U' R2 D",
+    "variants": [
+      {
+        "moves": "R' U' R U D' R2 U R' U R U' R U' R2 D",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "Inverse of Ga"
+      }
+    ],
+    "scrambles": [
+      "R2 F2 B2 U B2 U' B2 D B2 D' F2 R2 U'",
+      "U' B2 R2 L2 U L2 U' L2 D L2 D' R2 B2",
+      "F B U2 F' B' U' R2 U L2 U' L2 D F2 D' R2"
+    ]
+  },
+  {
+    "id": "PLL-Gc-perm",
+    "subset": "PLL",
+    "group": "G perm",
+    "name": "Gc perm",
+    "mode": "angle",
+    "baseAlg": "R2 F2 R U2 R U2 R' F R U R' U' R' F R2",
+    "variants": [
+      {
+        "moves": "R2 F2 R U2 R U2 R' F R U R' U' R' F R2",
+        "usagePct": 76,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R2 U' R U' R U R' U R2 D' U R U' R' D",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "L2 F2 U' L2 D L2 D' B2 U F2 B2 L2",
+      "B2 R L U2 R' L' U' R2 B2 U' R2 B2 D' R2 D R2",
+      "R L' U2 R L' U' F2 L2 D' B2 R2 U' B2 U R2 F2 U2"
+    ],
+    "previewSetup": "B2 R' B U B U' B' R' B U2 B' U2 B' R2 B2 U'"
+  },
+  {
+    "id": "PLL-Gd-perm",
+    "subset": "PLL",
+    "group": "G perm",
+    "name": "Gd perm",
+    "mode": "angle",
+    "baseAlg": "R U R' U' D R2 U' R U' R' U R' U R2 D'",
+    "variants": [
+      {
+        "moves": "R U R' U' D R2 U' R U' R' U R' U R2 D'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "Mirror of Gb"
+      }
+    ],
+    "scrambles": [
+      "U F2 R2 L2 U' L2 D F2 D' F2 U R2 F2",
+      "R2 F2 B2 U' F2 U F2 D' F2 D B2 R2 U",
+      "F2 D2 B2 R U' B2 U B2 D' R2 D2 B2 D F2 U' L'"
+    ]
+  },
+  {
+    "id": "PLL-H-perm",
+    "subset": "PLL",
+    "group": "Edge perm",
+    "name": "H perm",
+    "mode": "angle",
+    "baseAlg": "M2 U' M2 U2 M2 U' M2",
+    "variants": [
+      {
+        "moves": "M2 U' M2 U2 M2 U' M2",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "F' B' R2 D2 F' B' L2 D2 B2 R2",
+      "U R2 F2 B2 L2 D' R2 F2 B2 L2",
+      "R2 F2 D2 L2 F' B' D2 R2 F' B'"
+    ]
+  },
+  {
+    "id": "PLL-Ja-perm",
+    "subset": "PLL",
+    "group": "Adj corners",
+    "name": "Ja perm",
+    "mode": "angle",
+    "baseAlg": "x R2 F R F' R U2 r' U r U2 x'",
+    "variants": [
+      {
+        "moves": "x R2 F R F' R U2 r' U r U2 x'",
+        "usagePct": 61,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "L' U' L F L' U' L U L F' L2 U L",
+        "usagePct": 22,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R' U L' U2 R U' R' U2 R L",
+        "usagePct": 10,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R' U2 R U R' U2 L U' R U L'",
+        "usagePct": 5,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "U F2 U' F2 D F2 D' L2 U L2 F2",
+      "F2 L2 U' L2 U L2 D' L2 D F2 U'",
+      "L U F2 U' F2 D F2 D' L2 U L2 F2 L'"
+    ],
+    "previewSetup": "F2 L' U' L F2 R' D R' D' R2 U2"
+  },
+  {
+    "id": "PLL-Jb-perm",
+    "subset": "PLL",
+    "group": "Adj corners",
+    "name": "Jb perm",
+    "mode": "angle",
+    "baseAlg": "R U R' F' R U R' U' R' F R2 U' R' U'",
+    "variants": [
+      {
+        "moves": "R U R' F' R U R' U' R' F R2 U' R' U'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "T perm with last 4 moves shifted to beginning"
+      }
+    ],
+    "scrambles": [
+      "B2 L2 U L2 U' L2 D L2 D' B2 U",
+      "U' B2 U B2 D' B2 D L2 U' L2 B2",
+      "U R2 B2 U B2 U' B2 D B2 D' R2"
+    ],
+    "previewSetup": "U F U F2 L' F U F U' F' L F U' F' U'"
+  },
+  {
+    "id": "PLL-Na-perm",
+    "subset": "PLL",
+    "group": "Diag corners",
+    "name": "Na perm",
+    "mode": "angle",
+    "baseAlg": "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'",
+    "variants": [
+      {
+        "moves": "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'",
+        "usagePct": 61,
+        "usageSource": "speedcubedb",
+        "note": "R U R' U (J perm) U' R U' R'"
+      },
+      {
+        "moves": "F' R U R' U' R' F R2 F U' R' U' R U F' R'",
+        "usagePct": 22,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R F U' R' U R U F' R2 F' R U R U' R' F",
+        "usagePct": 10,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "r' D r U2 r' D r U2 r' D r U2 r' D r U2 r' D r",
+        "usagePct": 5,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "F' B L2 F B R D2 B2 L2 B2 R D2 R2 B2 L U2 L2",
+      "L2 U2 L' B2 R2 D2 R' B2 L2 B2 D2 R' F' B' L2 F B'",
+      "R' L U2 F2 R L U B2 U2 R2 D' R2 B2 U2 L2 B2 U"
+    ]
+  },
+  {
+    "id": "PLL-Nb-perm",
+    "subset": "PLL",
+    "group": "Diag corners",
+    "name": "Nb perm",
+    "mode": "angle",
+    "baseAlg": "r' D' F r U' r' F' D r2 U r' U' r' F r F'",
+    "variants": [
+      {
+        "moves": "r' D' F r U' r' F' D r2 U r' U' r' F r F'",
+        "usagePct": 68,
+        "usageSource": "speedcubedb",
+        "note": "Ends with wide sexy sledge"
+      },
+      {
+        "moves": "R' U R U' R' F' U' F R U R' F R' F' R U' R",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R' U L' U2 R U' L R' U L' U2 R U' L",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R' L' U2 R L' F U2 R2 B2 R2 F' U2 B2 L2 B' U2 B2",
+      "L2 U2 L' U2 F2 R2 B2 R D2 R2 B2 R' F B L2 F B'",
+      "F B' R2 F' B' R' B2 R2 U2 R B2 R2 B2 U2 R U2 R2"
+    ]
+  },
+  {
+    "id": "PLL-Ra-perm",
+    "subset": "PLL",
+    "group": "Adj corners",
+    "name": "Ra perm",
+    "mode": "angle",
+    "baseAlg": "R U' R' U' R U R D R' U' R D' R' U2 R' U'",
+    "variants": [
+      {
+        "moves": "R U' R' U' R U R D R' U' R D' R' U2 R' U'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R U R' F' R U2 R' U2 R' F R U R U2 R'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R' L F2 R' L' U' R2 B2 D' R2 D L2 D' R2 L2 B2 U'",
+      "F B' U2 F B' R2 L2 U B2 U' F2 U R2 F2 D F2 U'",
+      "B2 R L D2 R' L' F2 U L2 U' B2 U F2 L2 D R2 D'"
+    ],
+    "previewSetup": "U F U2 F D F' U F D' F' U' F' U F U F' U2"
+  },
+  {
+    "id": "PLL-Rb-perm",
+    "subset": "PLL",
+    "group": "Adj corners",
+    "name": "Rb perm",
+    "mode": "angle",
+    "baseAlg": "R' U2 R U2 R' F R U R' U' R' F' R2",
+    "variants": [
+      {
+        "moves": "R' U2 R U2 R' F R U R' U' R' F' R2",
+        "usagePct": 94,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "F' B U2 F B' U' L2 U L2 D' B2 D R2 B2 R2 B2",
+      "R L' B2 R L U R2 F2 D R2 D' L2 D R2 L2 F2",
+      "L2 U' B2 D B2 R2 U F2 R2 L2 U' R' L U2 R L'"
+    ]
+  },
+  {
+    "id": "PLL-T-perm",
+    "subset": "PLL",
+    "group": "Adj corners",
+    "name": "T perm",
+    "mode": "angle",
+    "baseAlg": "R U R' U' R' F R2 U' R' U' R U R' F'",
+    "variants": [
+      {
+        "moves": "R U R' U' R' F R2 U' R' U' R U R' F'",
+        "usagePct": 94,
+        "usageSource": "speedcubedb",
+        "note": "J perm with first 4 moves shifted to end"
+      }
+    ],
+    "scrambles": [
+      "U F2 U' F2 D R2 B2 U B2 D' R2",
+      "D' R2 U R2 U' R2 F2 U' F2 D R2",
+      "R2 U R2 U' R2 F2 U' F2 D R2 D'"
+    ]
+  },
+  {
+    "id": "PLL-Ua-perm",
+    "subset": "PLL",
+    "group": "Edge perm",
+    "name": "Ua perm",
+    "mode": "angle",
+    "baseAlg": "M2 U M U2 M' U M2",
+    "variants": [
+      {
+        "moves": "M2 U M U2 M' U M2",
+        "usagePct": 68,
+        "usageSource": "speedcubedb",
+        "note": "Inverse of Ub perm"
+      },
+      {
+        "moves": "R U' R U R U R U' R' U' R2",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R U R' U R' U' R2 U' R' U R' U R",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R2 U' F2 L2 B2 D B2 L2 F2 U2 R2",
+      "D' F2 D' B2 U' B2 D' B2 U' B2 D' F2",
+      "F2 D' B2 U' B2 D' B2 U' B2 D' F2 D'"
+    ],
+    "previewSetup": "R2 L2 D' R' L B2 R L' D' R2 L2"
+  },
+  {
+    "id": "PLL-Ub-perm",
+    "subset": "PLL",
+    "group": "Edge perm",
+    "name": "Ub perm",
+    "mode": "angle",
+    "baseAlg": "M2 U' M U2 M' U' M2",
+    "variants": [
+      {
+        "moves": "M2 U' M U2 M' U' M2",
+        "usagePct": 68,
+        "usageSource": "speedcubedb",
+        "note": "Inverse of Ua perm"
+      },
+      {
+        "moves": "R2' U R U R' U' R' U' R' U R'",
+        "usagePct": 21,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R' U R' U' R' U' R' U R U R2",
+        "usagePct": 8,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R2 U2 F2 L2 B2 D' B2 L2 F2 U R2",
+      "B2 R2 U' R2 U R2 B2 L2 D F2 D' L2",
+      "R2 U' R2 U R2 B2 L2 D F2 D' L2 B2"
+    ],
+    "previewSetup": "R2 L2 D R' L B2 R L' D R2 L2"
+  },
+  {
+    "id": "PLL-V-perm",
+    "subset": "PLL",
+    "group": "Diag corners",
+    "name": "V perm",
+    "mode": "angle",
+    "baseAlg": "R' U R' U' R D' R' D R' U D' R2 U' R2 D R2",
+    "variants": [
+      {
+        "moves": "R' U R' U' R D' R' D R' U D' R2 U' R2 D R2",
+        "usagePct": 76,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "R' U R' U' y R' F' R2 U' R' U R' F R F",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "F B' L2 F B' U' L2 U2 B2 U' L2 U2 B2 U' L2 U2 F2",
+      "L2 U2 F2 U' R2 U2 F2 U' R2 U2 F2 U' R' L F2 R' L",
+      "R L' F2 R L' U F2 U2 R2 U F2 U2 R2 U F2 U2 L2"
+    ]
+  },
+  {
+    "id": "PLL-Y-perm",
+    "subset": "PLL",
+    "group": "Diag corners",
+    "name": "Y perm",
+    "mode": "angle",
+    "baseAlg": "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+    "variants": [
+      {
+        "moves": "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+        "usagePct": 76,
+        "usageSource": "speedcubedb",
+        "note": "2 OLLs"
+      },
+      {
+        "moves": "F R' F R2 U' R' U' R U R' F' R U R' U' F'",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R L' B2 R' L U B2 U2 L2 U' B2 U2 L2 U B2 U2 L2",
+      "F' B L2 F B' U' L2 U2 B2 U L2 U2 B2 U' L2 U2 B2",
+      "B2 U2 L2 U B2 U2 L2 U' B2 U2 L2 U F' B L2 F B'"
+    ]
+  },
+  {
+    "id": "PLL-Z-perm",
+    "subset": "PLL",
+    "group": "Edge perm",
+    "name": "Z perm",
+    "mode": "angle",
+    "baseAlg": "M2 U' M2 U' M' U2 M2 U2 M' U2",
+    "variants": [
+      {
+        "moves": "M2 U' M2 U' M' U2 M2 U2 M' U2",
+        "usagePct": 76,
+        "usageSource": "speedcubedb"
+      },
+      {
+        "moves": "M' U' M2 U' M2 U' M' U2 M2",
+        "usagePct": 20,
+        "usageSource": "speedcubedb"
+      }
+    ],
+    "scrambles": [
+      "R2 U R2 U' R2 F2 R2 U' F2 U R2 F2",
+      "F2 U' F2 U F2 R2 F2 U R2 U' F2 R2",
+      "B2 U' R2 U' F2 L2 B2 D' L2 F2 U B2"
+    ],
+    "previewSetup": "U2 F' B L2 F2 B2 R2 F' B U F2 B2 D F2 B2 U2"
+  }
+]

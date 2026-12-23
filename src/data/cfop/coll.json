@@ -1,0 +1,1387 @@
+[
+  {
+    "id": "COLL-AS-1",
+    "subset": "COLL",
+    "group": "Antisune",
+    "name": "AS 1",
+    "mode": "angle",
+    "baseAlg": "R' U' R U' R' U2 R",
+    "variants": [
+      {
+        "moves": "R' U' R U' R' U2 R",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U R U2 R' U' R U' R'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 L' U' L U' L' U2 L",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' L U2 L' U' L U' L'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "B2 R2 L2 F' D F R2 L2 B2 U B U2 B'",
+      "U B2 D2 B2 U2 B' U2 B2 D2 B' U B' U B U",
+      "B L F L D F2 D' F' D' L D L B' U2"
+    ]
+  },
+  {
+    "id": "COLL-AS-2",
+    "subset": "COLL",
+    "group": "Antisune",
+    "name": "AS 2",
+    "mode": "angle",
+    "baseAlg": "U R' U' R U' R' U R' D' R U R' D R2",
+    "variants": [
+      {
+        "moves": "U R' U' R U' R' U R' D' R U R' D R2",
+        "usagePct": 68,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R2 D R' U R D' R' U R' U' R U' R'",
+        "usagePct": 21,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R' F U2 F' R F R' U2 R F'",
+        "usagePct": 8,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U' F' B D' B' U2 B U' B' U2 B D F U' B'",
+      "F' U2 B L' B' R U B U' L B' R' U2 F U'",
+      "U2 F2 R2 U2 F' D R2 D' F U2 R2 U' F' U F2"
+    ]
+  },
+  {
+    "id": "COLL-AS-3",
+    "subset": "COLL",
+    "group": "Antisune",
+    "name": "AS 3",
+    "mode": "angle",
+    "baseAlg": "U2 R2 D R' U2 R D' R2 U' R U' R'",
+    "variants": [
+      {
+        "moves": "U2 R2 D R' U2 R D' R2 U' R U' R'",
+        "usagePct": 68,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' U' F' R U R' U' R' F R2 U' R' U R",
+        "usagePct": 21,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 f' L F L' U2 L' U2 L U2 S",
+        "usagePct": 8,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U' B U' D F2 U2 B' U B U2 D' B' D F2 U' D'",
+      "U' B2 R2 B' L2 B R2 B2 L2 F U B' U F' B U",
+      "U2 F2 U' R L' U2 L U' L' U' L U' R' U F2 U'"
+    ]
+  },
+  {
+    "id": "COLL-AS-4",
+    "subset": "COLL",
+    "group": "Antisune",
+    "name": "AS 4",
+    "mode": "angle",
+    "baseAlg": "U2 R' U' R U' R2 D' R U2 R' D R2",
+    "variants": [
+      {
+        "moves": "U2 R' U' R U' R2 D' R U2 R' D R2",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R U2 R' U2 r' F R F' M'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' U' R U R' F R U R' U' R' F' R2",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R U2 R' U2 L' U R U' R' L",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U' F B' U F' U B L2 F2 R2 F L2 F' R2 F2 U",
+      "U F2 D' F U2 F U D' L2 D L2 D F' U F U",
+      "U B2 U' F D2 F' U' F2 B2 D2 F2 U F' U F U"
+    ]
+  },
+  {
+    "id": "COLL-AS-5",
+    "subset": "COLL",
+    "group": "Antisune",
+    "name": "AS 5",
+    "mode": "angle",
+    "baseAlg": "U2 r' F R F' r U R'",
+    "variants": [
+      {
+        "moves": "U2 r' F R F' r U R'",
+        "usagePct": 68,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 L' U R U' L U R'",
+        "usagePct": 21,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' U L U' R U L'",
+        "usagePct": 8,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U F2 B' R' B' R F' R' B R F' B",
+      "U R2 L B' L B R' B' L' B R' L'",
+      "U R' L F L F' R' F L' F' R2 L'"
+    ]
+  },
+  {
+    "id": "COLL-AS-6",
+    "subset": "COLL",
+    "group": "Antisune",
+    "name": "AS 6",
+    "mode": "angle",
+    "baseAlg": "R U R' F' R U2 R' U' R U' R' F R U' R'",
+    "variants": [
+      {
+        "moves": "R U R' F' R U2 R' U' R U' R' F R U' R'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U2 r' F R' F' r U' R U' R'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U' R' U2 R U' R' U2 R' D' R U R' D R",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 L U2 R' U L' U' R U' L U' L'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "F2 U' F2 L F2 L' F2 L2 D' L' D L' U F2 U2",
+      "R' F2 L F L' F R U' F U R U' R' F' U",
+      "U B U2 L' F2 L U' B' U B L' F2 L U2 B' U'"
+    ]
+  },
+  {
+    "id": "COLL-S-1",
+    "subset": "COLL",
+    "group": "Sune",
+    "name": "S 1",
+    "mode": "angle",
+    "baseAlg": "R U R' U R U2 R'",
+    "variants": [
+      {
+        "moves": "R U R' U R U2 R'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R' U2 R U R' U R",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 L U L' U L U2 L'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U L' U2 L U L' U L",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "R L' U2 R' L F D' L2 U L2 U2 D F' U'",
+      "U F B' R2 F D2 B' D' B D' F' R2 F' B U'",
+      "U' F' U2 F B U2 F' B' U2 F U' B U' B' U"
+    ]
+  },
+  {
+    "id": "COLL-S-2",
+    "subset": "COLL",
+    "group": "Sune",
+    "name": "S 2",
+    "mode": "angle",
+    "baseAlg": "U2 R U R' U R2 D R' U2 R D' R2",
+    "variants": [
+      {
+        "moves": "U2 R U R' U R2 D R' U2 R D' R2",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "r' F2 r U2 R U' r' F M'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "L' U2 L U2 R U' L' U L R'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "L' U2 L U2 l F' L' F M'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U' F' B' L' B U B' U B U B' U2 L F B",
+      "U' B2 D B' U2 B' U' D L2 D' L2 D' B U' B' U'",
+      "U' F2 B2 D2 F2 U F' D2 F U' B2 U' F U' F' U"
+    ]
+  },
+  {
+    "id": "COLL-S-3",
+    "subset": "COLL",
+    "group": "Sune",
+    "name": "S 3",
+    "mode": "angle",
+    "baseAlg": "L' R U R' U' L U2 R U2 R'",
+    "variants": [
+      {
+        "moves": "L' R U R' U' L U2 R U2 R'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R2 D' R U2 R' D R2 U R' U R",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "f R' F' R U2 R U2 R' U2 S'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "M F R' F' r U2 R U2 R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U2 R' L2 F2 L' F2 L' U L U' R L' U2",
+      "U F B' R2 B R2 F' U2 F' U B U' F B' U",
+      "U F U2 F2 U B U' F U B' U2 F U' F' U'"
+    ]
+  },
+  {
+    "id": "COLL-S-4",
+    "subset": "COLL",
+    "group": "Sune",
+    "name": "S 4",
+    "mode": "angle",
+    "baseAlg": "U' R U R' U R U' R D R' U' R D' R2",
+    "variants": [
+      {
+        "moves": "U' R U R' U R U' R D R' U' R D' R2",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' F R' U2 R F' R' F U2 F' R",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U R' U' R' F R F' r U R' U R U2 r'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "r U R' U' r' F R F' R U R' U R U2 R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "B U2 F' L F R' U' F' U L' F R U2 B' U",
+      "U B' U F U F2 D2 F U F' D2 F2 U2 F' B U",
+      "U2 F U F' U F2 U2 F' L' F U2 F' U2 F' L U"
+    ]
+  },
+  {
+    "id": "COLL-S-5",
+    "subset": "COLL",
+    "group": "Sune",
+    "name": "S 5",
+    "mode": "angle",
+    "baseAlg": "R U' L' U R' U' L",
+    "variants": [
+      {
+        "moves": "R U' L' U R' U' L",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U' r' F R' F' r",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 L U' R' U L' U' R",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "z D R' U' R D' R' U R z'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U2 R' F R U F' U' F' U L F L' U2",
+      "U2 R L B' L B R B' L' B R2 L' U'",
+      "U2 R' B R' D' L D R D' L' D B' R U'"
+    ]
+  },
+  {
+    "id": "COLL-S-6",
+    "subset": "COLL",
+    "group": "Sune",
+    "name": "S 6",
+    "mode": "angle",
+    "baseAlg": "U2 R U R' F' R U R' U R U2 R' F R U' R'",
+    "variants": [
+      {
+        "moves": "U2 R U R' F' R U R' U R U2 R' F R U' R'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R U R' U r' F R F' r U2 R'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "F R U' R2 U2 R U R' U R2 U R' F'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "F' R U2 R' U2 R' F2 R U R U' R' F'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "L' B L B' U2 L U' L' B' R' U R U' B U",
+      "U2 R B U B' U' R2 U' F' U2 F R B U' B'",
+      "U B L U L' U' F' B' U2 F R2 B' R' B R' U'"
+    ]
+  },
+  {
+    "id": "COLL-L-1",
+    "subset": "COLL",
+    "group": "L",
+    "name": "L 1",
+    "mode": "angle",
+    "baseAlg": "U' R U R' U R U' R' U R U' R' U R U2 R'",
+    "variants": [
+      {
+        "moves": "U' R U R' U R U' R' U R U' R' U R U2 R'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R U2 R' U' R U R' U' R U R' U' R U' R'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R' U2 R U R' U' R U R' U' R U R' U R",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' U' R U' R' U2 R U' R U R' U R U2 R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U F' L U2 F' R2 B L2 D2 F B' L F' R2 F2",
+      "B U' F' U B' U B' D2 B U2 B' D2 F B U2",
+      "F R' U2 F L2 B' R2 D2 F' B R' F L2 F2 U"
+    ]
+  },
+  {
+    "id": "COLL-L-2",
+    "subset": "COLL",
+    "group": "L",
+    "name": "L 2",
+    "mode": "angle",
+    "baseAlg": "R' U2 R' D' R U2 R' D R2",
+    "variants": [
+      {
+        "moves": "R' U2 R' D' R U2 R' D R2",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 L' U2 L' D' L U2 L' D L2",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R' U2 R U R2 D' R U R' D R2",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' r D r' U r D' r' U y R U2 R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "B D B' U' B' D2 B U B' D2 B2 D' B'",
+      "U F' U' R' F' R' B2 R F R' B2 R2 U F U'",
+      "U' B U' F R' B R F R' B' R F2 U B' U"
+    ]
+  },
+  {
+    "id": "COLL-L-3",
+    "subset": "COLL",
+    "group": "L",
+    "name": "L 3",
+    "mode": "angle",
+    "baseAlg": "U R U2 R D R' U2 R D' R2",
+    "variants": [
+      {
+        "moves": "U R U2 R D R' U2 R D' R2",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R U2 R2 D' R U' R' D R2 U' R'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' F' R U R' U' R' F R2 U' R' U2 R",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' D' r U2 r' D R U2 R U R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "L F' L' B L F2 L' B' L F' L' U'",
+      "B2 R2 D' R' U2 R D R' U2 R' B2 U'",
+      "U' F B2 R2 B2 R' F' R B2 R' F R' F' B2"
+    ]
+  },
+  {
+    "id": "COLL-L-4",
+    "subset": "COLL",
+    "group": "L",
+    "name": "L 4",
+    "mode": "angle",
+    "baseAlg": "U F R' F' r U R U' r'",
+    "variants": [
+      {
+        "moves": "U F R' F' r U R U' r'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R2 D R' U R D' R' U' R'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U R' U' R' F R U R U' R' F'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "x' R U' R' D R U R' D' x",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U' L U F U' L U L' F' L U' L2",
+      "L U' F' U2 F R U L' U' R' F' U2 F",
+      "F D2 R' D' L2 D R' D' L2 D R2 D2 F' U'"
+    ]
+  },
+  {
+    "id": "COLL-L-5",
+    "subset": "COLL",
+    "group": "L",
+    "name": "L 5",
+    "mode": "angle",
+    "baseAlg": "U2 F' r U R' U' r' F R",
+    "variants": [
+      {
+        "moves": "U2 F' r U R' U' r' F R",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U x R' U R D' R' U' R D x'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R2 D' R U' R' D R U R",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' F R U' R' U' R U2 R' U' F'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U F' U L U L' U' F U L U' L'",
+      "F2 L' U R' D2 R U2 R' D2 R U L F2 U2",
+      "U R2 L F' R' B' R F R' B R' L' U"
+    ]
+  },
+  {
+    "id": "COLL-L-6",
+    "subset": "COLL",
+    "group": "L",
+    "name": "L 6",
+    "mode": "angle",
+    "baseAlg": "U r U2 R2 F R F' R U2 r'",
+    "variants": [
+      {
+        "moves": "U r U2 R2 F R F' R U2 r'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R' U' R U R' F' R U R' U' R' F R2",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R' U' R U' F U' R' U' R U F'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U F R U R2 F R F' R U' R' F'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "F' U2 F' R' F U2 F' R F2 U' R' U' R U",
+      "U' B' R U R' B R U' R' U' B' U B U2",
+      "U' R' F R' F' R2 U R' U' R B U2 B' U2"
+    ]
+  },
+  {
+    "id": "COLL-U-1",
+    "subset": "COLL",
+    "group": "U",
+    "name": "U 1",
+    "mode": "angle",
+    "baseAlg": "R' U' R U' R' U2 R2 U R' U R U2 R'",
+    "variants": [
+      {
+        "moves": "R' U' R U' R' U2 R2 U R' U R U2 R'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R U R' U R U2 R2 U' R U' R' U2 R",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R U R' U' R U' R' U2 R U' R' U2 R U R'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R U R' U R U2 R' U R U2 R' U' R U' R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "R2 U B2 U' R2 U R B2 R2 D2 F2 L F2 D2 R",
+      "L U L' U R' U' F2 U L2 U L2 U' L2 F2 R",
+      "U' B2 D F2 D' B D2 R2 F D B' D2 L2 F D' B2 U'"
+    ]
+  },
+  {
+    "id": "COLL-U-2",
+    "subset": "COLL",
+    "group": "U",
+    "name": "U 2",
+    "mode": "angle",
+    "baseAlg": "R' F R U' R' U' R U R' F' R U R' U' R' F R F' R",
+    "variants": [
+      {
+        "moves": "R' F R U' R' U' R U R' F' R U R' U' R' F R F' R",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U F U R U2 R' U R U R2 F' r U R U' r'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R' U' R F R2 D' R U R' D R2 U' F'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' r U R' U' r' F R U R' U' R F' R' U R",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U2 F' L' U' L B U' D L' U2 L D' F U B'",
+      "U F' R2 U B2 D B2 U' B' D' B R2 F' U F2 U'",
+      "U2 L F' L' F U' F' L D' L D L2 F2 U F' U'"
+    ]
+  },
+  {
+    "id": "COLL-U-3",
+    "subset": "COLL",
+    "group": "U",
+    "name": "U 3",
+    "mode": "angle",
+    "baseAlg": "U2 R2 D R' U2 R D' R' U2 R'",
+    "variants": [
+      {
+        "moves": "U2 R2 D R' U2 R D' R' U2 R'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' U R U R' F' R U R' U' R' F R2 U' R' U' R",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U' R' U' R U2 R' U' R' D' R U2 R' D R",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' U' R U' R' U2 R2 U' L' U R' U' L",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "B R L F' L B2 L' F L B2 R' L2 B' U2",
+      "F2 B2 L D2 L U L' D2 L U' L2 F2 B2 U2",
+      "U' F2 D' B2 D' B U B' D B U' B D F2 U'"
+    ]
+  },
+  {
+    "id": "COLL-U-4",
+    "subset": "COLL",
+    "group": "U",
+    "name": "U 4",
+    "mode": "angle",
+    "baseAlg": "F R U' R' U R U R' U R U' R' F'",
+    "variants": [
+      {
+        "moves": "F R U' R' U R U R' U R U' R' F'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R' F2 R U2 R U2 R' F2 R U2 R'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R U2 R' U2 L' U2 R U2 R' U2 L",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' F U2 R' D' R U2 R' D R F'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U B' U2 F B R2 D B' D' R2 F' U B' U2 B",
+      "U F' U2 F' R' F2 R' L B' D2 B R2 L' U2 F U'",
+      "U2 B L U L' U' B2 L' B2 L B' U' B2 U B2 U"
+    ]
+  },
+  {
+    "id": "COLL-U-5",
+    "subset": "COLL",
+    "group": "U",
+    "name": "U 5",
+    "mode": "angle",
+    "baseAlg": "R2 D' R U2 R' D R U2 R",
+    "variants": [
+      {
+        "moves": "R2 D' R U2 R' D R U2 R",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R2 F' R U R' U' R' F R' U' R2 U2 R2 U R' U R",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 L2 D' L U2 L' D L U2 L",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "L U' R U' L' U R' U2 L U' L'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "F L2 D B U B' D B U' B' D2 L2 F'",
+      "B D B2 D2 B U' B' D2 B U B D' B'",
+      "U F' U' D B D2 B' U2 B D2 B' U' D' F U'"
+    ]
+  },
+  {
+    "id": "COLL-U-6",
+    "subset": "COLL",
+    "group": "U",
+    "name": "U 6",
+    "mode": "angle",
+    "baseAlg": "R2 D' R U R' D R U R U' R' U' R",
+    "variants": [
+      {
+        "moves": "R2 D' R U R' D R U R U' R' U' R",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' U2 R F U' R' U' R U F'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U' R' U' R U R D R' U R D' R2",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' U2 R U2 R' F' R U R' U' R' F R2",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "F' R' F U F' R F U R' U2 R",
+      "B' R' F2 D2 B' L' D' B D' F' R' F' B U",
+      "U' B2 U' F' D2 F2 U F' U' F' D2 F U B2 U"
+    ]
+  },
+  {
+    "id": "COLL-T-1",
+    "subset": "COLL",
+    "group": "T",
+    "name": "T 1",
+    "mode": "angle",
+    "baseAlg": "R U2 R' U' R U' R2 U2 R U R' U R",
+    "variants": [
+      {
+        "moves": "R U2 R' U' R U' R2 U2 R U R' U R",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R U R' U R U2 R' L' U' L U' L' U2 L",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R U R2 U' R2 U' R2 U2 R U' R U' R'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U2 R' r' F2 r U' R U' R' U' r' F r",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U2 B' U' B U' F U' B' U B U' B' U F' U2 B",
+      "F' U' L2 F2 L U R B2 R L2 D L' B2 R2 F U'",
+      "R' D2 F2 L' F2 D2 R2 B2 R' U' R2 U B2 U' R2"
+    ]
+  },
+  {
+    "id": "COLL-T-2",
+    "subset": "COLL",
+    "group": "T",
+    "name": "T 2",
+    "mode": "angle",
+    "baseAlg": "R' U R U2 R' L' U R U' L",
+    "variants": [
+      {
+        "moves": "R' U R U2 R' L' U R U' L",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' U2 R U R2 F R U R U' R' F' R",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R' F R U R' U' R' F' R2 U' R' U2 R",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R U' R' U2 L R U' R' U L'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U B' U F' U F2 R2 F' B' R2 F' B2 U' F U'",
+      "U B' R' F2 D' F' D R' F' R2 F' B U F U'",
+      "U' F' U F B2 R2 F B R2 F2 U' F U' B U"
+    ]
+  },
+  {
+    "id": "COLL-T-3",
+    "subset": "COLL",
+    "group": "T",
+    "name": "T 3",
+    "mode": "angle",
+    "baseAlg": "U R' F' r U R U' r' F",
+    "variants": [
+      {
+        "moves": "U R' F' r U R U' r' F",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U l' U' L U R U' r' F",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R' U' R' D' R U R' D R2",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 x' R U R' D R U' R' D' x",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U2 B' U' B U2 B' R' U R U2 R' U R B",
+      "B2 L' F2 L B2 U B2 U' L' F2 L U B2 U2",
+      "U' B' R2 B U' B' R2 B' R2 B U B' R2 B2"
+    ]
+  },
+  {
+    "id": "COLL-T-4",
+    "subset": "COLL",
+    "group": "T",
+    "name": "T 4",
+    "mode": "angle",
+    "baseAlg": "U2 F R U R' U' R U' R' U' R U R' F'",
+    "variants": [
+      {
+        "moves": "U2 F R U R' U' R U' R' U' R U R' F'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 F R' D' R U2 R' D R U2 F'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U R U2 R' F2 R U2 R' U2 R' F2 R",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' L' U2 R U2 R' U2 L U2 R U2 R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U' B2 U' B2 U B L' B2 L B2 U L U' L' B'",
+      "U' B' R B R' U' B L U L' U L U' L' B'",
+      "U' F U F' L2 U' L U' L' U2 B L B' U' L U2"
+    ]
+  },
+  {
+    "id": "COLL-T-5",
+    "subset": "COLL",
+    "group": "T",
+    "name": "T 5",
+    "mode": "angle",
+    "baseAlg": "U' r U R' U' r' F R F'",
+    "variants": [
+      {
+        "moves": "U' r U R' U' r' F R F'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U R D R' U' R D' R2",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R U R' U' L' U R U' R' L",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' F' R U R' U' R' F R U R",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U2 R' L2 U L2 U' R D F2 U' F2 D'",
+      "B' L2 D' F' U F D' F' U' F D2 L2 B U",
+      "U2 F2 B2 L' F' R' F L F' R F' B2 U'"
+    ]
+  },
+  {
+    "id": "COLL-T-6",
+    "subset": "COLL",
+    "group": "T",
+    "name": "T 6",
+    "mode": "angle",
+    "baseAlg": "R' U R2 D r' U2 r D' R2 U' R",
+    "variants": [
+      {
+        "moves": "R' U R2 D r' U2 r D' R2 U' R",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 R U' R2 D' r U2 r' D R2 U R'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U R' U' R U R2 D' R U2 R' D R2 U' R' U R",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U R U R' U' R2 D R' U2 R D' R2 U R U' R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "B2 R2 F' L' D' L' F' B R D R B L2 F2 U2",
+      "F' B L' B' L B2 R F' D2 F R' B2 L' F U",
+      "U' F B' R2 U' R2 F U R2 U' F' U2 F' U' B U'"
+    ]
+  },
+  {
+    "id": "COLL-Pi-1",
+    "subset": "COLL",
+    "group": "Pi",
+    "name": "Pi 1",
+    "mode": "angle",
+    "baseAlg": "R' U2 R2 U R2 U R2 U2 R'",
+    "variants": [
+      {
+        "moves": "R' U2 R2 U R2 U R2 U2 R'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 L' U2 L2 U L2 U L2 U2 L'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U2 R2 U' R2 U' R2 U2 R",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U R' U R U2 R' U' R U R' U R U2 R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "R L2 D2 L2 U R2 U L2 D2 R L2",
+      "U F' U D' L2 U2 L2 U' L2 U' L2 U D F U'",
+      "U' F2 B D2 F2 U B2 U' F2 B2 D2 F2 U2 B' U"
+    ]
+  },
+  {
+    "id": "COLL-Pi-2",
+    "subset": "COLL",
+    "group": "Pi",
+    "name": "Pi 2",
+    "mode": "angle",
+    "baseAlg": "U F U R U' R' U R U' R2 F' R U R U' R'",
+    "variants": [
+      {
+        "moves": "U F U R U' R' U R U' R2 F' R U R U' R'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' F2 R U2 R U2 R' F2 U' R U' R'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 L' U' L U L F' L2 U' L U L' U' L U F",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U M F R' F' r U2 R U' R' U R U2 R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U B D2 L F2 D2 B' L' B' R B2 L D2 F2 D2 B'",
+      "L' B' R B2 D2 L' D2 L B2 R' B2 L B' L U2 L' U",
+      "B' U2 R2 B2 U2 R2 B' R2 F' U2 F2 D B' R2 F2 U L2 F"
+    ]
+  },
+  {
+    "id": "COLL-Pi-3",
+    "subset": "COLL",
+    "group": "Pi",
+    "name": "Pi 3",
+    "mode": "angle",
+    "baseAlg": "R' U' F' R U R' U' R' F R2 U2 R' U2 R",
+    "variants": [
+      {
+        "moves": "R' U' F' R U R' U' R' F R2 U2 R' U2 R",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U F U R U' R' U R U2 R' U' R U R' F'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U F R2 U' R2 U R2 U S R2 f'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R U R' U R U2 R2 F' r U R U' r' F",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U B U B2 R2 U' R2 D B2 U' D' B2 U2 B U",
+      "U' B' U2 F' B U' D2 R2 U R2 U D2 L2 F U'",
+      "U B R' L' B2 R' L U B2 U' B2 U R2 B' U"
+    ]
+  },
+  {
+    "id": "COLL-Pi-4",
+    "subset": "COLL",
+    "group": "Pi",
+    "name": "Pi 4",
+    "mode": "angle",
+    "baseAlg": "R U R' U' R' F R2 U R' U' R U R' U' F'",
+    "variants": [
+      {
+        "moves": "R U R' U' R' F R2 U R' U' R U R' U' F'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U2 R' U' R U R' U2 r' F R F' M'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R' U2 R U R' U R2 U' L' U R' U' L",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 L F2 L' U2 L' U2 L F2 U L' U L",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "B L U2 F2 B D2 B R B' D2 F2 L B' L' B' U2",
+      "F U F' U2 F' D2 B D2 F D' B2 U' B D L2 U2",
+      "U2 L2 F2 R' F L D2 B' L2 F L2 B L F R F' U2"
+    ]
+  },
+  {
+    "id": "COLL-Pi-5",
+    "subset": "COLL",
+    "group": "Pi",
+    "name": "Pi 5",
+    "mode": "angle",
+    "baseAlg": "U' R U R' U F' R U2 R' U2 R' F R",
+    "variants": [
+      {
+        "moves": "U' R U R' U F' R U2 R' U2 R' F R",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R U2 R' U R' D' R U2 R' D R2 U' R'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U' L' U R' U L U L' U L",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 L' U R U' L U' R' U' R U' R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U F' U' F' U B U' F2 U' B' R2 F R2 F'",
+      "U' R B' R' F R B R' U2 F' U' F U' F'",
+      "U' B' U' B U' L F' L2 B L B' L F L' U2"
+    ]
+  },
+  {
+    "id": "COLL-Pi-6",
+    "subset": "COLL",
+    "group": "Pi",
+    "name": "Pi 6",
+    "mode": "angle",
+    "baseAlg": "U' r U R' U R' F R F' R U' R' U R U2 r'",
+    "variants": [
+      {
+        "moves": "U' r U R' U R' F R F' R U' R' U R U2 r'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' F' U' F U' R U S' R' U R S",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R2 D' R U R' D R U R U' R' U R U R' U R",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U2 R2 F R F' R' F R F' R' F R F' R U2 R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "F' U2 F' D' F' D F' R2 U' R2 U2 F' U F U'",
+      "U F' L2 U2 L2 D F U' F' U D' L2 U2 L2 F",
+      "B U F' U2 F B2 U F' U' B2 U2 F U' B' U"
+    ]
+  },
+  {
+    "id": "COLL-H-1",
+    "subset": "COLL",
+    "group": "H",
+    "name": "H 1",
+    "mode": "angle",
+    "baseAlg": "R U R' U R U' R' U R U2 R'",
+    "variants": [
+      {
+        "moves": "R U R' U R U' R' U R U2 R'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R U2 R' U' R U R' U' R U' R'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U R U2 R' U' R U R' U' R U' R'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' R' U2 R U R' U' R U R' U R",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U' F U' F' U' L' U2 L U L' U' B' U' B L",
+      "U B' U2 B U2 F R2 U' B' U B U R2 U' F' U'",
+      "U' B L F U' F' U F' L F L' U L' U' B' U"
+    ]
+  },
+  {
+    "id": "COLL-H-2",
+    "subset": "COLL",
+    "group": "H",
+    "name": "H 2",
+    "mode": "angle",
+    "baseAlg": "F R U' R' U R U2 R' U' R U R' U' F'",
+    "variants": [
+      {
+        "moves": "F R U' R' U R U2 R' U' R U R' U' F'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "f R2 S' U' R2 U' R2 U R2 F'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U2 f R U R' U' R F' R U R' U' R' S'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "f R U R' U' f' R U R' U' R' F R F'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "F' B2 D L2 D' F2 B2 R2 U' R2 U R2 U F'",
+      "B' R' U R U R' U' R B2 L U L' U' B'",
+      "U2 L' B L2 F2 D B R2 F B' L D B' L2 F U'"
+    ]
+  },
+  {
+    "id": "COLL-H-3",
+    "subset": "COLL",
+    "group": "H",
+    "name": "H 3",
+    "mode": "angle",
+    "baseAlg": "R U R' U R U L' U R' U' L",
+    "variants": [
+      {
+        "moves": "R U R' U R U L' U R' U' L",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R' F' R U2 R U2 R' F U' R U' R'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U R' U R U r' F R' F' r",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "R U R2 D' R U2 R' D R U' R U2 R'",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "B U2 B' U F' R2 F' U' F2 U F' R2 F U2",
+      "F' U' F U' F' U2 L' B L F L' B' L U",
+      "U2 F' U2 B U2 B' U' B2 U' F U B' U' B' U"
+    ]
+  },
+  {
+    "id": "COLL-H-4",
+    "subset": "COLL",
+    "group": "H",
+    "name": "H 4",
+    "mode": "angle",
+    "baseAlg": "U F R U R' U' R U R' U' R U R' U' F'",
+    "variants": [
+      {
+        "moves": "U F R U R' U' R U R' U' R U R' U' F'",
+        "usagePct": 61,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U F U R U' R' U R U' R' U R U' R' F'",
+        "usagePct": 22,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U' F U R U' R' U R U' R' U R U' R' F'",
+        "usagePct": 10,
+        "usageSource": "community"
+      },
+      {
+        "moves": "U R' F2 R2 U2 R' F2 R U2 R2 F2 R",
+        "usagePct": 5,
+        "usageSource": "community"
+      }
+    ],
+    "scrambles": [
+      "U B L2 B2 U2 B L2 B' U2 B2 L2 B'",
+      "B2 L' D2 R2 L' F2 D2 F2 R' F2 R' L2 B2 U",
+      "F2 R' D2 R' L2 B2 D2 B2 L' B2 R2 L' F2 U"
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+# Confirmed Statement of Intent — CFOP GAN i4 Trainer
+
+- **Date:** 2026-12-21
+- **Reference Target (Reverse-Engineered via REA):** `https://acubemy.com/playground` (Evidence IDs: `ev_4368c6a0...`, `ev_738a8c9c...`, `ev_929f4916...`, `ev_dcbae31b...`)
+
+## Statement of Intent
+
+- **Outcome:** A minimalist, local-first 3x3x3 **CFOP** Rubik's cube web application opening directly into **Playground** (no landing page), focused exclusively on 4 pillars — **Playground**, **CFOP Move Analysis**, **Algorithm Library (~1,000 cases)**, and a heavily redesigned **Training/Drill + Spaced Repetition** system — tailored for the **GAN i4** smart cube with full hands-free cube gesture control.
+- **User:** Personal solo cuber using the app primarily on a **mobile phone** and occasionally on a **laptop**, paired with a **GAN i4** smart cube.
+- **Why now:** Acubemy's built-in Training mode feels rigid, gates key features behind accounts/paywalls, interrupts physical flow by forcing screen/mouse taps, and lacks a real feedback loop between live solves (where old habits resurface) and targeted algorithm review. Building a personal modded version enables systematically learning and retaining up to ~1,000 CFOP algorithms.
+- **Success Criteria:**
+  1. **CFOP Algorithm Library (~1,000+ 4-Direction Cases):** Preloaded CFOP algorithm sets (**F2L, AF2L, OLL, PLL, COLL, WV, ZBLL** + custom algorithm support) supporting **all 4 horizontal directions/slots** (`FR, FL, BR, BL` for F2L/AF2L; `0°, 90°, 180°, 270°` for OLL/PLL/COLL/WV/ZBLL). Each case & direction lists multiple proven variants with **community/fast-cuber usage %** and move count so the user can pick the best fingertrick variant per angle, mark favorites/learning targets with `*` (star), edit/add custom algs, and watch 3D step-by-step animation previews.
+  2. **Redesigned Training (Learn + Drill + Smart SRS):** Fast selection of specific cases or starred `*` groups; guided Smart Cube setup with automatic mistake recovery; progressive Learn → Guided → Blind Drill flow with randomized AUF; Spaced Repetition (FSRS) automatically scheduled from recognition time, execution speed, and accuracy.
+  3. **Playground → Training Habit-Breaker Loop:** Automatically splits GAN i4 solves into CFOP phases, detects the encountered cases, and compares real-solve execution against the user's saved/starred algorithm. Alerts and auto-queues a case into SRS review **only** when old-habit execution is slower or uses more moves than the saved algorithm (skips review when the user improvised a better/faster/shorter solution).
+  4. **Hands-Free GAN i4 Controls:** 12 context-aware gestures (`R, L, U, D, B, F` × 4 quarter-turns clockwise & counter-clockwise) customizable in Settings; automatically locked during active Playground timing **except `U` × 8 (`U8`), which immediately aborts/cancels the running timer**.
+- **Constraints:** Minimalist **mobile-first** static/local Web App (compatible with Web Bluetooth browsers on phone & laptop such as Android Chrome, iOS Bluefy/WebBLE, Desktop Chrome/Edge), 100% offline/local storage (IndexedDB), zero login/backend, with manual **Export/Import via JSON file or compact Backup Code** to transfer progress between phone and laptop.
+- **Out of Scope:** No marketing landing page; no non-CFOP methods (Roux, ZZ, Petrus); no non-3x3x3 puzzles (2x2, 4x4–7x7, Clock, Megaminx, Pyraminx, Skewb, Square-1, FTO); no keyboard/mouse virtual cube turning simulator; no Daily Scramble, Tournaments, Match PvP, Wrapped, Plugins marketplace, accounts, or cloud sync.
